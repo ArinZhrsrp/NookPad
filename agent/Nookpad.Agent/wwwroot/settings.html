@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nookpad</title>
+<!-- the Nookpad icon (design/icon), inline: the page is one file served by the agent -->
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>
+  :root { --bg: #f4f5f7; --card: #ffffff; --sunk: #f0f2f5; --fg: #15191e; --muted: #5d6773; --line: #dde1e6; --accent: #1f6feb; --accent-fg: #ffffff; --accent-soft: #e7f0fe; --ok: #1a7f37; --ok-soft: #e6f4ea; --warn: #b42318; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0e1116; --card: #161b22; --sunk: #0f1318; --fg: #e6edf3; --muted: #8b96a3; --line: #2b323b; --accent: #4f8ff7; --accent-fg: #06142e; --accent-soft: #152338; --ok: #3fb950; --ok-soft: #12261a; --warn: #ff7b72; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 32px 20px 60px; display: flex; flex-direction: column; gap: 18px; }
+  h1 { margin: 0; font-size: 28px; letter-spacing: -.01em; }
+  .langpick { display: inline-flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 14px; font-weight: 600; }
+  /* every dropdown: no native arrow; a small chevron drawn in the muted colour, with room to its right */
+  select { appearance: none; -webkit-appearance: none; cursor: pointer; padding: 8px 40px 8px 14px; border-radius: 10px; border: 1px solid var(--line); background-color: var(--card); color: var(--fg); font-weight: 600; line-height: 1.2;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+    transition: border-color .15s, box-shadow .15s; }
+  select:hover { border-color: var(--muted); }
+  select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  select option { font-weight: 400; }
+  h2 { margin: 0 0 4px; font-size: 18px; }
+  p { margin: 0; color: var(--muted); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px; }
+  button { font: inherit; font-weight: 600; padding: 9px 16px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); color: var(--fg); cursor: pointer; align-self: flex-start; }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  button.ghost { border-color: transparent; background: transparent; color: var(--muted); padding: 7px 12px; }
+  button.ghost:hover { color: var(--fg); background: var(--sunk); }
+  button.danger { color: var(--warn); }
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .code { font: 700 26px/1.2 ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; color: var(--fg); }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .link { font: 12px/1.4 ui-monospace, Menlo, monospace; word-break: break-all; background: var(--sunk); border: 1px solid var(--line); border-radius: 8px; padding: 8px; color: var(--muted); }
+  .status { font-weight: 600; }
+  .status.ok { color: var(--ok); }
+  ol { margin: 0; padding-left: 20px; color: var(--muted); }
+  ol li + li { margin-top: 4px; }
+  .switch { display: flex; align-items: center; gap: 10px; font-weight: 600; cursor: pointer; }
+  .switch input { width: 20px; height: 20px; accent-color: var(--accent); }
+  dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 14px; margin: 0; }
+  dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; }
+  .pair { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 18px; align-items: start; }
+  #webQr img { display: block; width: 220px; height: 220px; border-radius: 10px; background: #fff; }
+
+  /* ---------------------------------------------------------------- pairing */
+  .cardhead { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+  .cardhead button { align-self: center; flex: none; }
+  .stage { border: 1px solid var(--line); border-radius: 12px; background: var(--sunk); overflow: hidden; }
+  .stagebar { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px 0; }
+  .seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--card); border: 1px solid var(--line); }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 6px 16px; border-radius: 7px; font-size: 14px; }
+  .seg button[aria-selected="true"] { background: var(--accent-soft); color: var(--accent); }
+  .view { padding: 22px 24px 18px; display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center; }
+  .digits { display: flex; gap: 8px; align-items: center; }
+  .digits span { width: 58px; height: 74px; display: grid; place-items: center; border-radius: 12px; background: var(--card); border: 1px solid var(--line);
+    font: 700 40px/1 ui-monospace, "SF Mono", Menlo, monospace; font-variant-numeric: tabular-nums; color: var(--fg); box-shadow: 0 1px 0 rgba(0,0,0,.04); }
+  .digits span:nth-child(3) { margin-right: 14px; }
+  .digits.dim span { color: var(--line); }
+  .qr { padding: 12px; border-radius: 14px; background: #fff; border: 1px solid var(--line); }
+  .qr img { display: block; width: 200px; height: 200px; }
+  .steps { text-align: left; max-width: 440px; }
+  .qrlink { display: flex; gap: 8px; align-items: center; width: 100%; max-width: 440px; }
+  .qrlink .link { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .qrlink button { align-self: center; flex: none; }
+  .done { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 8px 0; }
+  .done .tick { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--ok-soft); color: var(--ok); font-size: 32px; font-weight: 700; }
+  .done b { font-size: 17px; }
+  .stagefoot { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 16px; border-top: 1px solid var(--line); background: var(--card); }
+  .chk { color: var(--muted); font-size: 14px; }
+  .chk b { color: var(--fg); font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; letter-spacing: .05em; margin-left: 6px; }
+  .live { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .live i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+  .live.ok { color: var(--ok); } .live.ok i { background: var(--ok); }
+  .live.off i { background: var(--muted); }
+  .live .mono { font-variant-numeric: tabular-nums; }
+  .live button { padding: 5px 12px; font-size: 13px; }
+  .bar { height: 3px; background: var(--line); }
+  .bar i { display: block; height: 100%; width: 100%; background: var(--accent); transform-origin: left; transition: transform 1s linear; }
+  @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
+
+  /* ---------------------------------------------------------------- Tailscale (secure browser address) */
+  .ts { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--sunk); }
+  .ts.ok { background: var(--ok-soft); border-color: transparent; }
+  .ts.todo { background: var(--accent-soft); border-color: transparent; }
+  .ts-icon { font-size: 20px; line-height: 1.4; }
+  .ts-body { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+  .ts.ok .ts-body b { color: var(--ok); }
+  .ts-actions { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; margin-top: 6px; }
+  .ts-actions a { font-weight: 600; color: var(--accent); text-decoration: none; padding: 9px 4px; }
+  .ts-actions a:hover { text-decoration: underline; }
+  #webSeg { align-self: flex-start; }
+
+  /* ---------------------------------------------------------------- USB install */
+  .usbhow { border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px; background: var(--sunk); }
+  .usbhow summary { cursor: pointer; font-weight: 600; }
+  .usbhow[open] summary { margin-bottom: 8px; }
+  .usbhow ol { margin-bottom: 8px; }
+  .usblist { display: flex; flex-direction: column; gap: 8px; }
+  .phone { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 12px; }
+  .phone b { display: block; }
+  .phone span { color: var(--muted); font-size: 14px; }
+  .phone button { align-self: center; flex: none; }
+  .status.bad { color: var(--warn); }
+
+  @media (max-width: 560px) {
+    .pair { grid-template-columns: 1fr; }
+    .cardhead { flex-direction: column; align-items: flex-start; }
+    .cardhead button { align-self: flex-start; }
+    .digits { gap: 5px; }
+    .digits span { width: 42px; height: 56px; font-size: 30px; border-radius: 10px; }
+    .digits span:nth-child(3) { margin-right: 8px; }
+    .view { padding: 18px 14px 14px; }
+  }
+</style>
+<script src="/app/i18n.js"></script>
+</head>
+<body>
+<main>
+  <div>
+    <h1>Nookpad</h1>
+    <label class="langpick"><span>Bahasa</span> <select id="langSel"></select></label>
+    <p>Panel meja untuk komputer ni: window ikut monitor, tab browser, statistik PC dan muzik di telefon kau.</p>
+  </div>
+
+  <section class="card" aria-labelledby="pairTitle">
+    <div class="cardhead">
+      <div>
+        <h2 id="pairTitle">Pair telefon</h2>
+        <p>Telefon dan komputer mesti dalam Wi-Fi yang sama (atau Tailscale).</p>
+      </div>
+      <button class="primary" id="pairOpen">Pair dengan PIN</button>
+    </div>
+
+    <div class="stage" id="stage" hidden>
+      <div class="stagebar">
+        <div class="seg" role="tablist" aria-label="Cara pair">
+          <button role="tab" id="tabPin" aria-selected="true">PIN</button>
+          <button role="tab" id="tabQr" aria-selected="false">Tunjuk QR</button>
+        </div>
+        <button class="ghost" id="pairClose">Tutup</button>
+      </div>
+
+      <div class="view" id="pinView">
+        <div class="digits dim" id="pin" role="img" aria-label="PIN"><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span><span>·</span></div>
+        <ol class="steps">
+          <li>Di telefon, buka Nookpad (app, atau ikon di Home Screen) dan pilih <b>Pair dengan PIN</b>.</li>
+          <li>Pilih <b id="pinPc">komputer ni</b> dan taip PIN di atas.</li>
+        </ol>
+      </div>
+
+      <div class="view" id="qrView" hidden>
+        <div class="qr" id="qrBox"></div>
+        <ol class="steps">
+          <li>Scan QR ni dengan kamera telefon. Ia buka app Nookpad dan pair terus.</li>
+          <li>Kamera tak boleh? Salin pautan ni dan tampal dalam app: <b>Paste a pairing link</b>.</li>
+        </ol>
+        <div class="qrlink"><div class="link" id="link"></div><button id="copy">Salin</button></div>
+      </div>
+
+      <div class="view" id="doneView" hidden>
+        <div class="done"><div class="tick" aria-hidden="true">✓</div><b>Telefon dah pair</b><p>Kau boleh tutup ni. Telefon dah boleh guna Nookpad.</p></div>
+      </div>
+
+      <div class="stagefoot">
+        <div class="chk">Kod semakan di telefon mesti sama<b id="check">—</b></div>
+        <div class="live" id="live" role="status"><i></i><span id="liveText">Menunggu telefon…</span></div>
+      </div>
+      <div class="bar"><i id="barFill"></i></div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="webTitle">
+    <div>
+      <h2 id="webTitle">Guna telefon tanpa app</h2>
+      <p>iPhone atau Android mana-mana, dalam browser. Tak perlu pasang app Nookpad.</p>
+    </div>
+    <div class="ts" id="tsBox" hidden>
+      <div class="ts-icon" aria-hidden="true" id="tsIcon">🔒</div>
+      <div class="ts-body">
+        <b id="tsTitle">—</b>
+        <p id="tsText"></p>
+        <div class="ts-actions" id="tsActions" hidden>
+          <a href="https://login.tailscale.com/admin/dns" target="_blank" rel="noopener" id="tsAdmin">Buka Tailscale › DNS</a>
+          <button id="tsRetry">Semak semula</button>
+        </div>
+      </div>
+    </div>
+    <div class="seg" role="tablist" aria-label="Telefon ada Tailscale?" id="webSeg" hidden>
+      <button role="tab" id="webTabWifi" aria-selected="true">Wi-Fi sahaja</button>
+      <button role="tab" id="webTabTs" aria-selected="false">Telefon ada Tailscale</button>
+    </div>
+    <div class="pair">
+      <div id="webQr"></div>
+      <div style="display:flex;flex-direction:column;gap:10px;min-width:0">
+        <ol id="webSteps">
+          <li id="stepTs" hidden>Telefon mesti ada app <b>Tailscale</b> dan disambungkan (akaun yang sama dengan komputer ni).</li>
+          <li>Scan QR ni dengan kamera telefon, atau taip alamat ni dalam Safari/Chrome: <b class="code" style="font-size:17px;word-break:break-all" id="webUrl">—</b></li>
+          <li id="stepWarn">Kali pertama, browser beri amaran sijil ("not private"). Tekan <b>Show Details › visit this website</b> (iPhone) atau <b>Advanced › Proceed</b> (Android). Ini sijil komputer kau sendiri; kod semakan nanti mesti <b id="webCheck">—</b>.</li>
+          <li>iPhone: tekan <b>Share › Add to Home Screen</b>, kemudian buka Nookpad dari Home Screen. Android: menu ⋮ › <b>Add to Home screen</b>.</li>
+          <li>Tekan <b>Pair dengan PIN</b> di atas dan taip PIN tu dalam telefon.</li>
+        </ol>
+        <p id="webOther"></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="usbTitle">
+    <div>
+      <h2 id="usbTitle">Pasang app Android (kabel USB)</h2>
+      <p>Komputer ni pasang app Nookpad terus ke telefon Android. Tak kena sekatan "unknown apps", Auto Blocker atau kata laluan akaun vivo.</p>
+    </div>
+    <details class="usbhow" id="usbHow">
+      <summary>Sediakan telefon (sekali je)</summary>
+      <ol>
+        <li>Settings › About phone: tekan <b>Build number</b> 7 kali (Vivo: <b>Software version</b>) untuk buka Developer options.</li>
+        <li>Di <b>Developer options</b>, hidupkan <b>USB debugging</b>. Vivo, Xiaomi, OPPO: hidupkan juga <b>Install via USB</b>.</li>
+        <li>Cucuk telefon ke komputer ni dengan kabel. Bila telefon tanya <b>"Allow USB debugging?"</b>, tekan <b>Allow</b>.</li>
+      </ol>
+      <p>USB debugging bagi komputer yang kau benarkan kawal telefon. Benarkan komputer sendiri je; tarik balik di Developer options › Revoke USB debugging authorisations.</p>
+    </details>
+    <div class="usblist" id="usbList" role="status"><p>Mencari telefon…</p></div>
+    <div class="status" id="usbStatus" role="status"></div>
+  </section>
+
+  <section class="card" aria-labelledby="lookTitle">
+    <div class="cardhead">
+      <div>
+        <h2 id="lookTitle">Rupa panel</h2>
+        <p>Nama dan susunan page, widget dalam setiap page, bahan dan bucu kad, warna, dan latar belakang telefon.</p>
+      </div>
+      <button type="button" class="primary" onclick="location.href='/layout'">Buka dashboard</button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="connTitle">
+    <h2 id="connTitle">Sambungan</h2>
+    <dl>
+      <dt>Komputer</dt><dd id="pc">—</dd>
+      <dt>Alamat untuk telefon</dt><dd id="hosts">—</dd>
+      <dt>Port</dt><dd id="port">—</dd>
+      <dt>Kod semakan</dt><dd id="checkNow">—</dd>
+    </dl>
+    <p>Di Mac: benarkan Nookpad dalam <b>System Settings › Privacy &amp; Security › Accessibility</b> (untuk pindah window) dan <b>Automation</b> (untuk tab Chrome) bila diminta.</p>
+  </section>
+
+  <section class="card" aria-labelledby="loginTitle" id="loginCard" hidden>
+    <h2 id="loginTitle">Mula bila login</h2>
+    <label class="switch"><input type="checkbox" id="loginOn"> <span>Buka Nookpad bila aku login ke komputer ni</span></label>
+    <p id="loginNote"></p>
+    <div class="status" id="loginStatus" role="status"></div>
+  </section>
+
+  <section class="card" aria-labelledby="forgetTitle">
+    <h2 id="forgetTitle">Lupakan semua telefon</h2>
+    <p>Tukar kunci telefon. Semua telefon yang dah pair perlu pair semula.</p>
+    <button class="danger" id="forget">Lupakan semua telefon</button>
+    <div class="status" id="forgetStatus" role="status"></div>
+  </section>
+</main>
+<script>
+const I = window.NookpadI18n, tr = I.tr;
+const $ = (id) => document.getElementById(id);
+async function api(path, method = 'GET') { const r = await fetch(path, { method }); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json().catch(() => ({})); }
+async function loadStatus() {
+  try { const s = await api('/api/pair/status'); $('hosts').textContent = s.hosts.join(', ') || tr('Tiada Wi-Fi'); $('port').textContent = s.port; $('checkNow').textContent = s.check; return s; } catch (_) { return null; }
+}
+const mmss = (ms) => Math.floor(ms / 60000) + ':' + String(Math.floor(ms / 1000) % 60).padStart(2, '0');
+
+// ---------------------------------------------------------------- pairing: PIN first, QR as the other tab
+// One pairing at a time: switching tabs cancels the one showing (the agent's cancel drops both) and starts the other.
+let mode = 'pin', ticker = null, session = null;
+
+function setLive(kind, text, renew) {
+  $('live').className = 'live' + (kind ? ' ' + kind : '');
+  const t = $('liveText'); t.textContent = text;
+  if (renew) { const b = document.createElement('button'); b.textContent = renew; b.onclick = () => start(mode); t.append(' ', b); }
+}
+function showView(v) { for (const id of ['pinView', 'qrView', 'doneView']) $(id).hidden = id !== v; }
+function setTabs() { $('tabPin').setAttribute('aria-selected', mode === 'pin'); $('tabQr').setAttribute('aria-selected', mode === 'qr'); }
+function setPin(pin) {
+  const box = $('pin'); box.classList.toggle('dim', !pin);
+  box.replaceChildren(...[...(pin || '······')].map((c) => { const s = document.createElement('span'); s.textContent = c; return s; }));
+  box.setAttribute('aria-label', pin ? 'PIN ' + pin.split('').join(' ') : 'PIN');
+}
+function bar(frac) { $('barFill').style.transform = 'scaleX(' + Math.max(0, Math.min(1, frac)) + ')'; }
+
+async function start(m) {
+  mode = m; setTabs(); clearInterval(ticker); ticker = null;
+  $('stage').hidden = false; $('pairOpen').hidden = true;
+  showView(m === 'pin' ? 'pinView' : 'qrView');
+  if (m === 'pin') setPin(null); else $('qrBox').replaceChildren();
+  setLive('', tr('Menyediakan…')); bar(1);
+  try {
+    await api('/api/pair/cancel', 'POST').catch(() => {});
+    const r = await api(m === 'pin' ? '/api/pair/pin' : '/api/pair/start', 'POST');
+    if (mode !== m) return; // switched again while waiting
+    session = { claims: r.claims, expiresAt: r.expiresAt, total: Math.max(1, r.expiresAt - Date.now()) };
+    $('check').textContent = r.check; $('pc').textContent = r.pc; $('pinPc').textContent = r.pc;
+    if (m === 'pin') setPin(r.pin);
+    else {
+      const img = new Image(); img.alt = tr('QR code untuk pair telefon');
+      img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(r.qr)));
+      $('qrBox').replaceChildren(img); $('link').textContent = r.link;
+    }
+    tick(); ticker = setInterval(tick, 1000);
+  } catch (e) { setLive('off', 'Tak berjaya (' + e.message + ').', 'Cuba lagi'); }
+}
+
+// once the paired phone has used the panel, the dashboard (Rupa panel, devices) takes over
+async function toDashboard() {
+  for (let i = 0; i < 30; i++) {
+    try { const d = await api('/api/pair/devices'); if (d.devices && d.devices.length) { setTimeout(() => { location.href = '/'; }, 1500); return; } } catch (_) {}
+    await new Promise(r => setTimeout(r, 2000));
+  }
+}
+
+async function tick() {
+  if (!session) return;
+  const left = Math.max(0, session.expiresAt - Date.now());
+  bar(left / session.total);
+  const s = await loadStatus();
+  if (!ticker) return;
+  if (s && s.claims > session.claims) {
+    clearInterval(ticker); ticker = null; showView('doneView'); bar(0); setLive('ok', tr('Dah pair'));
+    toDashboard();
+  } else if (left === 0) {
+    clearInterval(ticker); ticker = null;
+    if (mode === 'pin') setPin(null);
+    setLive('off', (mode === 'pin' ? 'PIN' : 'QR') + tr(' dah tamat.'), mode === 'pin' ? tr('PIN baru') : tr('QR baru'));
+  } else {
+    setLive('', tr('Menunggu telefon · tamat dalam '));
+    const t = document.createElement('span'); t.className = 'mono'; t.textContent = mmss(left); $('liveText').append(t);
+  }
+}
+
+async function closePairing() {
+  clearInterval(ticker); ticker = null; session = null;
+  $('stage').hidden = true; $('pairOpen').hidden = false;
+  await api('/api/pair/cancel', 'POST').catch(() => {});
+}
+
+$('pairOpen').onclick = () => start('pin');
+$('tabPin').onclick = () => { if (mode !== 'pin' || !ticker) start('pin'); };
+$('tabQr').onclick = () => { if (mode !== 'qr' || !ticker) start('qr'); };
+$('pairClose').onclick = closePairing;
+$('copy').onclick = () => { navigator.clipboard.writeText($('link').textContent).then(() => { $('copy').textContent = tr('Disalin'); setTimeout(() => { $('copy').textContent = tr('Salin'); }, 1500); }); };
+
+// ---------------------------------------------------------------- forget every phone
+$('forget').onclick = async () => {
+  if ($('forget').dataset.sure !== '1') { $('forget').dataset.sure = '1'; $('forget').textContent = tr('Tekan sekali lagi untuk sahkan'); return; }
+  await api('/api/pair/forget', 'POST'); $('forget').dataset.sure = ''; $('forget').textContent = tr('Lupakan semua telefon');
+  $('forgetStatus').textContent = tr('Semua telefon dilupakan. Pair semula telefon yang kau nak guna.');
+};
+// Start at login: the same entry setup.sh / setup.ps1 make; it starts the agent that is running now
+function showLogin(s) {
+  if (!s || !s.supported) { $('loginCard').hidden = true; return; }
+  $('loginCard').hidden = false;
+  $('loginOn').checked = s.enabled;
+  let note = s.enabled ? tr('Hidup. Berkuat kuasa pada login seterusnya.') : tr('Tutup. Nookpad tak akan buka sendiri bila login.');
+  if (s.enabled && s.target && s.running && s.target !== s.running) note += tr(' Ia buka salinan lain: ') + s.target + tr('. Tekan dua kali untuk tukar ke salinan ni.');
+  if (!s.installed) note += tr(' Ni salinan development (dotnet run): kalau folder build tu dipadam, ia tak boleh buka. Guna ./setup.sh untuk pasang betul-betul.');
+  $('loginNote').textContent = note;
+}
+api('/api/login-item').then(showLogin).catch(() => {});
+$('loginOn').onchange = async () => {
+  try {
+    const r = await api('/api/login-item?on=' + $('loginOn').checked, 'POST');
+    showLogin(r.state); $('loginStatus').textContent = r.ok ? '' : tr('Tak berjaya: ') + r.error;
+  } catch (e) { $('loginStatus').textContent = tr('Tak berjaya: ') + e.message; }
+};
+
+// the address a phone opens in its browser (the agent serves the panel there)
+// With Tailscale's HTTPS certificate the browser trusts the computer (no warning); without it, the Wi-Fi address and its warning.
+function showWeb(w) {
+  const ts = w.tailscale || {}, secure = !!w.secure;
+  const box = $('tsBox');
+  box.hidden = false; $('tsActions').hidden = true;
+  if (secure) {
+    box.className = 'ts ok'; $('tsIcon').textContent = '🔒';
+    $('tsTitle').textContent = tr('Selamat melalui Tailscale');
+    $('tsText').textContent = tr('Komputer ni guna sijil sebenar untuk ') + ts.name + tr('. Browser terus percaya: takde amaran, dan takde orang dalam Wi-Fi boleh menyamar jadi komputer ni.') +
+      (ts.expires ? tr(' Sijil diperbaharui sendiri (sekarang sah hingga ') + new Date(ts.expires).toLocaleDateString(I.locale()) + ').' : '');
+  } else if (ts.state === 'httpsoff' || ts.state === 'failed') {
+    box.className = 'ts todo'; $('tsIcon').textContent = '⚠️';
+    $('tsTitle').textContent = ts.state === 'httpsoff' ? tr('Satu langkah lagi untuk sambungan selamat') : tr('Tak dapat sijil Tailscale');
+    $('tsText').textContent = ts.state === 'httpsoff'
+      ? tr('Tailscale dah jalan (') + ts.name + tr('), tapi HTTPS belum dihidupkan. Di Tailscale admin › DNS, tekan "Enable HTTPS" (sekali je untuk semua komputer), kemudian tekan Semak semula.')
+      : tr('HTTPS dah hidup tapi "tailscale cert" gagal. Cuba Semak semula sekejap lagi; Nookpad akan cuba sendiri setiap 2 minit.');
+    $('tsActions').hidden = false;
+  } else {
+    box.className = 'ts'; $('tsIcon').textContent = 'ℹ️';
+    $('tsTitle').textContent = tr('Nak buang amaran sijil?');
+    $('tsText').textContent = tr('Pasang Tailscale di komputer ni dan di telefon, dan hidupkan HTTPS di Tailscale admin › DNS. Nookpad akan guna sijil sebenar dengan sendiri.');
+  }
+  web = w;
+  // with a secure address there are two QR codes: the Wi-Fi address first (works on any phone on this Wi-Fi), and
+  // Tailscale (no certificate warning, but the phone needs Tailscale)
+  $('webSeg').hidden = !secure || !w.wifiQr;
+  renderWeb();
+}
+let web = null, webMode = 'wifi';
+function renderWeb() {
+  const w = web; if (!w) return;
+  const useTs = !!w.secure && webMode === 'ts';
+  $('webTabTs').setAttribute('aria-selected', useTs); $('webTabWifi').setAttribute('aria-selected', !useTs);
+  $('stepTs').hidden = !useTs; $('stepWarn').hidden = useTs;
+  const url = useTs ? w.secure : w.urls[0], qr = useTs ? w.qr : (w.wifiQr || w.qr);
+  if (!url || !qr) { $('webUrl').textContent = tr('Tiada Wi-Fi'); $('webQr').replaceChildren(); $('webOther').textContent = ''; return; }
+  $('webUrl').textContent = url;
+  const others = w.urls.filter((u) => u !== url);
+  $('webOther').textContent = useTs ? '' : w.secure
+    ? tr('Telefon mesti dalam Wi-Fi yang sama dengan komputer ni.') + (others.length ? tr(' Alamat lain: ') + others.join(', ') : '')
+    : (others.length ? tr('Alamat lain (contoh Tailscale): ') + others.join(', ') : '');
+  const img = new Image(); img.alt = tr('QR code alamat Nookpad untuk telefon');
+  img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(qr)));
+  $('webQr').replaceChildren(img);
+}
+$('webTabTs').onclick = () => { webMode = 'ts'; renderWeb(); };
+$('webTabWifi').onclick = () => { webMode = 'wifi'; renderWeb(); };
+api('/api/pair/web').then(showWeb).catch(() => {});
+$('tsRetry').onclick = async () => {
+  $('tsRetry').disabled = true; $('tsRetry').textContent = tr('Menyemak…');
+  try { showWeb(await api('/api/pair/tailscale', 'POST')); } catch (_) {}
+  $('tsRetry').disabled = false; $('tsRetry').textContent = tr('Semak semula');
+};
+// ---------------------------------------------------------------- the Android app over USB (adb)
+let usbBusy = false;
+function usbRow(title, note, button) {
+  const row = document.createElement('div'); row.className = 'phone';
+  const text = document.createElement('div'); const b = document.createElement('b'); b.textContent = title; text.append(b);
+  if (note) { const n = document.createElement('span'); n.textContent = note; text.append(n); }
+  row.append(text); if (button) row.append(button); return row;
+}
+function usbNote(text) { const p = document.createElement('p'); p.textContent = text; return p; }
+async function loadUsb() {
+  if (usbBusy || document.hidden) return;
+  let u; try { u = await api('/api/pair/usb'); } catch (_) { return; }
+  if (usbBusy) return;
+  const list = $('usbList');
+  if (!u.adb) { list.replaceChildren(usbNote(tr('Komputer ni tiada adb (Android platform-tools). Mac: brew install android-platform-tools. Windows: pasang "SDK Platform Tools" dari developer.android.com, kemudian buka semula page ni.'))); return; }
+  if (!u.apk) { list.replaceChildren(usbNote(tr('Fail app Android belum ada di sini. Jalankan setup sekali lagi (./setup.sh atau setup.ps1) untuk bina dia.'))); return; }
+  if (!u.phones.length) { list.replaceChildren(usbNote(tr('Tiada telefon. Cucuk telefon Android dengan kabel dan hidupkan USB debugging (tengok "Sediakan telefon").'))); return; }
+  list.replaceChildren(...u.phones.map((p) => {
+    const name = p.model || p.serial;
+    if (p.state === 'unauthorized') return usbRow(name, tr('Buka kunci telefon dan tekan Allow pada "Allow USB debugging?".'));
+    if (p.state !== 'device') return usbRow(name, tr('Telefon belum sedia (') + p.state + tr('). Cabut dan cucuk semula kabel.'));
+    const b = document.createElement('button'); b.className = 'primary'; b.textContent = tr('Pasang Nookpad');
+    b.onclick = () => usbInstall(p.serial, b);
+    return usbRow(name, tr('Sedia'), b);
+  }));
+}
+async function usbInstall(serial, button) {
+  usbBusy = true; button.disabled = true; button.textContent = tr('Memasang…');
+  $('usbStatus').className = 'status'; $('usbStatus').textContent = tr('Memasang… Kalau telefon tanya "Install via USB?", tekan Install.');
+  try {
+    const r = await api('/api/pair/usb/install?serial=' + encodeURIComponent(serial), 'POST');
+    $('usbStatus').className = 'status ' + (r.ok ? 'ok' : 'bad'); $('usbStatus').textContent = tr(r.message);
+  } catch (e) { $('usbStatus').className = 'status bad'; $('usbStatus').textContent = tr('Tak berjaya: ') + e.message; }
+  usbBusy = false; loadUsb();
+}
+loadUsb(); setInterval(loadUsb, 3000);
+loadStatus().then((s) => { if (s) $('webCheck').textContent = s.check; });
+// the language is the dashboard's: kept with the layout, so the phone, the dashboard and this page follow one choice
+async function useLanguage(pref) {
+  I.setLang(pref); I.remember(); I.populateSelect($('langSel')); I.applyDom(document.body);
+  document.querySelector('.langpick span').textContent = tr('Bahasa');
+  if (typeof loadUsb === 'function' && !usbBusy) loadUsb(); if (web) showWeb(web);
+}
+$('langSel').onchange = async () => {
+  const pref = $('langSel').value; useLanguage(pref);
+  try { const d = await (await fetch('/api/panel-layout', { cache: 'no-store' })).json(); d.layout.language = pref; await fetch('/api/panel-layout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d.layout) }); } catch (_) {}
+};
+fetch('/api/panel-layout', { cache: 'no-store' }).then((r) => r.json()).then((d) => useLanguage(d.layout.language || 'en')).catch(() => useLanguage(I.getPref()));
+$('pc').textContent = location.hostname;
+</script>
+</body>
+</html>

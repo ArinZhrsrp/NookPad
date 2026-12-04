@@ -1,4 +1,4 @@
-// DeskDeck in a phone's browser (Safari, Chrome), without the app: the agent serves this panel at https://<computer>:8776/app/.
+// Nookpad in a phone's browser (Safari, Chrome), without the app: the agent serves this panel at https://<computer>:8776/app/.
 // The phone pairs here with the PIN shown on the computer, keeps the phone key in this browser, and sends it on every
 // request (the app does that itself, so inside the Android and iOS apps this file does nothing).
 // On an iPhone, a page added to the Home Screen keeps its own storage, apart from Safari: pair from the Home Screen icon.
@@ -6,7 +6,8 @@
   'use strict';
   if (location.protocol !== 'https:' || location.pathname.indexOf('/app/') !== 0) return;
 
-  var KEY = 'deskdeck.token';
+  var tr = (window.NookpadI18n && window.NookpadI18n.tr) || function (t) { return t; };
+  var KEY = 'nookpad.token';
   function load() { try { return localStorage.getItem(KEY); } catch (_) { return null; } }
   function save(t) { try { if (t) localStorage.setItem(KEY, t); else localStorage.removeItem(KEY); } catch (_) {} }
   var token = load();
@@ -62,11 +63,11 @@
   function proof(pin, fp) { return hmac(utf8(pin), utf8(fp.toLowerCase())); }
 
   // ---------------------------------------------------------------- what panel.js uses
-  window.DeskDeckWeb = {
-    headers: function () { return { 'X-PhoneBox-Panel': '1', 'Authorization': 'Bearer ' + token }; },
+  window.NookpadWeb = {
+    headers: function () { return { 'X-Nookpad-Panel': '1', 'Authorization': 'Bearer ' + token }; },
     paired: function () { return !!token; },
     // the computer refused the key (every phone forgotten, or a new install): pair again
-    refused: function () { if (token) { save(null); token = null; showPairing('Komputer tak kenal telefon ni lagi. Pair semula.'); } },
+    refused: function () { if (token) { save(null); token = null; showPairing(tr('Komputer tak kenal telefon ni lagi. Pair semula.')); } },
     proof: proof,
   };
 
@@ -80,23 +81,23 @@
     if (document.getElementById('webpair')) return;
     var box = el('div', 'webpair'); box.id = 'webpair';
     var card = el('div', 'webpair-card');
-    card.appendChild(el('h1', null, 'DeskDeck'));
-    var who = el('p', 'webpair-who', 'Mencari komputer…');
+    card.appendChild(el('h1', null, 'Nookpad'));
+    var who = el('p', 'webpair-who', tr('Mencari komputer…'));
     card.appendChild(who);
     if (note) card.appendChild(el('p', 'webpair-note', note));
 
     if (ios && !standalone) {
       var tip = el('div', 'webpair-tip');
-      tip.appendChild(el('b', null, 'Buka macam app: '));
-      tip.appendChild(document.createTextNode('tekan Share (kotak dengan anak panah) › Add to Home Screen, kemudian buka DeskDeck dari Home Screen dan pair di sana. Pair di sini cuma untuk Safari.'));
+      tip.appendChild(el('b', null, tr('Buka macam app: ')));
+      tip.appendChild(document.createTextNode(tr('tekan Share (kotak dengan anak panah) › Add to Home Screen, kemudian buka Nookpad dari Home Screen dan pair di sana. Pair di sini cuma untuk Safari.')));
       card.appendChild(tip);
     }
 
-    var steps = el('p', 'webpair-steps', 'Di komputer, buka page DeskDeck dan tekan "Pair dengan PIN". Taip PIN tu di sini:');
+    var steps = el('p', 'webpair-steps', tr('Di komputer, buka page Nookpad dan tekan "Pair dengan PIN". Taip PIN tu di sini:'));
     card.appendChild(steps);
     var form = el('form', 'webpair-form');
     var input = el('input'); input.type = 'text'; input.inputMode = 'numeric'; input.autocomplete = 'one-time-code';
-    input.maxLength = 6; input.placeholder = '••••••'; input.setAttribute('aria-label', 'PIN 6 digit');
+    input.maxLength = 6; input.placeholder = '••••••'; input.setAttribute('aria-label', tr('PIN 6 digit'));
     var button = el('button', null, 'Pair'); button.type = 'submit'; button.disabled = true;
     form.appendChild(input); form.appendChild(button);
     card.appendChild(form);
@@ -110,10 +111,10 @@
     var hello = null;
     fetch('/api/pair/hello', { cache: 'no-store' }).then(function (r) { return r.json(); }).then(function (h) {
       hello = h;
-      who.textContent = 'Komputer: ' + h.pc;
-      check.textContent = 'Kod semakan: ' + h.check + ' (mesti sama dengan page DeskDeck di komputer)';
+      who.textContent = tr('Komputer: ') + h.pc;
+      check.textContent = tr('Kod semakan: ') + h.check + tr(' (mesti sama dengan page Nookpad di komputer)');
       button.disabled = input.value.length !== 6;
-    }).catch(function () { who.textContent = 'Tak dapat sambung ke komputer. Pastikan Wi-Fi sama.'; });
+    }).catch(function () { who.textContent = tr('Tak dapat sambung ke komputer. Pastikan Wi-Fi sama.'); });
 
     input.addEventListener('input', function () {
       input.value = input.value.replace(/\D/g, '').slice(0, 6);
@@ -123,13 +124,13 @@
       ev.preventDefault();
       if (!hello || input.value.length !== 6) return;
       button.disabled = true; status.textContent = 'Pairing…';
-      fetch('/api/pair/claim', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-PhoneBox-Model': ios ? 'iPhone (browser)' : 'Browser' },
+      fetch('/api/pair/claim', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Nookpad-Model': ios ? 'iPhone (browser)' : 'Browser' },
         body: JSON.stringify({ proof: proof(input.value, hello.fingerprint) }) })
         .then(function (r) { if (r.status === 403) throw new Error('pin'); if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
         .then(function (j) { token = j.token; save(token); location.reload(); })
         .catch(function (e) {
           button.disabled = false;
-          status.textContent = e.message === 'pin' ? 'PIN salah atau dah tamat. PIN cuma sah 2 minit; minta PIN baru di komputer.' : 'Tak berjaya (' + e.message + ').';
+          status.textContent = e.message === 'pin' ? tr('PIN salah atau dah tamat. PIN cuma sah 2 minit; minta PIN baru di komputer.') : tr('Tak berjaya (') + e.message + ').';
         });
     });
     setTimeout(function () { input.focus(); }, 300);

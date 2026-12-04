@@ -1,0 +1,1013 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nookpad</title>
+<link rel="icon" type="image/png" sizes="64x64" href="data:image/png;base64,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">
+<style>
+  /* Nookpad's dashboard on the computer, laid out with a top bar with the phone's state and Save, sections
+     on the left, and a page editor where widgets sit on the phone's 12 × 6 grid. */
+  :root { --bg: #f4f5f7; --card: #ffffff; --sunk: #eef0f3; --fg: #15191e; --muted: #5d6773; --line: #dde1e6; --accent: #0f8f7e; --accent-fg: #ffffff; --ok: #1a7f37; --warn: #b42318; --board: #0b0f14; --tile: #1b2330; --tile-line: #2c3646; --tile-fg: #e8edf3; color-scheme: light; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --card: #151b23; --sunk: #10151c; --fg: #e6edf3; --muted: #8b96a3; --line: #262e38; --accent: #2bb39e; --accent-fg: #04201b; --ok: #3fb950; --warn: #ff7b72; --board: #06090d; --tile: #18202b; --tile-line: #2a3442; color-scheme: dark; } }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 -apple-system, "Segoe UI", system-ui, sans-serif; }
+  button, select, input { font: inherit; color: inherit; }
+  /* every dropdown: no native arrow; a small chevron drawn in the muted colour, with room to its right */
+  select { appearance: none; -webkit-appearance: none; cursor: pointer; padding: 8px 40px 8px 14px; border-radius: 10px; border: 1px solid var(--line); background-color: var(--card); color: var(--fg); font-weight: 600; line-height: 1.2;
+    background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+    background-position: calc(100% - 20px) 52%, calc(100% - 14px) 52%; background-size: 6px 6px, 6px 6px; background-repeat: no-repeat;
+    transition: border-color .15s, box-shadow .15s; }
+  select:hover { border-color: var(--muted); }
+  select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 25%, transparent); }
+  select option { font-weight: 400; }
+  button { font-weight: 600; padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line); background: var(--card); cursor: pointer; }
+  button:hover:not(:disabled) { background: var(--sunk); }
+  button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+  button.primary:hover:not(:disabled) { background: var(--accent); filter: brightness(1.08); }
+  button.danger { color: var(--warn); }
+  button.icon { padding: 6px 10px; min-width: 38px; }
+  button:disabled { opacity: .45; cursor: default; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  input[type=text], input[type=number], input[type=search] { padding: 8px 10px; border-radius: 9px; border: 1px solid var(--line); background: var(--sunk); min-width: 0; width: 100%; }
+  h2 { margin: 0; font-size: 24px; letter-spacing: -.01em; }
+  h3 { margin: 0; font-size: 17px; }
+  p { margin: 0; color: var(--muted); }
+  a { color: var(--accent); }
+
+  /* ---------------------------------------------------------------- top bar */
+  .topbar { position: sticky; top: 0; z-index: 5; display: flex; align-items: center; gap: 14px; padding: 12px 24px; background: var(--card); border-bottom: 1px solid var(--line); }
+  .topbar img { width: 28px; height: 28px; border-radius: 7px; }
+  .topbar b { font-size: 19px; }
+  .pill { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px; border-radius: 999px; background: var(--sunk); border: 1px solid var(--line); font-size: 14px; font-weight: 600; color: var(--muted); }
+  .pill i { width: 9px; height: 9px; border-radius: 50%; background: var(--line); }
+  .pill.on { color: var(--fg); }
+  .pill.on i { background: var(--ok); }
+  .topbar .grow { flex: 1; }
+  .topbar .saved { color: var(--muted); font-size: 14px; }
+
+  /* ---------------------------------------------------------------- layout */
+  .shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 28px; max-width: 1500px; margin: 0 auto; padding: 24px; }
+  nav.side { display: flex; flex-direction: column; gap: 4px; position: sticky; top: 84px; align-self: start; }
+  nav.side button, nav.side a { text-align: left; border: 1px solid transparent; background: none; padding: 10px 14px; border-radius: 10px; color: var(--muted); font-weight: 600; text-decoration: none; }
+  nav.side button[aria-current="true"] { background: var(--card); border-color: var(--line); color: var(--fg); }
+  nav.side button:hover, nav.side a:hover { color: var(--fg); background: none; }
+  nav.side .idx-filter input { width: 100%; box-sizing: border-box; margin-bottom: 8px; }
+  .idx-group { margin-bottom: 10px; } .idx-head { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 14px 4px; opacity: .8; }
+  nav.side button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 8px 14px; font-size: 14px; } nav.side button[hidden] { display: none; } .idx-ic { width: 18px; text-align: center; }
+  #idxEmpty { color: var(--muted); font-size: 13px; padding: 0 14px; }
+  nav.side .sep { height: 1px; background: var(--line); margin: 8px 6px; }
+  section.view { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+  dialog { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; background: var(--card); color: var(--fg); width: min(720px, calc(100vw - 32px)); max-height: 86vh; overflow: auto; }
+  dialog::backdrop { background: rgba(0, 0, 0, .45); }
+  .tplhead { display: flex; align-items: center; justify-content: space-between; } .tplhead h2 { margin: 0; font-size: 18px; }
+  .tplnote { color: var(--muted); margin: 6px 0 14px; }
+  .tpls { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+  .tpl { border: 1px solid var(--line); border-radius: 12px; padding: 14px; display: flex; flex-direction: column; gap: 8px; background: var(--sunk); }
+  .tplgrp { grid-column: 1 / -1; margin: 8px 0 0; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+  .tpl h3 { margin: 0; font-size: 15px; } .tpl p { margin: 0; color: var(--muted); font-size: 13px; }
+  .tpl .chips { display: flex; flex-wrap: wrap; gap: 6px; } .tpl .chips span { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+
+  /* ---------------------------------------------------------------- pages */
+  .pages-shell { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: 20px; align-items: start; }
+  .plist { display: flex; flex-direction: column; gap: 4px; }
+  .plist button.pg { display: grid; grid-template-columns: 22px minmax(0, 1fr) auto; gap: 10px; align-items: center; border: 1px solid transparent; background: none; padding: 10px 12px; text-align: left; }
+  .plist button.pg .n { color: var(--muted); font-weight: 600; text-align: right; }
+  .plist button.pg .t { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .plist button.pg .c { font-size: 12.5px; color: var(--muted); background: var(--sunk); border-radius: 999px; padding: 0 8px; }
+  .plist button.pg[aria-current="true"] { background: var(--card); border-color: var(--line); }
+  .plist button.pg.off .t { color: var(--muted); text-decoration: line-through; }
+  .plist .new { margin-top: 6px; border-style: dashed; }
+  .editor { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+  .ptop { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+  .ptop input[type=text] { flex: 1; min-width: 180px; font-size: 18px; font-weight: 600; width: auto; }
+  .toggle { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; cursor: pointer; }
+  .toggle input { appearance: none; width: 42px; height: 24px; border-radius: 999px; background: var(--line); position: relative; cursor: pointer; transition: background .15s; margin: 0; }
+  .toggle input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; transition: transform .15s; }
+  .toggle input:checked { background: var(--accent); }
+  .toggle input:checked::after { transform: translateX(18px); }
+  .pacts { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pacts .grow { flex: 1; }
+
+  /* the phone: 12 × 6 cells */
+  .modes { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--sunk); border: 1px solid var(--line); align-self: flex-start; }
+  .modes button { border: 0; background: transparent; color: var(--muted); padding: 5px 14px; border-radius: 7px; font-size: 14px; }
+  .modes button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .phone { background: var(--board); border-radius: 30px; padding: 16px; box-shadow: 0 12px 30px rgba(0,0,0,.18); }
+  .board { position: relative; width: 100%; aspect-ratio: 690 / 300; user-select: none; touch-action: none; border-radius: 14px;
+    background-image: linear-gradient(to right, rgba(255,255,255,.05) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: calc(100% / 12) calc(100% / 6); }
+  .tile { position: absolute; padding: 4px; }
+  .tile > div { position: relative; width: 100%; height: 100%; border-radius: 14px; background: var(--tile); border: 1px solid var(--tile-line); color: var(--tile-fg);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; text-align: center; cursor: grab; overflow: hidden; padding: 6px; }
+  .tile.sel > div { border: 2px solid var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 30%, transparent); }
+  .tile.drag > div { cursor: grabbing; opacity: .85; }
+  .tile .ic { font-size: 30px; line-height: 1; }
+  .tile b { font-size: 14px; }
+  .tile small { font-size: 12px; color: #9aa6b4; }
+  .tile .grip { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; background: linear-gradient(135deg, transparent 50%, var(--accent) 50%); border-bottom-right-radius: 12px; }
+  .board .empty { position: absolute; inset: 0; display: grid; place-items: center; color: #8b96a3; font-size: 15px; padding: 20px; text-align: center; }
+  .frame { width: 100%; aspect-ratio: 780 / 360; border-radius: 14px; overflow: hidden; position: relative; }
+  .frame iframe { position: absolute; left: 0; top: 0; width: 780px; height: 360px; border: 0; transform-origin: 0 0; }
+  .hint { color: var(--muted); font-size: 14px; }
+
+  .below { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+  .whead { display: flex; align-items: center; gap: 10px; }
+  .whead .ic { font-size: 22px; }
+  .whead h3 { flex: 1; }
+  .opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; margin-top: 12px; } .opts:empty { display: none; }
+  .opts label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+  .nums { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .nums label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+  .catalog { display: flex; flex-direction: column; gap: 2px; max-height: 420px; overflow-y: auto; }
+  .catalog .grp { color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 10px 10px 4px; }
+  .catalog button { display: grid; grid-template-columns: 32px minmax(0, 1fr); gap: 10px; align-items: center; text-align: left; border: 0; background: none; padding: 8px 10px; font-weight: 400; }
+  .catalog button .ic { font-size: 22px; text-align: center; }
+  .catalog button b { display: block; }
+  .catalog button span span { color: var(--muted); font-size: 13.5px; }
+
+  /* ---------------------------------------------------------------- look */
+  .look { display: grid; grid-template-columns: minmax(0, 480px) minmax(0, 1fr); gap: 20px; align-items: start; }
+  .look .stack { display: flex; flex-direction: column; gap: 16px; }
+  .look .stick { position: sticky; top: 84px; }
+  .row { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 10px; align-items: center; }
+  .row > span { color: var(--muted); font-weight: 600; font-size: 14px; }
+  .seg { display: inline-flex; flex-wrap: wrap; padding: 3px; border-radius: 10px; background: var(--sunk); border: 1px solid var(--line); gap: 2px; justify-self: start; }
+  .seg button { border: 0; background: transparent; color: var(--muted); padding: 5px 12px; border-radius: 7px; font-size: 14px; }
+  .seg button[aria-pressed="true"] { background: var(--card); color: var(--fg); box-shadow: 0 1px 2px rgba(0,0,0,.12); }
+  .range { display: flex; align-items: center; gap: 10px; }
+  .range input { flex: 1; accent-color: var(--accent); }
+  .range output { width: 44px; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+  .colors { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .colors label { display: inline-flex; align-items: center; gap: 6px; font-size: 13.5px; color: var(--muted); font-weight: 600; }
+  input[type=color] { width: 34px; height: 28px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: none; cursor: pointer; }
+  .ws { display: grid; gap: 16px; max-width: 720px; }
+  .searchrow { display: flex; gap: 8px; flex-wrap: wrap; }
+  .searchrow input { flex: 1 1 200px; }
+  .results { display: flex; flex-direction: column; gap: 4px; }
+  .results button { text-align: left; font-weight: 500; }
+  .results small { color: var(--muted); }
+  .nums3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .nums3 label { display: flex; flex-direction: column; gap: 4px; color: var(--muted); font-size: 13.5px; font-weight: 600; }
+  .cals { display: flex; flex-direction: column; gap: 8px; }
+  .scrow { display: grid; grid-template-columns: 54px 130px 140px minmax(0, 1fr) 120px 44px auto; gap: 8px; align-items: center; }
+  @media (max-width: 900px) { .scrow { grid-template-columns: 54px minmax(0, 1fr) auto; } .scrow > :nth-child(n+3):not(:last-child) { grid-column: 1 / -1; } }
+  .rlrow { display: grid; grid-template-columns: auto 120px 1fr 110px 1fr 1fr auto; gap: 8px; align-items: center; }
+  @media (max-width: 1000px) { .rlrow { grid-template-columns: auto minmax(0, 1fr) auto; } .rlrow > :nth-child(n+3):not(:last-child) { grid-column: 1 / -1; } }
+  .sc-icon { text-align: center; padding-left: 4px; padding-right: 4px; } .sc-color { padding: 2px; height: 36px; width: 44px; }
+  .calrow { display: grid; grid-template-columns: 150px minmax(0, 1fr) auto; gap: 8px; align-items: center; }
+  @media (max-width: 760px) { .calrow { grid-template-columns: minmax(0, 1fr) auto; } .calrow input:nth-child(2) { grid-column: 1 / -1; grid-row: 2; } }
+  .thumb { width: 72px; height: 40px; border-radius: 8px; border: 1px solid var(--line); background: center / cover no-repeat var(--sunk); }
+
+  /* ---------------------------------------------------------------- devices */
+  .devs { display: flex; flex-direction: column; gap: 8px; }
+  .dev { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 12px; background: var(--sunk); border: 1px solid var(--line); }
+  .dev i { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+  .dev.on i { background: var(--ok); box-shadow: 0 0 0 4px color-mix(in srgb, var(--ok) 22%, transparent); }
+  .dev b { display: block; }
+  .dev small { color: var(--muted); font-size: 13px; }
+
+  @media (max-width: 1100px) { .pages-shell, .below, .look { grid-template-columns: minmax(0, 1fr); } .look .stick { position: static; } }
+  @media (max-width: 760px) { .shell { grid-template-columns: minmax(0, 1fr); padding: 16px; } nav.side { position: static; flex-direction: row; flex-wrap: wrap; } .topbar { flex-wrap: wrap; padding: 10px 16px; } }
+</style>
+<script src="/app/i18n.js"></script>
+</head>
+<body>
+<dialog id="tplDlg" aria-labelledby="tplTitle">
+  <div class="tplhead"><h2 id="tplTitle">Templates</h2><button type="button" id="tplClose" aria-label="Close">✕</button></div>
+  <p class="tplnote">A setup becomes a new profile, so your current setup stays as it is (your look, language, place and calendars come along). A page is added to the end of the profile you are in.</p>
+  <div class="tpls" id="tpls"></div>
+</dialog>
+<header class="topbar">
+  <img src="data:image/png;base64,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" alt="">
+  <b>Nookpad</b>
+  <span class="pill" id="phonePill" role="status"><i></i><span id="phoneText">Tiada telefon bersambung</span></span>
+  <span class="grow"></span>
+  <span class="saved" id="status" role="status"></span>
+  <select id="profSel" title="Profile" aria-label="Profile"></select>
+  <button type="button" id="tplOpen" title="Templates" aria-label="Templates">Templates</button>
+  <button type="button" id="profNew" title="New profile" aria-label="New profile">＋</button>
+  <button type="button" id="profRename" title="Rename profile" aria-label="Rename profile">✎</button>
+  <button type="button" id="profDelete" title="Delete profile" aria-label="Delete profile">🗑</button>
+  <select id="langSel" title="Bahasa" aria-label="Bahasa"></select>
+  <button type="button" id="revert" disabled>Batal perubahan</button>
+  <button type="button" class="primary" id="save" disabled>Simpan</button>
+</header>
+
+<div class="shell">
+  <nav class="side" aria-label="Bahagian">
+    <div class="idx-filter"><input type="search" id="idxFilter" placeholder="Filter settings" aria-label="Filter settings"></div>
+    <div id="idxList"></div>
+    <p id="idxEmpty" hidden>No setting matches</p>
+    <div class="sep"></div>
+    <a href="/settings">Pair telefon & tetapan</a>
+  </nav>
+
+  <!-- ================================================================ pages -->
+  <section class="view" id="view-pages" aria-labelledby="pagesTitle">
+    <div>
+      <h2 id="pagesTitle">Page</h2>
+      <p>Setiap page ialah grid 12 × 6. Pilih page di kiri, susun widget di atas telefon di bawah, dan simpan. Di telefon, swipe atas/bawah atau tekan rail di kanan untuk tukar page.</p>
+    </div>
+    <div class="pages-shell">
+      <div class="plist" id="plist" role="list"></div>
+      <div class="editor">
+        <div class="card">
+          <div class="ptop">
+            <input type="text" id="pTitle" maxlength="24" aria-label="Nama page">
+            <label class="toggle"><input type="checkbox" id="pShown"> Ditunjuk</label>
+            <button type="button" class="icon" id="pUp" aria-label="Naikkan page">↑</button>
+            <button type="button" class="icon" id="pDown" aria-label="Turunkan page">↓</button>
+          </div>
+          <div class="pacts">
+            <button type="button" id="pClear">Kosongkan</button>
+            <span class="grow"></span>
+            <button type="button" class="danger" id="pDelete">Buang page</button>
+          </div>
+        </div>
+        <div class="modes" role="group" aria-label="Paparan">
+          <button type="button" id="modeArrange" aria-pressed="true">Susun</button>
+          <button type="button" id="modeLive" aria-pressed="false">Pratonton langsung</button>
+        </div>
+        <div class="phone">
+          <div class="board" id="board" aria-label="Grid page"></div>
+          <div class="frame" id="liveFrame" hidden></div>
+        </div>
+        <p class="hint" id="hint"></p>
+        <div class="below">
+          <div class="card" id="wcard">
+            <div class="whead"><span class="ic" id="wIcon"></span><h3 id="wName"></h3><button type="button" class="danger" id="wRemove">Buang</button></div>
+            <p id="wDesc"></p>
+            <div class="nums">
+              <label>Lajur <input type="number" id="wX" min="0" max="11"></label>
+              <label>Baris <input type="number" id="wY" min="0" max="5"></label>
+              <label>Lebar <input type="number" id="wW" min="1" max="12"></label>
+              <label>Tinggi <input type="number" id="wH" min="1" max="6"></label>
+            </div>
+            <div class="opts" id="wOpts"></div>
+          </div>
+          <div class="card" id="wnone"><h3>Tiada widget dipilih</h3><p>Klik widget di atas telefon untuk ubah kedudukan dan saiznya, atau tambah widget dari senarai sebelah.</p></div>
+          <div class="card">
+            <h3>Tambah widget</h3>
+            <input type="search" id="wSearch" placeholder="Cari widget…" aria-label="Cari widget">
+            <div class="catalog" id="catalog"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ look -->
+  <section class="view" id="view-look" aria-labelledby="lookTitle" hidden>
+    <div>
+      <h2 id="lookTitle">Rupa</h2>
+      <p>Bahan dan bucu kad, warna, dan latar belakang. Pratonton di sebelah ikut perubahan terus; telefon berubah bila kau simpan.</p>
+    </div>
+    <div class="look">
+      <div class="stack">
+        <div class="card">
+          <h3>Kad</h3>
+          <div class="row"><span>Bahan</span><div class="seg" id="material" role="group" aria-label="Bahan kad"></div></div>
+          <div class="row"><span>Bucu</span><div class="range"><input type="range" id="radius" min="0" max="32" step="1" aria-label="Bucu kad"><output id="radiusOut"></output></div></div>
+          <div class="row"><span>Warna</span><div class="colors" id="colors"></div></div>
+        </div>
+        <div class="card">
+          <h3>Latar belakang</h3>
+          <div class="row"><span>Jenis</span><div class="seg" id="background" role="group" aria-label="Latar belakang"></div></div>
+          <div class="row" id="bgColorsRow"><span>Warna</span><div class="colors">
+            <label>Pertama <input type="color" id="bgColor"></label>
+            <label id="bgColor2Label">Kedua <input type="color" id="bgColor2"></label>
+          </div></div>
+          <div class="row" id="bgImageRow"><span>Gambar</span><div class="colors">
+            <span class="thumb" id="bgThumb"></span>
+            <button type="button" id="pickImage">Pilih gambar…</button>
+            <input type="file" id="bgFile" accept="image/*" hidden>
+          </div></div>
+        </div>
+        <div><button type="button" class="danger" id="reset">Set semula semua ke asal</button></div>
+      </div>
+      <div class="stick"><div class="phone"><div class="frame" id="lookFrame"></div></div></div>
+    </div>
+  </section>
+
+  <!-- ================================================================ widget settings -->
+  <section class="view" id="view-settings" aria-labelledby="wsTitle" hidden>
+    <div>
+      <h2 id="wsTitle">Widget settings</h2>
+      <p>What the time and weather widgets need. Saved with the pages; phones follow within 20 seconds.</p>
+    </div>
+    <div class="ws">
+      <div class="card">
+        <h3>Place</h3>
+        <p>The weather, air quality and prayer times follow this place.</p>
+        <div class="row"><span>Place</span><b id="placeNow">No place chosen</b></div>
+        <div class="searchrow"><input type="search" id="placeQ" placeholder="Search a city…" aria-label="Search a city…"><button type="button" id="placeGo">Search</button><button type="button" id="placeClear">Clear place</button></div>
+        <div class="results" id="placeList" role="list"></div>
+        <div class="row"><span>Temperature</span><select id="units" aria-label="Temperature"><option value="c">Celsius</option><option value="f">Fahrenheit</option></select></div>
+        <div class="row"><span>Prayer times method</span><select id="prayer" aria-label="Prayer times method"></select></div>
+      </div>
+      <div class="card">
+        <h3>Pomodoro</h3>
+        <div class="nums3">
+          <label>Focus (min) <input type="number" id="poW" min="1" max="180"></label>
+          <label>Short break (min) <input type="number" id="poS" min="1" max="180"></label>
+          <label>Long break (min) <input type="number" id="poL" min="1" max="180"></label>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Calendars</h3>
+        <p>Paste the secret ICS address of a calendar (Google Calendar › Settings › Integrate calendar › Secret address in iCal format; Outlook and iCloud have a similar link). Only this computer reads it; the phones get the events.</p>
+        <div class="cals" id="cals"></div>
+        <div><button type="button" id="calAdd">Add calendar</button> <small id="calNote"></small></div>
+      </div>
+      <div class="card">
+        <h3>World clocks</h3>
+        <p>Cities for the World clock widget: a name and a time zone such as Asia/Tokyo or Europe/London. At most 8.</p>
+        <div class="cals" id="zns"></div>
+        <div><button type="button" id="znAdd">Add city</button></div>
+      </div>
+      <div class="card">
+        <h3>Shortcuts</h3>
+        <p>Buttons for the Shortcuts widget. Phones can only press these, never type a command. Fill in "App" to also show a button in the App console while that app is in front (for example Safari).</p>
+        <div class="cals" id="scs"></div>
+        <div><button type="button" id="scAdd">Add shortcut</button> <small id="scNote"></small></div>
+      </div>
+      <div class="card">
+        <h3>Phone bridge</h3>
+        <p>Let the Android app send things to this computer. Both are off until you turn them on here, and the phone has its own switches too (Phone bridge screen in the app). Nothing is stored. macOS only for now.</p>
+        <label class="row"><span>Phone text goes to this computer's clipboard</span><input type="checkbox" id="brClip"></label>
+        <label class="row"><span>Show the phone's notifications on this computer</span><input type="checkbox" id="brNote"></label>
+      </div>
+      <div class="card">
+        <h3>Panel behaviour</h3>
+        <p>How the phone moves by itself. 0 turns a feature off. Touching the screen pauses auto-switching.</p>
+        <div class="nums3">
+          <label>Switch page every (seconds) <input type="number" id="navAuto" min="0" max="600"></label>
+          <label>Back to the first page after (seconds) <input type="number" id="navHome" min="0" max="3600"></label>
+          <label>Standby clock after (minutes) <input type="number" id="navStandby" min="0" max="120"></label>
+        </div>
+        <p>On Android the volume keys flip pages and Back returns to the first page. The ▦ button in the top bar shows all pages.</p>
+      </div>
+      <div class="card">
+        <h3>Custom HTML</h3>
+        <p>For the Custom HTML widget. It runs in a sandbox: it can draw and run script, but it cannot read the panel, the phone key or this computer. At most 20,000 characters. Scripts may be blocked when the panel is opened in a phone's browser instead of the app.</p>
+        <textarea id="htmlSrc" rows="8" maxlength="20000" spellcheck="false" style="width:100%;font:13px ui-monospace,Menlo,monospace" aria-label="Custom HTML"></textarea>
+      </div>
+      <div class="card">
+        <h3>Rules</h3>
+        <p>When something is true on this computer, do something on the phone or run a shortcut. Scripts on this computer can also push a value (<code>curl -X POST "http://127.0.0.1:8775/api/hook?name=temp&amp;value=31"</code>) or a notice (<code>/api/notify?text=Done</code>) for rules to use.</p>
+        <div class="cals" id="rls"></div>
+        <div><button type="button" id="rlAdd">Add rule</button> <small id="rlNote"></small></div>
+      </div>
+      <div class="card">
+        <h3>Claude Code approvals</h3>
+        <p>Answer Claude Code's permission prompts from the phone. Add this to <code>~/.claude/settings.json</code> yourself (Nookpad never edits it), under <code>hooks</code>:</p>
+        <pre id="hookSnippet" style="white-space:pre-wrap;user-select:all;font-size:12px"></pre>
+        <p>If nobody answers within a minute, Claude Code asks on the computer as usual.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================================ devices -->
+  <section class="view" id="view-devices" aria-labelledby="devTitle" hidden>
+    <div>
+      <h2 id="devTitle">Peranti</h2>
+      <p id="devSummary">Telefon dan browser yang guna panel ni.</p>
+    </div>
+    <div class="card">
+      <div class="devs" id="devs" role="list"></div>
+      <p>Semua telefon kongsi satu kunci, jadi ✕ cuma buang peranti dari senarai (ia muncul semula bila bersambung lagi). Untuk putuskan semua telefon, guna <a href="/settings">Lupakan semua telefon</a>.</p>
+    </div>
+  </section>
+</div>
+
+<script>
+'use strict';
+const COLS = 12, ROWS = 6;
+// widgets that can be on one page only (the rest may be placed again)
+const SINGLE = ['cpu', 'gpu', 'ram', 'net', 'music', 'windows', 'tabs', 'claude', 'processes', 'onair', 'mic', 'html'];
+const WIDGETS = {
+  cpu: { name: 'CPU', icon: '🖥️', group: 'Sistem', desc: 'Beban CPU dan nama pemproses.', size: [3, 3] },
+  gpu: { name: 'GPU', icon: '🎮', group: 'Sistem', desc: 'Beban GPU.', size: [3, 3] },
+  ram: { name: 'RAM', icon: '💾', group: 'Sistem', desc: 'Memori yang dipakai daripada jumlahnya.', size: [3, 3] },
+  net: { name: 'Rangkaian', icon: '📶', group: 'Sistem', desc: 'Kelajuan muat turun dan muat naik sekarang.', size: [3, 3] },
+  music: { name: 'Muzik', icon: '🎵', group: 'Media', desc: 'Lagu yang dimainkan, kulit album, dan main/jeda/seterusnya.', size: [6, 6] },
+  windows: { name: 'Windows', icon: '🪟', group: 'Komputer', desc: 'Window di setiap monitor: bawa ke depan, pindah monitor, keluar app.', size: [12, 6] },
+  tabs: { name: 'Tab browser', icon: '🗂️', group: 'Komputer', desc: 'Tab Chrome, Edge dan Brave: buka atau tutup tab di komputer.', size: [12, 6] },
+  calendar: { name: 'Calendar', icon: '🗓️', group: 'Time and weather', desc: 'A month with a dot on the days that have events, and the events of the day you tap.', size: [4, 5] },
+  nextup: { name: 'Next up', icon: '⏭️', group: 'Time and weather', desc: 'Your next calendar events, with how long until each.', size: [4, 3] },
+  prayer: { name: 'Prayer times', icon: '🕌', group: 'Time and weather', desc: 'Today\'s prayer times, worked out on the phone, with a countdown to the next.', size: [4, 5] },
+  pomodoro: { name: 'Pomodoro', icon: '🍅', group: 'Time and weather', desc: 'Focus and break rounds with a progress ring.', size: [4, 4] },
+  focus: { name: 'Focus history', icon: '📈', group: 'Time and weather', desc: 'Focus minutes today, the last 7 days and your streak.', size: [4, 3] },
+  stopwatch: { name: 'Stopwatch', icon: '⏱️', group: 'Time and weather', desc: 'A stopwatch with laps.', size: [4, 3] },
+  timer: { name: 'Quick timer', icon: '⏲️', group: 'Time and weather', desc: 'One tap for 1, 5, 10, 15, 30 or 60 minutes.', size: [4, 3] },
+  forecast: { name: 'Forecast', icon: '⛅', group: 'Time and weather', desc: 'The weather now, the next hours and the next 7 days.', size: [4, 5] },
+  air: { name: 'Air quality', icon: '🌫️', group: 'Time and weather', desc: 'European air quality index, PM2.5, PM10, ozone and nitrogen dioxide.', size: [4, 3] },
+  processes: { name: 'Processes', icon: '🧮', group: 'Komputer', desc: 'The apps using the most CPU and memory, with a two-tap End button (system processes are locked).', size: [4, 5] },
+  volume: { name: 'Volume', icon: '🔊', group: 'Komputer', desc: 'A slider and a mute button for this computer\'s sound.', size: [4, 3] },
+  batteries: { name: 'Batteries', icon: '🔋', group: 'Komputer', desc: 'This Mac and its connected Bluetooth devices (AirPods, mouse, keyboard).', size: [4, 3] },
+  onair: { name: 'On air', icon: '🔴', group: 'Komputer', desc: 'Lights up when a microphone or camera is in use on this computer.', size: [4, 3] },
+  shortcuts: { name: 'Shortcuts', icon: '🚀', group: 'Komputer', desc: 'A grid of buttons you set in Widget settings: open an app or website, media keys, volume.', size: [4, 3] },
+  appconsole: { name: 'App console', icon: '🎛️', group: 'Komputer', desc: 'Shows the app in front on this computer with the shortcuts you tied to it.', size: [4, 3] },
+  deck: { name: 'Control deck', icon: '🎚️', group: 'Komputer', desc: 'Emergency mute, microphones off and on, and sleep the display.', size: [4, 3] },
+  html: { name: 'Custom HTML', icon: '🧩', group: 'Komputer', desc: 'Your own HTML, CSS and script, in a sandbox, written in Widget settings.', size: [4, 3] },
+  alarm: { name: 'Next alarm', icon: '⏰', group: 'Time and weather', desc: 'The phone\'s next alarm and how long until it rings. Android app only; the alarm stays in the Clock app.', size: [4, 3] },
+  dictation: { name: 'Dictation', icon: '🎙️', group: 'Komputer', desc: 'Speak into the phone and type the words into the app in front on this computer. Android app only.', size: [4, 4] },
+  mic: { name: 'Microphone', icon: '🎙️', group: 'Komputer', desc: 'One switch that mutes this computer\'s microphone for every app (Zoom, Meet, browsers…) and turns it back on at the same level.', size: [4, 3] },
+  clock: { name: 'Clock', icon: '🕐', group: 'Time and weather', desc: 'The time and the date, large.', size: [6, 3] },
+  worldclock: { name: 'World clock', icon: '🌍', group: 'Time and weather', desc: 'The time in the cities set in Widget settings.', size: [6, 3] },
+  analog: { name: 'Analog clock', icon: '🕰️', group: 'Time and weather', desc: 'A round clock face with a second hand.', size: [3, 3] },
+  quote: { name: 'Quote', icon: '💬', group: 'Time and weather', desc: 'A short quote that changes every day.', size: [4, 3] },
+  checklist: { name: 'Checklist', icon: '✅', group: 'Time and weather', desc: 'A to-do list kept on the phone: add, tick and clear.', size: [4, 5] },
+  note: { name: 'Note', icon: '📝', group: 'Time and weather', desc: 'A scratch note kept on the phone.', size: [4, 3] },
+  counter: { name: 'Counter', icon: '🔢', group: 'Time and weather', desc: 'Tap + or − to count something.', size: [3, 2] },
+  progress: { name: 'Time progress', icon: '⏳', group: 'Time and weather', desc: 'How far through the day, week, month and year you are.', size: [6, 2] },
+  sun: { name: 'Sun', icon: '🌅', group: 'Sky and calm', desc: 'Sunrise, sunset and daylight left, for your place.', size: [4, 3] },
+  moon: { name: 'Moon', icon: '🌙', group: 'Sky and calm', desc: 'Today\'s moon phase and days to the full moon.', size: [3, 3] },
+  wordclock: { name: 'Word clock', icon: '🔤', group: 'Sky and calm', desc: 'The time said in words, to the nearest five minutes.', size: [6, 2] },
+  breathe: { name: 'Breathe', icon: '🫧', group: 'Sky and calm', desc: 'A slow breathing guide: in 4, hold 4, out 6.', size: [4, 4] },
+  battery: { name: 'This phone', icon: '🔋', group: 'Gauges', desc: 'This phone\'s own battery level and charging state.', size: [3, 3] },
+  gauge: { name: 'Gauge', icon: '🧭', group: 'Gauges', desc: 'A ring for CPU, GPU, RAM or network. Choose which; add several.', size: [3, 3] },
+  quotaring: { name: 'Claude quota ring', icon: '⭕', group: 'Gauges', desc: 'The 5-hour or weekly Claude limit as a ring. Add one of each.', size: [3, 3] },
+  topprocs: { name: 'Top processes', icon: '📊', group: 'Gauges', desc: 'The five biggest users of CPU or memory, as bars.', size: [4, 3] },
+  agenda: { name: 'Agenda', icon: '🗓️', group: 'Plans', desc: 'Today\'s and tomorrow\'s events from your calendars.', size: [4, 4] },
+  push: { name: 'Pushed value', icon: '📌', group: 'Automation', desc: 'A value your scripts pushed (/api/hook); name it to show one.', size: [3, 2] },
+  inbox: { name: 'Inbox', icon: '📥', group: 'Automation', desc: 'The last notices your scripts and rules sent, kept after the banner fades.', size: [4, 4] },
+  rules: { name: 'Rules', icon: '⚙️', group: 'Automation', desc: 'Your automation rules and which ones are active right now.', size: [4, 3] },
+  exchange: { name: 'Exchange rate', icon: '💱', group: 'Markets and news', desc: 'A currency pair with its change and a 10-day line (no key needed).', size: [3, 3] },
+  crypto: { name: 'Crypto price', icon: '🪙', group: 'Markets and news', desc: 'A coin\'s price in USD and its 24-hour change (no key needed).', size: [3, 3] },
+  hackernews: { name: 'Hacker News', icon: '📰', group: 'Markets and news', desc: 'The top stories on Hacker News right now.', size: [6, 4] },
+  claude: { name: 'Kuota Claude', icon: '✳️', group: 'AI', desc: 'Berapa banyak had sesi 5 jam dan mingguan Claude dah dipakai.', size: [12, 6] },
+};
+const MATERIALS = { glass: 'Kaca', solid: 'Solid', outline: 'Outline', clear: 'Tanpa latar' };
+const BACKGROUNDS = { image: 'Gambar asal', solid: 'Warna', gradient: 'Gradien', custom: 'Gambar sendiri' };
+const COLORS = { accent: 'Aksen', cpu: 'CPU', gpu: 'GPU', ram: 'RAM', net: 'Rangkaian' };
+const STYLE = { material: 'glass', radius: 16, accent: '#f6bcd6', cpu: '#8fe6d3', gpu: '#aec7ff', ram: '#dbb8ff', net: '#ffd28a', background: 'image', bgColor: '#2a2c4a', bgColor2: '#6a3d7a', bgImage: null };
+const HINT_ARRANGE = 'Seret widget untuk alih, tarik bucu kanan bawah untuk ubah saiz. Widget tak boleh bertindih. Klik satu widget untuk pilihan.';
+const I = window.NookpadI18n, tr = I.tr;
+const $ = id => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+const T = (info, f) => tr(info[f]);
+const clone = o => JSON.parse(JSON.stringify(o));
+
+let saved = null, layout = null, sel = 0, selW = null;
+const dirty = () => !!layout && JSON.stringify(layout) !== JSON.stringify(saved);
+const page = () => layout.pages[sel];
+
+function take(d) {
+  saved = d.layout; saved.style = Object.assign({}, STYLE, saved.style); saved.language = saved.language || 'en';
+  saved.settings = Object.assign({ place: null, units: 'c', prayer: 'jakim', pomodoroWork: 25, pomodoroShort: 5, pomodoroLong: 15, calendars: [], shortcuts: [], rules: [], zones: [{ name: 'Kuala Lumpur', tz: 'Asia/Kuala_Lumpur' }, { name: 'London', tz: 'Europe/London' }, { name: 'New York', tz: 'America/New_York' }, { name: 'Tokyo', tz: 'Asia/Tokyo' }], nav: { autoSwitch: 0, idleHome: 0, standby: 0 }, html: '', bridge: { clipboard: false, notifications: false } }, saved.settings || {}); saved.settings.calendars = saved.settings.calendars || []; saved.settings.shortcuts = saved.settings.shortcuts || []; saved.settings.rules = saved.settings.rules || []; saved.settings.zones = saved.settings.zones || []; saved.settings.nav = Object.assign({ autoSwitch: 0, idleHome: 0, standby: 0 }, saved.settings.nav || {}); saved.settings.html = saved.settings.html || ''; saved.settings.bridge = Object.assign({ clipboard: false, notifications: false }, saved.settings.bridge || {});
+  saved.pages.forEach(p => { if (p.shown === undefined) p.shown = true; });
+  layout = clone(saved);
+  sel = Math.min(sel, layout.pages.length - 1);
+}
+async function load() { take(await (await fetch('/api/panel-layout', { cache: 'no-store' })).json()); useLanguage(layout.language); render(); }
+
+// the language: the select in the top bar, kept with the layout so the phone and the settings page follow it
+function useLanguage(pref) {
+  I.setLang(pref); I.remember(); I.populateSelect($('langSel')); I.applyDom(document.body);
+  $('langSel').title = tr('Bahasa'); $('langSel').setAttribute('aria-label', tr('Bahasa'));
+  try { buildIndex(); } catch (_) {}
+}
+$('langSel').onchange = () => { layout.language = $('langSel').value; useLanguage(layout.language); render(); changed(); };
+
+// ---------------------------------------------------------------- sections
+// the left index, grouped as PhoneBox's is: a filter on top, then Layout, Widgets & data, Connections and Behaviour; each settings
+// item shows its own card alone
+const NAV = [
+  ['Layout', [['pages', 'Page'], ['look', 'Rupa'], ['settings', 'Shortcuts'], ['settings', 'Rules']]],
+  ['Widgets & data', [['settings', 'Place'], ['settings', 'Pomodoro'], ['settings', 'Calendars'], ['settings', 'World clocks'], ['settings', 'Custom HTML']]],
+  ['Connections', [['settings', 'Phone bridge'], ['settings', 'Claude Code approvals'], ['devices', 'Peranti']]],
+  ['Behaviour', [['settings', 'Panel behaviour']]],
+];
+const GLYPH = { Page: '▦', Rupa: '🎨', Shortcuts: '⌨️', Rules: '⚡', Place: '📍', Pomodoro: '🍅', Calendars: '🗓️', 'World clocks': '🌍', 'Custom HTML': '🧩', 'Phone bridge': '🔗', 'Claude Code approvals': '✳️', Peranti: '📱', 'Panel behaviour': '🎛️' };
+let curView = 'pages', curCard = null;
+function buildIndex() {
+  const box = $('idxList'); box.replaceChildren();
+  $('idxFilter').placeholder = tr('Filter settings'); $('idxEmpty').textContent = tr('No setting matches');
+  NAV.forEach(([group, items]) => {
+    const g = el('div', 'idx-group'); g.appendChild(el('div', 'idx-head', tr(group)));
+    items.forEach(([view, name]) => {
+      const b = el('button'); b.type = 'button'; b.dataset.view = view; b.dataset.name = name; b.dataset.text = (tr(name) + ' ' + name).toLowerCase();
+      b.append(el('span', 'idx-ic', GLYPH[name] || '•'), el('span', null, tr(name)));
+      b.onclick = () => show(view, view === 'settings' ? name : null);
+      g.appendChild(b);
+    });
+    box.appendChild(g);
+  });
+  markIndex(); filterIndex();
+}
+function markIndex() {
+  document.querySelectorAll('#idxList button').forEach(b => b.setAttribute('aria-current', String(b.dataset.view === curView && (curView !== 'settings' || b.dataset.name === curCard))));
+}
+function filterIndex() {
+  const q = $('idxFilter').value.trim().toLowerCase(); let any = false;
+  document.querySelectorAll('#idxList .idx-group').forEach(g => {
+    let n = 0; g.querySelectorAll('button').forEach(b => { const on = !q || b.dataset.text.includes(q); b.hidden = !on; if (on) n++; });
+    g.hidden = !n; if (n) any = true;
+  });
+  $('idxEmpty').hidden = any;
+}
+$('idxFilter').oninput = filterIndex;
+function show(view, card) {
+  if (view === 'settings') {
+    const names = [...document.querySelectorAll('.ws > .card')].map(c => c.querySelector('h3').textContent.trim());
+    card = names.includes(card) ? card : (names.includes(curCard) ? curCard : names[0]);
+    document.querySelectorAll('.ws > .card').forEach(c => c.hidden = c.querySelector('h3').textContent.trim() !== card);
+    $('wsTitle').textContent = tr(card); $('wsTitle').nextElementSibling.hidden = true; curCard = card;
+  }
+  curView = view; markIndex();
+  document.querySelectorAll('section.view').forEach(s => s.hidden = s.id !== 'view-' + view);
+  if (view === 'look') ensureFrame('lookFrame');
+  if (view === 'devices') loadDevices();
+  try { localStorage.setItem('nookpad-view', view); } catch (_) {}
+}
+
+// ---------------------------------------------------------------- render
+function render() { renderList(); renderPage(); renderLook(); renderSettings(); changed(false); }
+function changed(send = true) {
+  const d = dirty();
+  $('save').disabled = !d; $('revert').disabled = !d;
+  if (d) say('Belum disimpan');
+  if (send) post();
+}
+
+function renderList() {
+  const box = $('plist'); box.replaceChildren();
+  layout.pages.forEach((p, i) => {
+    const b = el('button', 'pg' + (p.shown ? '' : ' off')); b.type = 'button'; b.setAttribute('aria-current', String(i === sel)); b.setAttribute('role', 'listitem');
+    b.append(el('span', 'n', String(i + 1)), el('span', 't', p.title), el('span', 'c', String(p.widgets.length)));
+    b.title = p.shown ? p.title : p.title + tr(' (tersorok di telefon)');
+    b.onclick = () => { sel = i; selW = null; renderList(); renderPage(); post(); };
+    box.appendChild(b);
+  });
+  const add = el('button', 'new', tr('+ Page baru')); add.type = 'button'; add.disabled = layout.pages.length >= 8;
+  add.onclick = () => { layout.pages.push({ title: 'Page ' + (layout.pages.length + 1), widgets: [], shown: true }); sel = layout.pages.length - 1; selW = null; render(); changed(); };
+  box.appendChild(add);
+}
+
+function renderPage() {
+  const p = page();
+  $('pTitle').value = p.title; $('pShown').checked = p.shown !== false;
+  $('pUp').disabled = sel === 0; $('pDown').disabled = sel === layout.pages.length - 1;
+  $('pDelete').disabled = layout.pages.length === 1; $('pClear').disabled = !p.widgets.length;
+  renderBoard(); renderWidget(); renderCatalog(); renderHint();
+}
+
+$('pTitle').oninput = () => { page().title = $('pTitle').value; renderList(); changed(); };
+$('pTitle').onchange = () => { if (!page().title.trim()) { page().title = 'Page ' + (sel + 1); renderPage(); renderList(); changed(); } };
+$('pShown').onchange = () => {
+  if (!$('pShown').checked && layout.pages.filter(p => p.shown).length === 1) { $('pShown').checked = true; say('Sekurang-kurangnya satu page mesti ditunjuk'); return; }
+  page().shown = $('pShown').checked; renderList(); renderHint(); changed();
+};
+$('pUp').onclick = () => { layout.pages.splice(sel - 1, 0, layout.pages.splice(sel, 1)[0]); sel--; render(); changed(); };
+$('pDown').onclick = () => { layout.pages.splice(sel + 1, 0, layout.pages.splice(sel, 1)[0]); sel++; render(); changed(); };
+$('pClear').onclick = () => { page().widgets = []; selW = null; render(); changed(); };
+$('pDelete').onclick = () => {
+  if (!confirm(tr('Buang page "{t}"?', { t: page().title }))) return;
+  layout.pages.splice(sel, 1); sel = Math.max(0, sel - 1); selW = null;
+  if (!layout.pages.some(p => p.shown)) layout.pages[0].shown = true;
+  render(); changed();
+};
+
+// ---------------------------------------------------------------- the board: drag to move, drag the corner to resize
+function fits(p, me, x, y, w, h) {
+  if (x < 0 || y < 0 || w < 1 || h < 1 || x + w > COLS || y + h > ROWS) return false;
+  return !p.widgets.some(o => o !== me && x < o.x + o.w && o.x < x + w && y < o.y + o.h && o.y < y + h);
+}
+function place(t, w) { Object.assign(t.style, { left: (w.x / COLS * 100) + '%', top: (w.y / ROWS * 100) + '%', width: (w.w / COLS * 100) + '%', height: (w.h / ROWS * 100) + '%' }); }
+
+function renderBoard() {
+  const board = $('board'), p = page(); board.replaceChildren();
+  if (!p.widgets.length) board.appendChild(el('div', 'empty', tr('Page ni kosong. Tambah widget dari senarai di bawah.')));
+  p.widgets.forEach(w => {
+    const info = WIDGETS[w.type];
+    const t = el('div', 'tile' + (w === selW ? ' sel' : '')); place(t, w);
+    const inner = el('div');
+    inner.append(el('span', 'ic', info.icon), el('b', null, tr(info.name) + (w.options ? ' · ' + Object.values(w.options).join(' ') : '')));
+    if (w.w >= 2 && w.h >= 2) inner.appendChild(el('small', null, `${w.w} × ${w.h}`));
+    const grip = el('span', 'grip'); grip.setAttribute('aria-hidden', 'true');
+    inner.appendChild(grip); t.appendChild(inner);
+    t.addEventListener('pointerdown', e => startDrag(e, w, t, e.target === grip));
+    board.appendChild(t);
+  });
+}
+
+function startDrag(e, w, t, resize) {
+  e.preventDefault();
+  selW = w; document.querySelectorAll('.tile').forEach(x => x.classList.toggle('sel', x === t)); renderWidget();
+  const r = $('board').getBoundingClientRect(), cw = r.width / COLS, ch = r.height / ROWS;
+  const start = { x: w.x, y: w.y, w: w.w, h: w.h }, px = e.clientX, py = e.clientY;
+  let moved = false;
+  t.setPointerCapture(e.pointerId); t.classList.add('drag');
+  const move = ev => {
+    if (!moved && Math.abs(ev.clientX - px) + Math.abs(ev.clientY - py) < 4) return;
+    moved = true;
+    const dx = Math.round((ev.clientX - px) / cw), dy = Math.round((ev.clientY - py) / ch);
+    const n = resize ? { x: start.x, y: start.y, w: start.w + dx, h: start.h + dy } : { x: start.x + dx, y: start.y + dy, w: start.w, h: start.h };
+    if (resize) { n.w = Math.max(1, Math.min(COLS - n.x, n.w)); n.h = Math.max(1, Math.min(ROWS - n.y, n.h)); }
+    else { n.x = Math.max(0, Math.min(COLS - n.w, n.x)); n.y = Math.max(0, Math.min(ROWS - n.h, n.y)); }
+    if (fits(page(), w, n.x, n.y, n.w, n.h) && (n.x !== w.x || n.y !== w.y || n.w !== w.w || n.h !== w.h)) { Object.assign(w, n); place(t, w); renderNums(); }
+  };
+  const up = () => {
+    t.removeEventListener('pointermove', move); t.removeEventListener('pointerup', up); t.removeEventListener('pointercancel', up);
+    t.classList.remove('drag'); renderBoard();
+    if (moved) changed();
+  };
+  t.addEventListener('pointermove', move); t.addEventListener('pointerup', up); t.addEventListener('pointercancel', up);
+}
+
+// ---------------------------------------------------------------- the chosen widget
+function renderWidget() {
+  if (selW && !page().widgets.includes(selW)) selW = null;
+  $('wcard').hidden = !selW; $('wnone').hidden = !!selW;
+  if (!selW) return;
+  const info = WIDGETS[selW.type];
+  $('wIcon').textContent = info.icon; $('wName').textContent = tr(info.name); $('wDesc').textContent = tr(info.desc);
+  renderNums(); renderOptions();
+}
+// per-widget choices: the same widget can be added again with another choice (a gauge each for CPU and RAM)
+const OPTIONS = {
+  gauge: [{ key: 'stat', label: 'Shows', choices: [['cpu', 'CPU'], ['gpu', 'GPU'], ['ram', 'RAM'], ['net', 'Network']] }],
+  quotaring: [{ key: 'kind', label: 'Limit', choices: [['session', '5-hour'], ['weekly', 'Weekly']] }],
+  topprocs: [{ key: 'by', label: 'Sort by', choices: [['cpu', 'CPU'], ['mem', 'Memory']] }],
+  push: [{ key: 'name', label: 'Value name (empty shows all)', ph: 'build' }],
+  exchange: [{ key: 'pair', label: 'Pair', ph: 'USD/MYR' }],
+  crypto: [{ key: 'coin', label: 'Coin (CoinGecko id)', ph: 'bitcoin' }],
+};
+function renderOptions() {
+  const box = $('wOpts'); box.replaceChildren();
+  const spec = selW && OPTIONS[selW.type]; if (!spec) return;
+  spec.forEach(o => {
+    const label = el('label', null, tr(o.label) + ' ');
+    let input;
+    if (o.choices) {
+      input = el('select'); o.choices.forEach(([v, t]) => { const op = el('option', null, tr(t)); op.value = v; input.appendChild(op); });
+      input.value = (selW.options && selW.options[o.key]) || o.choices[0][0];
+    } else { input = el('input'); input.type = 'text'; input.maxLength = 40; input.placeholder = o.ph || ''; input.value = (selW.options && selW.options[o.key]) || ''; }
+    input.onchange = () => {
+      selW.options = Object.assign({}, selW.options);
+      if (input.value.trim()) selW.options[o.key] = input.value.trim(); else delete selW.options[o.key];
+      if (!Object.keys(selW.options).length) delete selW.options;
+      renderBoard(); changed();
+    };
+    label.appendChild(input); box.appendChild(label);
+  });
+}
+function renderNums() { if (!selW) return; $('wX').value = selW.x; $('wY').value = selW.y; $('wW').value = selW.w; $('wH').value = selW.h; }
+['wX', 'wY', 'wW', 'wH'].forEach(id => $(id).onchange = () => {
+  const n = { x: +$('wX').value, y: +$('wY').value, w: +$('wW').value, h: +$('wH').value };
+  if (fits(page(), selW, n.x, n.y, n.w, n.h)) { Object.assign(selW, n); renderBoard(); changed(); }
+  else { say('Tak muat di situ: keluar dari grid atau bertindih'); renderNums(); }
+});
+$('wRemove').onclick = () => { page().widgets.splice(page().widgets.indexOf(selW), 1); selW = null; renderPage(); renderList(); changed(); };
+
+// ---------------------------------------------------------------- add a widget: at the first free place, as big as fits
+function freeSpot(p, size) {
+  const sizes = [size, [Math.min(size[0], 6), Math.min(size[1], 6)], [Math.min(size[0], 6), 3], [4, 3], [3, 3], [3, 2], [2, 2], [2, 1], [1, 1]];
+  for (const [w, h] of sizes) for (let y = 0; y + h <= ROWS; y++) for (let x = 0; x + w <= COLS; x++) if (fits(p, null, x, y, w, h)) return { x, y, w, h };
+  return null;
+}
+function renderCatalog() {
+  const box = $('catalog'), q = $('wSearch').value.trim().toLowerCase(); box.replaceChildren();
+  const where = {}; layout.pages.forEach(p => p.widgets.forEach(w => { if (SINGLE.includes(w.type)) where[w.type] = p.title; }));
+  let group = null;
+  Object.entries(WIDGETS).forEach(([type, info]) => {
+    if (q && !(tr(info.name) + ' ' + tr(info.desc)).toLowerCase().includes(q)) return;
+    if (info.group !== group) { group = info.group; box.appendChild(el('div', 'grp', tr(group))); }
+    const b = el('button'); b.type = 'button';
+    const text = el('span'); text.append(el('b', null, tr(info.name)), el('span', null, where[type] ? tr('Dah ada di page "{t}"', { t: where[type] }) : tr(info.desc)));
+    b.append(el('span', 'ic', info.icon), text);
+    b.disabled = !!where[type];
+    b.onclick = () => {
+      const spot = freeSpot(page(), info.size);
+      if (!spot) { say('Page ni dah penuh: kecilkan atau buang widget dulu'); return; }
+      const w = Object.assign({ type }, spot); page().widgets.push(w); selW = w;
+      renderPage(); renderList(); changed();
+    };
+    box.appendChild(b);
+  });
+  if (!box.children.length) box.appendChild(el('p', null, tr('Tiada widget sepadan.')));
+}
+$('wSearch').oninput = renderCatalog;
+
+// ---------------------------------------------------------------- arrange, or the live preview
+let mode = 'arrange';
+$('modeArrange').onclick = () => setMode('arrange');
+$('modeLive').onclick = () => setMode('live');
+function setMode(m) {
+  mode = m;
+  $('modeArrange').setAttribute('aria-pressed', String(m === 'arrange')); $('modeLive').setAttribute('aria-pressed', String(m === 'live'));
+  $('board').hidden = m !== 'arrange'; $('liveFrame').hidden = m !== 'live';
+  renderHint();
+  if (m === 'live') ensureFrame('liveFrame');
+}
+function renderHint() {
+  $('hint').textContent = mode === 'arrange' ? tr(HINT_ARRANGE)
+    : tr('Pratonton dengan data sebenar, termasuk perubahan yang belum disimpan.') + (page().shown ? '' : tr(' Page ni tersorok, jadi telefon tak tunjuk.'));
+}
+
+// the panel itself in an iframe (?preview=1): it draws the layout sent here, unsaved
+const frames = {};
+function ensureFrame(id) {
+  if (frames[id]) { post(); return; }
+  const f = el('iframe'); f.title = tr('Pratonton panel'); f.src = '/app/?preview=1';
+  $(id).appendChild(f); frames[id] = { f, ready: false };
+  new ResizeObserver(() => { f.style.transform = `scale(${$(id).clientWidth / 780})`; }).observe($(id));
+}
+window.addEventListener('message', e => {
+  if (e.origin !== location.origin || !e.data || e.data.nookpad !== 'ready') return;
+  Object.values(frames).forEach(fr => { if (fr.f.contentWindow === e.source) fr.ready = true; });
+  post();
+});
+function post() {
+  if (!layout) return;
+  const idx = layout.pages.filter((p, i) => p.shown && i <= sel).length - 1;
+  Object.values(frames).forEach(fr => { if (fr.ready) fr.f.contentWindow.postMessage({ nookpad: 'layout', layout, page: Math.max(0, idx) }, location.origin); });
+}
+
+// ---------------------------------------------------------------- look
+function renderLook() {
+  const s = layout.style;
+  seg('material', MATERIALS, s.material, v => { s.material = v; renderLook(); changed(); });
+  seg('background', BACKGROUNDS, s.background, v => { s.background = v; if (v === 'custom' && !s.bgImage) $('bgFile').click(); renderLook(); changed(); });
+  $('radius').value = s.radius; $('radiusOut').textContent = s.radius + 'px';
+  const colors = $('colors'); colors.replaceChildren();
+  Object.entries(COLORS).forEach(([k, label]) => {
+    const l = el('label', null, tr(label) + ' '); const c = el('input'); c.type = 'color'; c.value = s[k];
+    c.oninput = () => { s[k] = c.value; changed(); };
+    l.appendChild(c); colors.appendChild(l);
+  });
+  $('bgColor').value = s.bgColor; $('bgColor2').value = s.bgColor2;
+  $('bgColorsRow').hidden = s.background === 'image' || s.background === 'custom';
+  $('bgColor2Label').hidden = s.background !== 'gradient';
+  $('bgImageRow').hidden = s.background !== 'custom';
+  $('bgThumb').style.backgroundImage = s.bgImage ? `url("${s.bgImage}")` : '';
+}
+function seg(id, options, value, pick) {
+  const box = $(id); box.replaceChildren();
+  Object.entries(options).forEach(([v, label]) => {
+    const b = el('button', null, tr(label)); b.type = 'button'; b.setAttribute('aria-pressed', String(v === value));
+    b.onclick = () => pick(v); box.appendChild(b);
+  });
+}
+$('radius').oninput = () => { layout.style.radius = +$('radius').value; $('radiusOut').textContent = layout.style.radius + 'px'; changed(); };
+$('bgColor').oninput = () => { layout.style.bgColor = $('bgColor').value; changed(); };
+$('bgColor2').oninput = () => { layout.style.bgColor2 = $('bgColor2').value; changed(); };
+$('pickImage').onclick = () => $('bgFile').click();
+// the picture is made smaller here (at most 1920 px, JPEG) so it reaches the phone quickly
+$('bgFile').onchange = () => {
+  const f = $('bgFile').files[0]; $('bgFile').value = '';
+  if (!f) { if (!layout.style.bgImage) { layout.style.background = 'image'; renderLook(); changed(); } return; }
+  const img = new Image(), url = URL.createObjectURL(f);
+  img.onload = () => {
+    const scale = Math.min(1, 1920 / Math.max(img.width, img.height));
+    const c = document.createElement('canvas'); c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+    c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(url);
+    layout.style.bgImage = c.toDataURL('image/jpeg', 0.82); layout.style.background = 'custom';
+    renderLook(); changed();
+  };
+  img.onerror = () => { URL.revokeObjectURL(url); say('Gambar tu tak dapat dibaca'); };
+  img.src = url;
+};
+
+// ---------------------------------------------------------------- widget settings: place, units, prayer method, pomodoro, calendars
+const METHODS = { jakim: 'JAKIM (Malaysia)', mwl: 'Muslim World League', isna: 'ISNA (North America)', egypt: 'Egyptian authority', karachi: 'Karachi', makkah: 'Umm al-Qura (Makkah)' };
+function renderSettings() {
+  const st = layout.settings;
+  $('placeNow').textContent = st.place ? `${st.place.name} (${st.place.lat}, ${st.place.lon})` : tr('No place chosen');
+  $('units').value = st.units;
+  const pr = $('prayer'); pr.replaceChildren(); Object.entries(METHODS).forEach(([v, n]) => { const o = el('option', null, tr(n)); o.value = v; pr.appendChild(o); }); pr.value = st.prayer;
+  $('poW').value = st.pomodoroWork; $('poS').value = st.pomodoroShort; $('poL').value = st.pomodoroLong;
+  const box = $('cals'); box.replaceChildren();
+  st.calendars.forEach((c, i) => {
+    const row = el('div', 'calrow'), name = el('input'), url = el('input'), rm = el('button', 'icon', '✕');
+    name.type = 'text'; name.value = c.name; name.maxLength = 40; name.placeholder = tr('Calendar name'); name.setAttribute('aria-label', tr('Calendar name'));
+    url.type = 'text'; url.value = c.url; url.placeholder = 'https://…/basic.ics'; url.setAttribute('aria-label', tr('ICS address'));
+    name.oninput = () => { c.name = name.value; changed(); }; url.oninput = () => { c.url = url.value.trim(); changed(); };
+    rm.type = 'button'; rm.title = tr('Remove calendar'); rm.setAttribute('aria-label', tr('Remove calendar')); rm.onclick = () => { st.calendars.splice(i, 1); renderSettings(); changed(); };
+    row.append(name, url, rm); box.appendChild(row);
+  });
+  renderShortcuts(); renderRules(); renderZones();
+  $('brClip').checked = !!st.bridge.clipboard; $('brNote').checked = !!st.bridge.notifications;
+  const nv = st.nav; $('navAuto').value = nv.autoSwitch; $('navHome').value = nv.idleHome; $('navStandby').value = nv.standby;
+  if ($('htmlSrc') !== document.activeElement && $('htmlSrc').value !== (st.html || '')) $('htmlSrc').value = st.html || '';
+  $('calAdd').disabled = st.calendars.length >= 8; $('calNote').textContent = st.calendars.length >= 8 ? tr('At most 8 calendars') : '';
+}
+
+
+function renderZones() {
+  const list = layout.settings.zones, box = $('zns'); box.replaceChildren();
+  list.forEach((z, i) => {
+    const row = el('div', 'calrow'), name = el('input'), tz = el('input'), rm = el('button', 'icon', '✕');
+    name.type = 'text'; name.value = z.name; name.maxLength = 24; name.placeholder = tr('City'); name.setAttribute('aria-label', tr('City'));
+    tz.type = 'text'; tz.value = z.tz; tz.placeholder = 'Asia/Tokyo'; tz.setAttribute('aria-label', tr('Time zone'));
+    name.oninput = () => { z.name = name.value; changed(); }; tz.oninput = () => { z.tz = tz.value.trim(); changed(); };
+    rm.type = 'button'; rm.setAttribute('aria-label', tr('Remove city')); rm.title = tr('Remove city'); rm.onclick = () => { list.splice(i, 1); renderZones(); changed(); };
+    row.append(name, tz, rm); box.appendChild(row);
+  });
+  $('znAdd').disabled = list.length >= 8;
+}
+$('znAdd').onclick = () => { layout.settings.zones.push({ name: '', tz: '' }); renderZones(); changed(); };
+const SC_KINDS = { app: 'Open an app', url: 'Open a website', media: 'Media key', volume: 'Volume', keys: 'Press keys', system: 'Computer' };
+const SC_VALUES = { media: { playpause: 'Play / pause', next: 'Next', previous: 'Previous' }, system: { screenoff: 'Screen off', lock: 'Lock' }, volume: { up: 'Volume up', down: 'Volume down', mute: 'Mute / unmute', micmute: 'Microphone mute / unmute' } };
+function renderShortcuts() {
+  const list = layout.settings.shortcuts, box = $('scs'); box.replaceChildren();
+  list.forEach((c, i) => {
+    const row = el('div', 'scrow'), label = el('input'), kind = el('select'), app = el('input'), icon = el('input'), color = el('input'), rm = el('button', 'icon', '✕');
+    let value;
+    label.type = 'text'; label.value = c.label; label.maxLength = 20; label.placeholder = tr('Button name'); label.setAttribute('aria-label', tr('Button name'));
+    Object.entries(SC_KINDS).forEach(([v, n]) => { const o = el('option', null, tr(n)); o.value = v; kind.appendChild(o); }); kind.value = c.kind; kind.setAttribute('aria-label', tr('Kind'));
+    if (SC_VALUES[c.kind]) {
+      value = el('select'); Object.entries(SC_VALUES[c.kind]).forEach(([v, n]) => { const o = el('option', null, tr(n)); o.value = v; value.appendChild(o); });
+      if (!SC_VALUES[c.kind][c.value]) c.value = Object.keys(SC_VALUES[c.kind])[0]; value.value = c.value;
+    } else { value = el('input'); value.type = 'text'; value.value = c.value; value.placeholder = c.kind === 'url' ? 'https://…' : c.kind === 'keys' ? tr('Keys, for example cmd+shift+4') : tr('App name, for example Notes'); }
+    value.setAttribute('aria-label', tr('Action'));
+    icon.type = 'text'; icon.value = c.icon || ''; icon.maxLength = 8; icon.placeholder = '🙂'; icon.setAttribute('aria-label', tr('Icon')); icon.className = 'sc-icon';
+    color.type = 'color'; color.value = c.color || '#64748b'; color.setAttribute('aria-label', tr('Colour')); color.className = 'sc-color';
+    icon.oninput = () => { c.icon = icon.value.trim(); changed(); }; color.oninput = () => { c.color = color.value; changed(); };
+    app.type = 'text'; app.value = c.app || ''; app.maxLength = 60; app.placeholder = tr('App (optional)'); app.setAttribute('aria-label', tr('App (optional)'));
+    label.oninput = () => { c.label = label.value; changed(); }; value.oninput = value.onchange = () => { c.value = value.value.trim(); changed(); }; app.oninput = () => { c.app = app.value.trim(); changed(); };
+    kind.onchange = () => { c.kind = kind.value; c.value = ''; renderShortcuts(); changed(); };
+    rm.type = 'button'; rm.title = tr('Remove shortcut'); rm.setAttribute('aria-label', tr('Remove shortcut')); rm.onclick = () => { list.splice(i, 1); renderShortcuts(); changed(); };
+    row.append(icon, label, kind, value, app, color, rm); box.appendChild(row);
+  });
+  $('scAdd').disabled = list.length >= 24; $('scNote').textContent = list.length >= 24 ? tr('At most 24 shortcuts') : '';
+}
+$('scAdd').onclick = () => { layout.settings.shortcuts.push({ label: '', kind: 'app', value: '', app: '' }); renderShortcuts(); changed(); };
+
+const RULE_WHEN = { mic: 'Microphone in use', camera: 'Camera in use', media: 'Something is playing', app: 'An app is in front', cpu: 'CPU at or above (%) for 15 s', battery: 'Mac battery at or below (%)', event: 'Calendar event starts within (min)', value: 'A pushed value (name=text, name>=5)' };
+const RULE_DO = { notify: 'Show a notice', page: 'Switch to a page', shortcut: 'Run a shortcut' };
+function renderRules() {
+  const list = layout.settings.rules, box = $('rls'); box.replaceChildren();
+  list.forEach((r, i) => {
+    const row = el('div', 'rlrow'), name = el('input'), on = el('input'), when = el('select'), wv = el('input'), dos = el('select'), rm = el('button', 'icon', '✕');
+    on.type = 'checkbox'; on.checked = r.enabled; on.title = tr('Enabled'); on.setAttribute('aria-label', tr('Enabled'));
+    name.type = 'text'; name.value = r.name; name.maxLength = 30; name.placeholder = tr('Rule name'); name.setAttribute('aria-label', tr('Rule name'));
+    Object.entries(RULE_WHEN).forEach(([v, n]) => { const o = el('option', null, tr(n)); o.value = v; when.appendChild(o); }); when.value = r.when;
+    wv.type = 'text'; wv.value = r.whenValue; wv.maxLength = 60; wv.hidden = ['mic', 'camera', 'media'].includes(r.when);
+    wv.placeholder = r.when === 'app' ? tr('App name') : r.when === 'value' ? 'name>=5' : '';
+    Object.entries(RULE_DO).forEach(([v, n]) => { const o = el('option', null, tr(n)); o.value = v; dos.appendChild(o); }); dos.value = r.do;
+    let dvEl;
+    if (r.do === 'page') { dvEl = el('select'); layout.pages.forEach(p => { const o = el('option', null, p.title); o.value = p.title; dvEl.appendChild(o); }); if (![...dvEl.options].some(o => o.value === r.doValue)) r.doValue = layout.pages[0]?.title || ''; dvEl.value = r.doValue; }
+    else if (r.do === 'shortcut') { dvEl = el('select'); layout.settings.shortcuts.forEach((s, k) => { const o = el('option', null, (k + 1) + '. ' + (s.label || s.value)); o.value = String(k + 1); dvEl.appendChild(o); }); if (![...dvEl.options].some(o => o.value === r.doValue)) r.doValue = dvEl.options[0]?.value || ''; dvEl.value = r.doValue; }
+    else { dvEl = el('input'); dvEl.type = 'text'; dvEl.value = r.doValue; dvEl.maxLength = 80; dvEl.placeholder = tr('Notice text'); }
+    dvEl.setAttribute('aria-label', tr('Action'));
+    on.onchange = () => { r.enabled = on.checked; changed(); }; name.oninput = () => { r.name = name.value; changed(); };
+    wv.oninput = () => { r.whenValue = wv.value.trim(); changed(); }; dvEl.oninput = dvEl.onchange = () => { r.doValue = dvEl.value; changed(); };
+    when.onchange = () => { r.when = when.value; r.whenValue = ''; renderRules(); changed(); }; dos.onchange = () => { r.do = dos.value; r.doValue = ''; renderRules(); changed(); };
+    rm.type = 'button'; rm.title = tr('Remove rule'); rm.setAttribute('aria-label', tr('Remove rule')); rm.onclick = () => { list.splice(i, 1); renderRules(); changed(); };
+    row.append(on, name, when, wv, dos, dvEl, rm); box.appendChild(row);
+  });
+  $('rlAdd').disabled = list.length >= 20; $('rlNote').textContent = list.length >= 20 ? tr('At most 20 rules') : '';
+}
+$('rlAdd').onclick = () => { layout.settings.rules.push({ name: '', enabled: true, when: 'mic', whenValue: '', do: 'notify', doValue: 'Microphone is on' }); renderRules(); changed(); };
+$('hookSnippet').textContent = JSON.stringify({ PermissionRequest: [{ hooks: [{ type: 'command', timeout: 70, command: `curl -s --max-time 65 -X POST -H 'content-type: application/json' --data-binary @- '${location.origin}/api/approvals/request?hook=true'` }] }] }, null, 2);
+
+[['navAuto', 'autoSwitch'], ['navHome', 'idleHome'], ['navStandby', 'standby']].forEach(([id, key]) => $(id).onchange = () => { layout.settings.nav[key] = Math.max(0, +$(id).value || 0); renderSettings(); changed(); });
+$('htmlSrc').oninput = () => { layout.settings.html = $('htmlSrc').value; changed(); };
+
+$('brClip').onchange = () => { layout.settings.bridge.clipboard = $('brClip').checked; changed(); };
+$('brNote').onchange = () => { layout.settings.bridge.notifications = $('brNote').checked; changed(); };
+$('units').onchange = () => { layout.settings.units = $('units').value; changed(); };
+$('prayer').onchange = () => { layout.settings.prayer = $('prayer').value; changed(); };
+[['poW', 'pomodoroWork'], ['poS', 'pomodoroShort'], ['poL', 'pomodoroLong']].forEach(([id, key]) => $(id).onchange = () => { layout.settings[key] = Math.max(1, Math.min(180, +$(id).value || 1)); renderSettings(); changed(); });
+$('calAdd').onclick = () => { layout.settings.calendars.push({ name: '', url: '' }); renderSettings(); changed(); };
+$('placeClear').onclick = () => { layout.settings.place = null; $('placeList').replaceChildren(); renderSettings(); changed(); };
+async function searchPlace() {
+  const q = $('placeQ').value.trim(), box = $('placeList'); if (!q) return; box.replaceChildren(el('small', null, tr('Loading…')));
+  try {
+    const r = await (await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(q) + '&count=6&language=' + encodeURIComponent(I.getLang()) + '&format=json')).json();
+    box.replaceChildren(); const found = r.results || [];
+    if (!found.length) box.appendChild(el('small', null, tr('Nothing found')));
+    found.forEach(p => {
+      const b = el('button'); b.type = 'button'; b.append(p.name, ' ', el('small', null, [p.admin1, p.country].filter(Boolean).join(', ')));
+      b.onclick = () => { layout.settings.place = { name: p.name, lat: +p.latitude.toFixed(4), lon: +p.longitude.toFixed(4) }; box.replaceChildren(); renderSettings(); changed(); };
+      box.appendChild(b);
+    });
+  } catch (_) { box.replaceChildren(el('small', null, tr('Could not search. Is this computer online?'))); }
+}
+$('placeGo').onclick = searchPlace; $('placeQ').onkeydown = e => { if (e.key === 'Enter') searchPlace(); };
+
+// ---------------------------------------------------------------- save, revert, reset
+function say(text) { $('status').textContent = tr(text); }
+$('save').onclick = async () => {
+  $('save').disabled = true;
+  try {
+    const r = await fetch('/api/panel-layout', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(layout) });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    take(await r.json()); selW = null; render(); post();
+    say('Disimpan · telefon ikut dalam 20 saat');
+  } catch (e) { say(tr('Tak dapat simpan: ') + e.message); changed(false); }
+};
+$('revert').onclick = () => { layout = clone(saved); useLanguage(layout.language); selW = null; sel = Math.min(sel, layout.pages.length - 1); render(); post(); say('Perubahan dibatalkan'); };
+$('reset').onclick = async () => {
+  if (!confirm(tr('Set semula semua page dan rupa panel ke asal (PC, Windows, Tabs, AI)?'))) return;
+  take(await (await fetch('/api/panel-layout/reset', { method: 'POST' })).json()); useLanguage(layout.language); sel = 0; selW = null; render(); post();
+  say('Panel dah kembali ke asal');
+};
+window.addEventListener('beforeunload', e => { if (dirty()) { e.preventDefault(); e.returnValue = ''; } });
+
+// ---------------------------------------------------------------- devices, and the phone's state in the top bar
+function ago(iso) {
+  const s = Math.max(0, (Date.now() - new Date(iso)) / 1000);
+  if (s < 60) return tr('baru tadi');
+  if (s < 3600) return Math.round(s / 60) + tr(' min lalu');
+  if (s < 86400) return Math.round(s / 3600) + tr(' jam lalu');
+  return new Date(iso).toLocaleDateString(I.locale(), { day: 'numeric', month: 'short' });
+}
+const via = a => /^100\.(6[4-9]|[7-9]\d|1[01]\d|12[0-7])\./.test(a) ? 'Tailscale' : 'Wi-Fi';
+
+// ---------------------------------------------------------------- profiles: several whole setups for this computer
+let profs = { active: '', items: [] };
+async function profCall(path) { try { return await (await fetch('/api/profiles/' + path, { method: 'POST' })).json(); } catch (_) { return { ok: false, error: 'No connection' }; } }
+function paintProfiles() {
+  const sel = $('profSel'); sel.replaceChildren();
+  profs.items.forEach(p => { const o = el('option', null, p.name); o.value = p.id; sel.appendChild(o); });
+  sel.value = profs.active; $('profDelete').disabled = profs.items.length <= 1;
+  ['profSel', 'tplOpen', 'profNew', 'profRename', 'profDelete'].forEach(id => { $(id).title = tr($(id).getAttribute('aria-label')); });
+}
+async function loadProfiles() { try { profs = await (await fetch('/api/profiles', { cache: 'no-store' })).json(); paintProfiles(); } catch (_) {} }
+async function afterProfile(r) { if (!r.ok) { say(tr(r.error || 'Failed')); paintProfiles(); return; } if (r.profiles) profs = r.profiles; await load(); paintProfiles(); }
+$('profSel').onchange = async () => {
+  if (dirty() && !confirm(tr('Unsaved changes will be lost. Switch profile?'))) { paintProfiles(); return; }
+  afterProfile(await profCall('use?id=' + encodeURIComponent($('profSel').value)));
+};
+$('profNew').onclick = async () => {
+  if (dirty()) { say(tr('Save your changes first')); return; }
+  const name = prompt(tr('Name of the new profile'), ''); if (!name) return;
+  const blank = !confirm(tr('Start the new profile as a copy of the current one? (Cancel = start empty)'));
+  afterProfile(await profCall('create?name=' + encodeURIComponent(name) + '&blank=' + blank));
+};
+$('profRename').onclick = async () => {
+  const cur = profs.items.find(p => p.id === profs.active); const name = prompt(tr('New name'), cur ? cur.name : ''); if (!name) return;
+  afterProfile(await profCall('rename?id=' + encodeURIComponent(profs.active) + '&name=' + encodeURIComponent(name)));
+};
+$('profDelete').onclick = async () => {
+  const cur = profs.items.find(p => p.id === profs.active);
+  if (!confirm(tr('Delete the profile "{name}"? This cannot be undone.', { name: cur ? cur.name : '' }))) return;
+  afterProfile(await profCall('delete?id=' + encodeURIComponent(profs.active)));
+};
+
+// ---------------------------------------------------------------- templates: ready-made setups, applied as a new profile
+async function openTemplates() {
+  let cat = { pages: [], setups: [] }; try { cat = await (await fetch('/api/templates', { cache: 'no-store' })).json(); } catch (_) { say('No connection'); return; }
+  const box = $('tpls'); box.replaceChildren();
+  const card = (title, desc, chips, label, onclick, icon) => {
+    const c = el('div', 'tpl'), use = el('button', 'primary', tr(label)); use.type = 'button'; use.onclick = onclick;
+    c.append(el('h3', null, (icon ? icon + ' ' : '') + tr(title)), el('p', null, tr(desc)), chips, use); return c;
+  };
+  box.appendChild(el('h3', 'tplgrp', tr('Setups (a new profile)')));
+  cat.setups.forEach(t => {
+    const chips = el('div', 'chips'); (t.pages.length ? t.pages : [{ template: 'Classic' }]).forEach(p => chips.appendChild(el('span', null, tr(p.template) + (p.shown === false ? ' · ' + tr('hidden') : ''))));
+    box.appendChild(card(t.name, t.description, chips, 'Use as new profile', async () => {
+      if (dirty() && !confirm(tr('Unsaved changes will be lost. Switch profile?'))) return;
+      const r = await profCall('../templates/apply?id=' + encodeURIComponent(t.id) + '&name=' + encodeURIComponent(tr(t.name)));
+      $('tplDlg').close(); afterProfile(r);
+    }));
+  });
+  box.appendChild(el('h3', 'tplgrp', tr('Pages (added to this profile)')));
+  cat.pages.forEach(t => {
+    const chips = el('div', 'chips'); t.widgets.forEach(w => chips.appendChild(el('span', null, tr(WIDGETS[w]?.name || w))));
+    box.appendChild(card(t.title, t.description, chips, 'Add this page', async () => {
+      if (dirty()) { say('Save your changes first'); return; }
+      const r = await profCall('../templates/add-page?id=' + encodeURIComponent(t.id)); $('tplDlg').close();
+      if (!r.ok) { say(r.error || 'Failed'); return; }
+      await load(); say(r.dropped ? tr('Added; {n} widget(s) skipped because they are already on another page', { n: r.dropped }) : 'Page added');
+    }, t.icon));
+  });
+  I.applyDom($('tplDlg')); $('tplDlg').showModal();
+}
+$('tplOpen').onclick = openTemplates; $('tplClose').onclick = () => $('tplDlg').close();
+loadProfiles();
+
+async function loadDevices() {
+  let list;
+  try { list = (await (await fetch('/api/pair/devices', { cache: 'no-store' })).json()).devices || []; } catch (_) { return; }
+  const on = list.filter(d => d.online);
+  $('phonePill').classList.toggle('on', on.length > 0);
+  $('phoneText').textContent = on.length === 1 ? on[0].name + tr(' bersambung') : on.length ? on.length + tr(' telefon bersambung') : tr('Tiada telefon bersambung');
+  $('devSummary').textContent = list.length ? tr('{on} sedang bersambung · {n} pernah guna panel ni.', { on: on.length, n: list.length }) : tr('Belum ada telefon guna panel ni.');
+  const box = $('devs'); box.replaceChildren();
+  if (!list.length) box.appendChild(el('p', null, tr('Pair telefon di "Pair telefon & tetapan".')));
+  list.forEach(d => {
+    const row = el('div', 'dev' + (d.online ? ' on' : '')); row.setAttribute('role', 'listitem');
+    const info = el('span');
+    info.append(el('b', null, d.name), el('small', null, [d.kind, via(d.address) + ' ' + d.address, d.online ? tr('Bersambung') : tr('Kali terakhir ') + ago(d.lastSeen)].join(' · ')));
+    const x = el('button', 'icon', '✕'); x.type = 'button'; x.title = tr('Buang dari senarai'); x.setAttribute('aria-label', tr('Buang {n} dari senarai', { n: d.name }));
+    x.onclick = async () => { await fetch('/api/pair/devices/remove?id=' + encodeURIComponent(d.id), { method: 'POST' }); loadDevices(); };
+    row.append(el('i'), info, x);
+    box.appendChild(row);
+  });
+}
+I.applyDom(document.body); I.populateSelect($('langSel'));
+loadDevices(); setInterval(loadDevices, 5000);
+
+load().then(() => { try { buildIndex(); } catch (_) {} try { const v = localStorage.getItem('nookpad-view'); if (v && $('view-' + v)) show(v); } catch (_) {} })
+  .catch(e => say(tr('Tak dapat baca susun atur: ') + e.message));
+</script>
+</body>
+</html>

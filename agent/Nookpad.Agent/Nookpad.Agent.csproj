@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <!-- One agent for macOS and Windows. The Windows build (net10.0-windows…) adds the Windows window manager and WinRT
+       media session; the macOS build uses the files in Unix/. On a Mac:  dotnet build -f net10.0  (Windows:  -f net10.0-windows10.0.19041.0). -->
+  <PropertyGroup>
+    <TargetFrameworks Condition="'$(OS)' == 'Windows_NT'">net10.0-windows10.0.19041.0</TargetFrameworks>
+    <TargetFrameworks Condition="'$(OS)' != 'Windows_NT'">net10.0</TargetFrameworks>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NookpadAgent</AssemblyName>
+    <RootNamespace>Nookpad.Agent</RootNamespace>
+    <Product>Nookpad</Product>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <!-- Windows: no console window when it starts with Windows (install-windows.ps1) -->
+    <OutputType Condition="$(TargetFramework.Contains('-windows'))">WinExe</OutputType>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(TargetFramework.Contains('-windows'))">
+    <Compile Remove="Unix/**" />
+  </ItemGroup>
+  <ItemGroup Condition="!$(TargetFramework.Contains('-windows'))">
+    <Compile Remove="Windows/**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- QR codes for pairing a phone (local settings page) -->
+    <PackageReference Include="QRCoder" Version="1.9.0" />
+    <InternalsVisibleTo Include="Nookpad.Agent.Tests" />
+    <Content Update="wwwroot/**" CopyToOutputDirectory="PreserveNewest" />
+    <!-- the phone panel, served at https://<computer>:<LanPort>/app/ for phones without the app (Safari, Chrome) -->
+    <Content Include="../../android/app/src/main/assets/www/**" Exclude="../../android/app/src/main/assets/www/storage-move.html"
+             LinkBase="panel" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

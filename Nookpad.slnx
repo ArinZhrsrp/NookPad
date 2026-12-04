@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/agent/">
+    <Project Path="agent/Nookpad.Agent.Tests/Nookpad.Agent.Tests.csproj" />
+    <Project Path="agent/Nookpad.Agent/Nookpad.Agent.csproj" />
+  </Folder>
+</Solution>

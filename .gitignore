@@ -9,10 +9,10 @@ android/app/build/
 android/local.properties
 android/.idea/
 *.iml
-# iOS (the Xcode project is generated from ios/PhoneBox/project.yml by xcodegen)
-ios/PhoneBox/build/
-ios/PhoneBox/*.xcodeproj/
-ios/PhoneBox/PhoneBox/Support/Info.plist
-ios/PhoneBox/PhoneBoxKit/.build/
+# iOS (the Xcode project is generated from ios/Nookpad/project.yml by xcodegen)
+ios/Nookpad/build/
+ios/Nookpad/*.xcodeproj/
+ios/Nookpad/Nookpad/Support/Info.plist
+ios/Nookpad/NookpadKit/.build/
 # macOS
 .DS_Store

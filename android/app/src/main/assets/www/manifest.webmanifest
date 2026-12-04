@@ -1,6 +1,6 @@
 {
-  "name": "DeskDeck",
-  "short_name": "DeskDeck",
+  "name": "Nookpad",
+  "short_name": "Nookpad",
   "start_url": "/app/",
   "scope": "/app/",
   "display": "standalone",
