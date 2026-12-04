@@ -844,6 +844,28 @@ app.MapGet("/api/discord/img", async (string kind, string id, string hash, Disco
 app.MapPost("/api/discord/{action}", async (string action, string? channel, DiscordMonitor dc) =>
     await dc.ActAsync(action, channel) is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 
+// Windows by monitor: the open windows on each monitor, and moving one to another monitor.
+var windowMover = WindowMover.Create();
+const string NoWindowMover = "Windows by monitor works on macOS and Windows";
+app.MapGet("/api/windows", () => Results.Json(windowMover?.List() ?? new DeskWindows(false, NoWindowMover, [], [])));
+// A move that macOS refuses answers 200 with ok: false and the reason, so the panel can show
+// it (its api() helper drops the body of an error status).
+app.MapPost("/api/windows/move", async (string id, string display, ILogger<Program> log) =>
+{
+    var error = windowMover is null ? NoWindowMover : await Task.Run(() => windowMover.Move(id, display));
+    if (error is not null) log.LogInformation("windows: moving window {Id} to display {Display}: {Error}", id, display, error);
+    return Results.Json(new { ok = error is null, error });
+});
+// Browser tabs: every tab of the running browsers by window and monitor; tapping one shows it on the computer.
+app.MapGet("/api/browser-tabs", async () =>
+    Results.Json(windowMover is null ? new BrowserTabs(false, NoWindowMover, []) : await Task.Run(windowMover.AllTabs)));
+app.MapPost("/api/browser-tabs/activate", async (string browser, string window, string tab, ILogger<Program> log) =>
+{
+    var error = windowMover is null ? NoWindowMover : await Task.Run(() => windowMover.ActivateTab(browser, window, tab));
+    if (error is not null) log.LogInformation("browser tabs: showing tab {Tab}: {Error}", tab, error);
+    return Results.Json(new { ok = error is null, error });
+});
+
 // Steam friends presence; the API key stays on the computer and only the public presence snapshot reaches the phone.
 app.MapGet("/api/steam", (SteamMonitor steam, ConfigStore cfg) =>
 {

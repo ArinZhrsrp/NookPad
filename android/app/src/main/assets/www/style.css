@@ -2097,3 +2097,38 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .pt-note { margin: auto; font-size: 12px; color: var(--muted); text-align: center; padding: 0 8px; }
 .pt-est { font-size: 10px; color: var(--muted); opacity: .85; text-align: center; }
 .pt-note[hidden], .pt-est[hidden], .pt-next[hidden], .pt-list[hidden] { display: none; }
+
+/* Windows by monitor */
+.w-monitor-windows { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+/* one column per monitor, as tall as the widget; each column's window list scrolls on its own */
+.mw-cols { display: flex; flex-direction: row; gap: 10px; flex: 1; min-height: 0; overflow-x: auto; overscroll-behavior-x: contain; }
+.mw-col { flex: 1 1 0; min-width: 220px; display: flex; flex-direction: column; min-height: 0; background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 8px; }
+.mw-display { display: flex; align-items: baseline; gap: 6px; padding: 0 2px 6px; }
+.mw-display b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mw-display small { color: var(--muted); font-size: 11px; white-space: nowrap; }
+.mw-list { display: flex; flex-direction: column; gap: 6px; flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+.mw-win { flex-shrink: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 10px; background: rgba(255, 255, 255, .06); }
+.mw-info { display: flex; flex-direction: column; min-width: 0; }
+.mw-app, .mw-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mw-title { color: var(--muted); font-size: 12px; }
+.mw-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.mw-chip { border: 1px solid rgba(255, 255, 255, .18); background: rgba(255, 255, 255, .08); color: inherit; border-radius: 999px; padding: 6px 10px; font-size: 12px; white-space: nowrap; }
+.mw-chip:active { background: rgba(255, 255, 255, .2); }
+.mw-chip:disabled { opacity: .5; }
+.mw-empty { color: var(--muted); font-size: 12px; padding: 6px 8px; }
+
+.w-browser-tabs { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
+/* Browser tabs: one card per window, side by side; the row scrolls sideways, each card's tabs up and down */
+.btab-list { display: flex; flex-direction: row; gap: 10px; flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 2px; }
+.btab-window { flex: 0 0 clamp(220px, 32%, 340px); width: clamp(220px, 32%, 340px); min-width: 0; max-width: 340px; display: flex; flex-direction: column; min-height: 0; gap: 4px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; padding: 8px; scroll-snap-align: start; }
+.btab-head { display: flex; flex-direction: column; gap: 1px; padding: 0 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, .08); margin-bottom: 2px; }
+.btab-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btab-head small { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btab-tabs { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior-y: contain; }
+.btab-tab { display: flex; flex-direction: column; flex-shrink: 0; min-width: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); cursor: pointer; }
+.btab-tab:active { background: rgba(255, 255, 255, .16); }
+.btab-tab.btab-active { background: rgba(255, 255, 255, .13); }
+.btab-tab.btab-active .btab-title { font-weight: 600; }
+.btab-tab.btab-busy { opacity: .5; }
+.btab-title, .btab-host { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.btab-host { color: var(--muted); font-size: 11px; }
