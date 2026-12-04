@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="PhoneBox"></p>
+<p align="center"><img src="../agent/Nookpad.Agent/nookpad.ico" width="72" alt="Nookpad"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">Nookpad</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -37,7 +37,7 @@ USB 또는 Wi-Fi로 연결해 PC 상태, AI 코딩 세션, 음악을 확인하�
   <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>다운로드</b></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox 3개의 Android 전화기에서 자동화, 홈 및 플래너 페이지를 보여주는 모습"></p>
+<p align="center"><img src="hero-0.6.png" width="900" alt="Nookpad 3개의 Android 전화기에서 자동화, 홈 및 플래너 페이지를 보여주는 모습"></p>
 
 ## 할 수 있는 일
 
@@ -47,7 +47,7 @@ USB 또는 Wi-Fi로 연결해 PC 상태, AI 코딩 세션, 음악을 확인하�
 - 시계, 날씨, 일정, 노트, 미디어 및 Home Assistant 컨트롤을 보여줍니다.
 - 시각적 편집기에서 페이지와 위젯을 배치하고 저장하기 전에 미리 봅니다.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="알림, 권한 프롬프트 및 자동 페이지 전환을 보여주는 PhoneBox 투어"></a><br>
+<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="알림, 권한 프롬프트 및 자동 페이지 전환을 보여주는 Nookpad 투어"></a><br>
 <sub>데모 데이터: 알림, 권한 프롬프트 및 자동 페이지 전환. <a href="tour-0.6.mp4">MP4를 보세요</a></sub></p>
 
 ## 빠른 시작
@@ -79,7 +79,7 @@ Windows 트레이에서 설정 페이지를 열거나 아래 주소를 방문하
 
 ## 개인정보 보호 및 보안
 
-PhoneBox는 휴대전화와 컴퓨터를 직접 연결합니다. 계정이 필요 없고 원격 측정 데이터를 보내지 않습니다. 일부 선택 위젯은 사용자가 설정한 서비스에 연결합니다.
+Nookpad는 휴대전화와 컴퓨터를 직접 연결합니다. 계정이 필요 없고 원격 측정 데이터를 보내지 않습니다. 일부 선택 위젯은 사용자가 설정한 서비스에 연결합니다.
 
 ## 문서화
 
@@ -93,4 +93,4 @@ PhoneBox는 휴대전화와 컴퓨터를 직접 연결합니다. 계정이 필�
 
 ## 라이선스
 
-[PhoneBox MIT 라이선스로 배포됩니다.](../LICENSE)
+[Nookpad MIT 라이선스로 배포됩니다.](../LICENSE)

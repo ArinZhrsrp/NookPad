@@ -12,7 +12,7 @@ if len(sys.argv) != 3:
     sys.exit(__doc__)
 version, sha = sys.argv[1], sys.argv[2].upper()
 pkg = 'ersinkoc.PhoneBox'
-out = Path(__file__).resolve().parent / 'manifests' / 'e' / 'ersinkoc' / 'PhoneBox' / version
+out = Path(__file__).resolve().parent / 'manifests' / 'e' / 'ersinkoc' / 'Nookpad' / version
 out.mkdir(parents=True, exist_ok=True)
 schema = '1.6.0'
 header = '# yaml-language-server: $schema=https://aka.ms/winget-manifest.{kind}.' + schema + '.schema.json\n'
@@ -31,14 +31,14 @@ PackageVersion: {version}
 InstallerType: zip
 NestedInstallerType: portable
 NestedInstallerFiles:
-- RelativeFilePath: PhoneBoxAgent.exe
-  PortableCommandAlias: phonebox
+- RelativeFilePath: NookpadAgent.exe
+  PortableCommandAlias: nookpad
 Dependencies:
   PackageDependencies:
   - PackageIdentifier: Google.PlatformTools
 Installers:
 - Architecture: x64
-  InstallerUrl: https://github.com/ersinkoc/phonebox/releases/download/v{version}/PhoneBoxAgent-{version}-win-x64.zip
+  InstallerUrl: https://github.com/ersinkoc/phonebox/releases/download/v{version}/NookpadAgent-{version}-win-x64.zip
   InstallerSha256: {sha}
 ManifestType: installer
 ManifestVersion: {schema}
@@ -50,16 +50,16 @@ PackageVersion: {version}
 PackageLocale: en-US
 Publisher: ersinkoc
 PublisherUrl: https://github.com/ersinkoc
-PackageName: PhoneBox
+PackageName: Nookpad
 PackageUrl: https://github.com/ersinkoc/phonebox
 License: MIT
 LicenseUrl: https://github.com/ersinkoc/phonebox/blob/main/LICENSE
 ReleaseNotesUrl: https://github.com/ersinkoc/phonebox/releases/tag/v{version}
 ShortDescription: Turn an old Android phone into a desk panel for your PC.
 Description: |-
-  PhoneBox has two parts: an Android app that runs full screen on an old phone, and this agent, which lives in the
+  Nookpad has two parts: an Android app that runs full screen on an old phone, and this agent, which lives in the
   tray and feeds it over USB or Wi-Fi: widgets for the PC, AI coding sessions and quotas, music, calendars,
-  Home Assistant, OBS, Docker, webhooks and more. After installing, start PhoneBox, plug the phone in and use
+  Home Assistant, OBS, Docker, webhooks and more. After installing, start Nookpad, plug the phone in and use
   Settings › General › Install the phone app.
 Tags:
 - android

@@ -1,6 +1,6 @@
-<p align="center"><img src="../agent/PhoneBox.Agent/phonebox.ico" width="72" alt="Biểu tượng PhoneBox"></p>
+<p align="center"><img src="../agent/Nookpad.Agent/nookpad.ico" width="72" alt="Biểu tượng Nookpad"></p>
 
-<h1 align="center">PhoneBox</h1>
+<h1 align="center">Nookpad</h1>
 
 <p align="center">
   <a href="../README.md">English</a> ·
@@ -31,7 +31,7 @@
 
 <p align="center"><b>Biến một chiếc điện thoại Android cũ thành bảng điều khiển để bàn cho máy tính của bạn.</b><br>
 Thông số PC, các phiên lập trình bằng AI, nhạc và điều khiển cảm ứng qua USB hoặc Wi-Fi.<br>
-Windows, Linux và macOS. Không cần root, tài khoản PhoneBox hay dịch vụ đám mây.</p>
+Windows, Linux và macOS. Không cần root, tài khoản Nookpad hay dịch vụ đám mây.</p>
 
 <p align="center">
   <a href="https://ersinkoc.github.io/phonebox/"><b>Dùng thử bản demo trực tiếp</b></a> ·
@@ -47,10 +47,10 @@ Windows, Linux và macOS. Không cần root, tài khoản PhoneBox hay dịch v�
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
 </p>
 
-<p align="center"><img src="hero-0.6.png" width="900" alt="PhoneBox trên ba chiếc điện thoại hiển thị các trang tự động hóa, trang chủ và lập kế hoạch"><br>
+<p align="center"><img src="hero-0.6.png" width="900" alt="Nookpad trên ba chiếc điện thoại hiển thị các trang tự động hóa, trang chủ và lập kế hoạch"><br>
 <sub>Các bố cục ví dụ với dữ liệu demo.</sub></p>
 
-PhoneBox ghép nối một **ứng dụng Android** toàn màn hình với một **tác nhân máy tính (agent)** nhỏ gọn. Hãy xây dựng bảng điều khiển của bạn trong trình chỉnh sửa trực quan chạy trên trình duyệt: **140+ widget**, **30 mẫu**, nhiều trang và xem trước trực tiếp. Kết nối nhiều điện thoại, mỗi chiếc với bố cục riêng, hoặc chuyển một chiếc điện thoại giữa các máy tính đã ghép nối.
+Nookpad ghép nối một **ứng dụng Android** toàn màn hình với một **tác nhân máy tính (agent)** nhỏ gọn. Hãy xây dựng bảng điều khiển của bạn trong trình chỉnh sửa trực quan chạy trên trình duyệt: **140+ widget**, **30 mẫu**, nhiều trang và xem trước trực tiếp. Kết nối nhiều điện thoại, mỗi chiếc với bố cục riêng, hoặc chuyển một chiếc điện thoại giữa các máy tính đã ghép nối.
 
 ## Bạn có thể làm gì
 
@@ -64,7 +64,7 @@ PhoneBox ghép nối một **ứng dụng Android** toàn màn hình với một
 
 Chạm vào một phiên AI để xem chi tiết về mô hình, thời gian và token của nó. Bật tùy chọn nhắc cấp quyền của Claude Code để trả lời **Cho phép (Allow)** hoặc **Từ chối (Deny)** ngay từ điện thoại. Tích hợp tùy chọn [CodexBar](GUIDE.md#widgets) bổ sung các nhà cung cấp hạn mức và tổng quan chi phí.
 
-<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="Chuyến tham quan PhoneBox hiển thị thông báo, lời nhắc cấp quyền của Claude Code và chuyển trang tự động"></a><br>
+<p align="center"><a href="tour-0.6.mp4"><img src="tour-0.6.gif" width="780" alt="Chuyến tham quan Nookpad hiển thị thông báo, lời nhắc cấp quyền của Claude Code và chuyển trang tự động"></a><br>
 <sub>Một chuyến tham quan với dữ liệu demo: thông báo, lời nhắc cấp quyền và chuyển trang tự động. <a href="tour-0.6.mp4">Xem bản MP4</a></sub></p>
 
 ## Bắt đầu nhanh
@@ -88,7 +88,7 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 Trình cài đặt sẽ tải bản phát hành mới nhất, kiểm tra mã băm SHA-256 của nó, đề xuất các thành phần phụ thuộc còn thiếu và tùy chọn khởi động cùng lúc đăng nhập, rồi mở trang cài đặt tại <http://127.0.0.1:8765>. Nó cũng có thể cài ứng dụng Android qua USB.
 Chạy lại trình cài đặt để cập nhật hoặc sửa chữa bản cài đặt mà vẫn giữ nguyên cài đặt và các ghép nối.
 
-> **Ký số trên Windows:** các agent bản phát hành vẫn chưa được ký số: SignPath Foundation đã chấp nhận PhoneBox và việc ký thử đã hoạt động; bản phát hành sẽ được ký khi chứng chỉ phát hành được cấp.
+> **Ký số trên Windows:** các agent bản phát hành vẫn chưa được ký số: SignPath Foundation đã chấp nhận Nookpad và việc ký thử đã hoạt động; bản phát hành sẽ được ký khi chứng chỉ phát hành được cấp.
 > SmartScreen hoặc phần mềm diệt virus có thể cảnh báo hoặc chặn chúng. Xem [chính sách ký mã](#chính-sách-ký-mã)
 > và [cảnh báo khi cài đặt](SETUP.md#quick-start). Chỉ nên cấp quyền gỡ lỗi USB trên những máy tính mà bạn tin tưởng.
 
@@ -107,7 +107,7 @@ Hãy đọc các script trước khi chạy chúng: [Windows](../setup.ps1) · [
 
 ### 3. Tùy biến theo ý bạn
 
-Mở <http://127.0.0.1:8765> (hoặc nhấp đúp vào biểu tượng PhoneBox trên khay hệ thống Windows). Trong mục **Trang (Pages)**, chọn một mẫu, kéo và thay đổi kích thước các widget, rồi bấm **Lưu (Save)**. Dùng **Xem trước trực tiếp (Live preview)** để xem các chỉnh sửa chưa lưu với dữ liệu thật.
+Mở <http://127.0.0.1:8765> (hoặc nhấp đúp vào biểu tượng Nookpad trên khay hệ thống Windows). Trong mục **Trang (Pages)**, chọn một mẫu, kéo và thay đổi kích thước các widget, rồi bấm **Lưu (Save)**. Dùng **Xem trước trực tiếp (Live preview)** để xem các chỉnh sửa chưa lưu với dữ liệu thật.
 Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng của điện thoại để di chuyển giữa các trang.
 
 <details>
@@ -118,8 +118,8 @@ Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng củ
 - **Scoop (Windows):**
 
   ```powershell
-  scoop bucket add phonebox https://github.com/ersinkoc/phonebox
-  scoop install main/adb phonebox/phonebox
+  scoop bucket add nookpad https://github.com/ersinkoc/phonebox
+  scoop install main/adb nookpad/nookpad
   ```
 
 - **Từ mã nguồn:** xem [hướng dẫn cài đặt](SETUP.md#other-ways-to-install) và [hướng dẫn phát triển](DEVELOPMENT.md).
@@ -177,7 +177,7 @@ Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:8765`; USB 
 Wi-Fi tùy chọn dùng HTTPS trên cổng 8766 với chứng chỉ được ghim cố định và khóa đã ghép nối. Các endpoint cài đặt và ghép nối
 luôn ở cục bộ. Điện thoại yêu cầu các hành động đã cấu hình theo ID; lệnh và thông tin đăng nhập của các tích hợp luôn nằm trên máy tính.
 
-PhoneBox không có hệ thống đo lường từ xa (telemetry), phân tích hay tài khoản riêng. Các widget và tích hợp tùy chọn sẽ liên hệ với
+Nookpad không có hệ thống đo lường từ xa (telemetry), phân tích hay tài khoản riêng. Các widget và tích hợp tùy chọn sẽ liên hệ với
 các dịch vụ bên ngoài để lấy dữ liệu thời tiết, hạn mức, GitHub và các dữ liệu khác, và agent sẽ kiểm tra bản cập nhật trên GitHub.
 Các nguồn cấp công khai được hỗ trợ có thể dự phòng qua agent bằng USB khi điện thoại không có internet.
 [Chính sách quyền riêng tư](../PRIVACY.md) liệt kê các kết nối ra ngoài và cách tắt chúng.
@@ -204,9 +204,9 @@ Ký mã miễn phí do [SignPath.io](https://about.signpath.io/) cung cấp, ch�
 [SignPath Foundation](https://signpath.org/) cấp.
 
 - **Agent Windows:** SignPath Foundation đã chấp nhận dự án và một bản dựng ký thử đã chạy được; các bản phát hành vẫn chưa được ký cho đến khi Foundation cấp chứng chỉ phát hành.
-  Đối tượng ký dự kiến là `PhoneBoxAgent.exe` trong tệp zip bản phát hành `win-x64`, được dựng bởi
+  Đối tượng ký dự kiến là `NookpadAgent.exe` trong tệp zip bản phát hành `win-x64`, được dựng bởi
   [quy trình phát hành](../.github/workflows/release.yml). Mọi yêu cầu ký đều cần phê duyệt thủ công.
-  Thông báo về runtime và thư viện đi kèm nằm trong [THIRD-PARTY-NOTICES.txt](../agent/PhoneBox.Agent/THIRD-PARTY-NOTICES.txt).
+  Thông báo về runtime và thư viện đi kèm nằm trong [THIRD-PARTY-NOTICES.txt](../agent/Nookpad.Agent/THIRD-PARTY-NOTICES.txt).
 - **Ứng dụng Android:** các APK bản phát hành dùng khóa ký riêng của dự án, độc lập với SignPath.
 - **Vai trò trong nhóm:** người commit, người review và người phê duyệt ký số: [ersinkoc](https://github.com/ersinkoc).
   Pull request từ các cộng tác viên khác sẽ được review trước khi hợp nhất.
@@ -214,7 +214,7 @@ Ký mã miễn phí do [SignPath.io](https://about.signpath.io/) cung cấp, ch�
 
 ## Lời cảm ơn
 
-Những người đã thử nghiệm PhoneBox trên phần cứng của chính họ:
+Những người đã thử nghiệm Nookpad trên phần cứng của chính họ:
 
 - [anandyakshit](https://github.com/anandyakshit): hỗ trợ Android 7, trên một chiếc điện thoại Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
 

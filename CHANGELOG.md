@@ -34,7 +34,7 @@
   both go back to normal on the first answer (the live connection also when you come back to the app). The app also
   logs its open file descriptors by kind (socket, pipe, memory and so on; counts only, never a name) each time the
   count passes 1000 and every 500 after, and after a restart it logs how the previous run ended and its last count, in
-  `adb logcat -s PhoneBox`. This is for a phone that Android stopped for holding too many file descriptors after hours
+  `adb logcat -s Nookpad`. This is for a phone that Android stopped for holding too many file descriptors after hours
   with the computer off; the cause is not found yet (#1035, report by [zmftl](https://github.com/zmftl)). Pairing now
   also closes its connection when the code is refused or the certificate is wrong.
 - macOS: the agent no longer stops for good when the Wi-Fi drops. While an adapter went away or came back, reading
@@ -108,7 +108,7 @@
   asks Windows which rows are filter interfaces and never counts them, leaves rows that are neither hardware nor
   have a connector out of the automatic choice, and drops the filter rows from the list in Settings › General › Ping
   (#968, #169, #636, reports by [gaoshuo19980828](https://github.com/gaoshuo19980828) and others).
-- Claude Code in WSL: with **Also watch Claude Code in WSL** on, *Install hook* also writes PhoneBox's hooks into the
+- Claude Code in WSL: with **Also watch Claude Code in WSL** on, *Install hook* also writes Nookpad's hooks into the
   running distros' `~/.claude/settings.json` (only where `~/.claude` exists; a stopped distro is never started), so
   permission cards, withdrawing a card answered in the terminal and **Reply from the phone** work there too. The
   hook reaches the agent on `127.0.0.1`, which needs WSL's mirrored networking; *Remove hook* takes them out again
@@ -159,7 +159,7 @@
   into Pi's and Gentle Shell's extensions folders (`~/.pi/agent/extensions` and
   `~/.gentle-shell/agent/extensions`) and *Remove hook* deletes it; a folder that is not there is never created, and
   with neither folder present *Install hook* reports an error naming both instead of claiming success. With no phone,
-  no answer before the card's seconds run out, or PhoneBox closed, the call goes ahead as usual, so an unreachable
+  no answer before the card's seconds run out, or Nookpad closed, the call goes ahead as usual, so an unreachable
   phone can never wedge the agent, and reading or any other tool is never sent. Each agent has its own switch and its
   own label on the card (#904, [Pacoaldev](https://github.com/Pacoaldev)).
 - **Shortcuts grid**: a key whose custom icon image was uploaded now shows that picture in Settings › Shortcuts, as
@@ -310,7 +310,7 @@
   dark at the bottom and light at the top, and change with the next song. With the background tint off (Settings ›
   Display) they stay the panel's default teal (#745).
 - Synced lyrics: a tap on a line (or Enter on it) moves the song to that line, when the computer's player lets
-  PhoneBox move its position (the same players whose media bar can be dragged). The widget's timing offset is taken
+  Nookpad move its position (the same players whose media bar can be dragged). The widget's timing offset is taken
   into account, and a paused song stays paused (#744).
 - Android: over Wi-Fi with a phone that was once connected by USB, taps no longer reach the computer seconds late, and
   the live stream no longer takes 8 s to come back every minute. With the cable out, the adb daemon on some phones
@@ -523,7 +523,7 @@
 - Linux: **"An app is in front" rules work on KDE Plasma under Wayland.** xdotool can't see Wayland windows, so the rule
   never fired there. While an enabled rule asks, a small KWin script (loaded with `busctl`, under a fixed name) reports
   the active window's app id (`resourceClass`, never its title) as a D-Bus call that `dbus-monitor` watches for, matched
-  to KWin as the sender and to PhoneBox's own interface. It is unloaded ten seconds after the last ask and when the
+  to KWin as the sender and to Nookpad's own interface. It is unloaded ten seconds after the last ask and when the
   agent stops; nothing new is installed. Other Wayland desktops still have no way to tell (#835, [mikicolmena](https://github.com/mikicolmena)).
 - Linux: the Game library's **games found outside Steam** come from Heroic Games Launcher (Epic through Legendary, and
   GOG; the AppImage's and the Flatpak's records) and Lutris (`lutris --list-games --installed --json`, with a time
@@ -650,7 +650,7 @@
   and read again at once when another output is chosen (#695, #697, [AlphaRishi1229](https://github.com/AlphaRishi1229)).
 - macOS: Now playing asks Spotify or Music through `osascript` only while one of them runs, checked in-process, so an
   idle Mac no longer starts that helper every few seconds (#695, #699, [AlphaRishi1229](https://github.com/AlphaRishi1229)).
-- Custom HTML: a page can send a number with a run, `phonebox.run('seek', 37)`, and a script can call
+- Custom HTML: a page can send a number with a run, `nookpad.run('seek', 37)`, and a script can call
   `POST /api/run/seek?value=37`, so a seek bar or a slider needs one shortcut instead of one per position. A shortcut
   takes a number only when its settings give it a range (*Takes a number from a Custom HTML page or a script*); the
   agent checks the number and writes it itself. A program starts without the shell with the number as its own argument
@@ -712,7 +712,7 @@
   one way and `−5.7h` the other (#630, [KPuneethHarshaNaik](https://github.com/KPuneethHarshaNaik)).
 - Windows: LibreHardwareMonitor's port can be set below the preview in Settings › Pages (8085 by default), for a PC
   where another service already uses 8085 (#628, [DaliBerr](https://github.com/DaliBerr)).
-- README: the PhoneBox Keyboard Add-on joins the Community add-ons list: global Windows shortcuts for pages (#616,
+- README: the Nookpad Keyboard Add-on joins the Community add-ons list: global Windows shortcuts for pages (#616,
   #631, [Ultraalmir](https://github.com/Ultraalmir)).
 - README: the Games Tab add-on's row lists its Steam store lookup (#612, [lucasaz](https://github.com/lucasaz)).
 - Development: an `.editorconfig` with the style the code already follows, and the agent builds without warnings on
@@ -731,7 +731,7 @@
 - Device batteries: keep connected Windows Bluetooth audio batteries visible (#588) and fix battery recovery (#581).
 - Discord on Windows: **Choose on PC** (screen share) brings Discord's window to the front. Discord draws its picker
   inside its own window, so with Discord minimized, behind other windows or in the tray the button seemed to do
-  nothing. With more than one Discord build running (stable, PTB, Canary), the one PhoneBox is connected to comes
+  nothing. With more than one Discord build running (stable, PTB, Canary), the one Nookpad is connected to comes
   forward, since that is where the picker opens (#539, #543, [DarkusK](https://github.com/DarkusK)).
 - Discord: a **current channel** bar widget, any size from 2 × 1 up to a full row: the voice channel you are in, who is
   there, mute, deafen and leave, and Screen / Chat that open those tabs of the Discord widget. Outside a voice channel
@@ -767,7 +767,7 @@
   fills the key. It applies to an emoji and an uploaded picture, on any key (Shortcut grid, Big button, cycle keys); a
   program's own icon keeps its size (#542, [leosantana](https://github.com/leosantana)).
 - AI quotas and Sessions: **Grok**. The quotas card shows the current credit window, the plan, the product split and a
-  prepaid balance, read with the Grok CLI's own sign-in (`grok login`), which PhoneBox never refreshes, logs or sends
+  prepaid balance, read with the Grok CLI's own sign-in (`grok login`), which Nookpad never refreshes, logs or sends
   to the phone. It asks only while an enabled page shows Grok. The Sessions card lists Grok CLI sessions from
   `~/.grok/sessions` (project, status, model, effort and token counts; the chat stays on the computer) (#548,
   [dpackham](https://github.com/dpackham)).
@@ -779,7 +779,7 @@
 **Agent**
 - **Phone bridge** (macOS, off by default): enable two-way plain-text clipboard sharing over USB or paired
   Wi-Fi in **Settings › Phone bridge** (#528). The Mac can receive phone notifications and optionally copy
-  one-time login codes (#530). Its native notifier shows the PhoneBox icon, can attach a phone app icon when
+  one-time login codes (#530). Its native notifier shows the Nookpad icon, can attach a phone app icon when
   supplied, and falls back to `osascript` (#534, [Vasilispapg](https://github.com/Vasilispapg)).
 - **WorkBuddy** (off by default): opt-in WorkBuddy AI sessions and phone permission approvals (#596).
 - **Claude Code extra accounts**: support multiple Claude Code accounts with a `claude@<label>` quota card each, sessions from each account, and per-account hook installation listed before writing (#538, #567, #568, #570, [egin10](https://github.com/egin10)).
@@ -797,7 +797,7 @@
   when nothing is playing): about 13 % of a core in the report. Otherwise it is read every 10 seconds. The widgets
   ask through the new `GET /api/media`, so a phone app older than this agent shows track changes up to 10 seconds
   late until it is updated (#523, [archiline0805-wq](https://github.com/archiline0805-wq)).
-- Settings › Display › **Wake and unlock**, off by default: when the agent opens PhoneBox on a phone just plugged in
+- Settings › Display › **Wake and unlock**, off by default: when the agent opens Nookpad on a phone just plugged in
   over USB, it also steps over a swipe-only lock screen, but only when the phone reports its lock screen is showing.
   A PIN, pattern or password is never passed, nothing else on the screen gets a tap or swipe, and nothing is polled
   (#419, [Nero-Dark](https://github.com/Nero-Dark)).
@@ -879,20 +879,20 @@
   crashes after some idle time in #389 (#508, [wahackr](https://github.com/wahackr)).
 
 **iOS app**
-- Experimental SwiftUI companion that reuses the PhoneBox panel and pairs with the desktop agent over
+- Experimental SwiftUI companion that reuses the Nookpad panel and pairs with the desktop agent over
   Wi-Fi or Tailscale (#599, [Hal33mm5](https://github.com/Hal33mm5)), with an automatic `usbmuxd` USB bridge (#600, [Hal33mm5](https://github.com/Hal33mm5)) and real-device fixes keeping iOS app versions out of Android APK update prompts and moving the options button out of widget headers (#604, #605).
 
 **Setup**
 - Windows ARM64: native `win-arm64` agent builds, `setup.ps1` support, and self-update (#602, #606).
 - Standalone setup now honors the ignored-device list (#587).
-- Windows: each release also has an installer, `PhoneBox-<version>-win-x64-setup.exe`. It installs for the current
+- Windows: each release also has an installer, `Nookpad-<version>-win-x64-setup.exe`. It installs for the current
   user (no administrator) into the folder the agent updates itself in, with a Start Menu shortcut and an optional
-  *Start PhoneBox with Windows*, and keeps the settings on uninstall. Like the agent for now, it is not code-signed,
+  *Start Nookpad with Windows*, and keeps the settings on uninstall. Like the agent for now, it is not code-signed,
   so SmartScreen may ask once (#439, [Vasilispapg](https://github.com/Vasilispapg)).
-- macOS: PhoneBox.app shows a phone icon in the menu bar: whether the phone is connected, Open Settings, Install
+- macOS: Nookpad.app shows a phone icon in the menu bar: whether the phone is connected, Open Settings, Install
   update, Check for Updates, Restart Agent, Show Log, Open Config Folder, Start at Login and Quit. The agent installed
   by `setup.sh` and the zips run as before, without it (#438, [Vasilispapg](https://github.com/Vasilispapg)).
-- macOS: each release also has a disk image, `PhoneBox-<version>-<rid>.dmg`, with PhoneBox.app (a phone icon in the menu bar;
+- macOS: each release also has a disk image, `Nookpad-<version>-<rid>.dmg`, with Nookpad.app (a phone icon in the menu bar;
   the settings are at http://127.0.0.1:8765). It is signed like the zip's agent but not notarized, so macOS asks once in System
   Settings › Privacy & Security › Open Anyway. The app updates itself from the next release's disk image: the image
   is checked against the release's checksums and must be signed by the same identity, and the old app is kept until
@@ -934,7 +934,7 @@ screen share and a read-only chat, Plex queue and playlists, a Steam library and
 **Widgets**
 - Discord: a button switches Discord between **voice activity** and **push to talk**, keeping your push-to-talk key,
   delay and sensitivity. When push to talk is on but Discord has no key set (so nobody hears you), the widget says so.
-  It follows the widget's **Control** option like the other buttons and uses the voice scope PhoneBox already asks
+  It follows the widget's **Control** option like the other buttons and uses the voice scope Nookpad already asks
   for (#356, [AlberBM](https://github.com/AlberBM)).
 - Steam library: your installed Steam games with covers, favourites first, then the most recently played, and update
   progress, read from Steam's own files with no API key, sign-in or network. Starting a game from the phone is a
@@ -961,13 +961,13 @@ screen share and a read-only chat, Plex queue and playlists, a Steam library and
   computer (names only, on Windows; elsewhere use the picker), or opens Discord's own picker there, and stops the
   share. It has its own setting in **Settings › General › Discord** (**Start and stop Discord screen shares from the
   phone**), off by default, and needs a Discord widget with **Control** on an enabled page. Discord asks to approve
-  PhoneBox again for the screen-share permission; declining it turns off only screen share (#356, #370,
+  Nookpad again for the screen-share permission; declining it turns off only screen share (#356, #370,
   [AlberBM](https://github.com/AlberBM)).
 - Page buttons: a new widget with one button per page (all of them, or the ones you tick), the page you are on
   highlighted. Put it on the home page to use it as a launcher for the others.
 - Discord: a read-only chat in the widget, for the voice channel you're in or a text channel you pick, with a dot on
   💬 when someone writes in a channel you opened there. It has its own switch in **Settings › General › Discord**,
-  off by default; Discord asks to approve PhoneBox again for reading messages. Message text stays in the agent's
+  off by default; Discord asks to approve Nookpad again for reading messages. Message text stays in the agent's
   memory and is never logged; **Open in Discord** needs the widget's **Control** (#356, #368, #429,
   [AlberBM](https://github.com/AlberBM), tested against Discord by
   [DushyantRajpurohit](https://github.com/DushyantRajpurohit)).
@@ -1061,7 +1061,7 @@ news feeds get categories and OPML import, and Antigravity chats can show in the
   Inoreader, NetNewsWire and others; folders become categories) or pasted `Category | Name | URL` lines, skips feeds
   that are already in the list, and keeps to the 30-feed limit (#337, [hariharen9](https://github.com/hariharen9)).
 - Discord: while you are in a voice channel or call, the member who is talking gets Discord's green ring. It uses the
-  voice scope PhoneBox already asks for; the widget asks the agent twice a second only while you are in a channel and
+  voice scope Nookpad already asks for; the widget asks the agent twice a second only while you are in a channel and
   the widget is on screen (#348, #226, [M00n-of-saturn](https://github.com/M00n-of-saturn)).
 
 **Agent**
@@ -1075,7 +1075,7 @@ news feeds get categories and OPML import, and Antigravity chats can show in the
   (#338, #343, [NAWAF-Techpro](https://github.com/NAWAF-Techpro), [xynnpg](https://github.com/xynnpg)).
 
 **Setup**
-- Windows: setup adds PhoneBox to the Start Menu, so it can be started again after **Quit** without the autostart
+- Windows: setup adds Nookpad to the Start Menu, so it can be started again after **Quit** without the autostart
   shortcut; uninstalling removes it (#342, [hariharen9](https://github.com/hariharen9)).
 
 ## 0.9.26 — 2026-11-21
@@ -1142,7 +1142,7 @@ shortcut macros, long-press and cycling keys, and the trackpad, On air and camer
   phone's media volume (#305, [abdulah-x](https://github.com/abdulah-x)).
 - Trackpad on macOS: the widget now moves the pointer, clicks and scrolls on a Mac, and three- and four-finger swipes,
   spread and pinch do what the Mac's own Trackpad settings say (Mission Control, App Exposé, moving between
-  full-screen apps, Show Desktop, Apps). It needs Accessibility for PhoneBox. New **Haptics** options set how strongly the phone vibrates;
+  full-screen apps, Show Desktop, Apps). It needs Accessibility for Nookpad. New **Haptics** options set how strongly the phone vibrates;
   a tick while scrolling is off by default, and gestures vibrate only where the computer acts on them (#300,
   [Vasilispapg](https://github.com/Vasilispapg)).
 - On air and the `mic-in-use` / `camera-in-use` rules work on macOS: the agent reads which apps use the microphone
@@ -1180,15 +1180,15 @@ shortcut macros, long-press and cycling keys, and the trackpad, On air and camer
 
 ## 0.9.24 — 2026-11-20
 
-A security fix for phones connected over USB: the USB connection now answers only the PhoneBox app, so **update the
+A security fix for phones connected over USB: the USB connection now answers only the Nookpad app, so **update the
 agent and the phone app together**. Also: audio mixers show one control per app on Windows, Microphone and Output
 selection fit side by side, device batteries refresh faster, and a phone that is plugged in can be left as it is.
 
 **Security**
-- The USB connection answers only the PhoneBox app. `adb reverse` now ends on a loopback port of its own instead of the
+- The USB connection answers only the Nookpad app. `adb reverse` now ends on a loopback port of its own instead of the
   agent's local port, over TLS that the app pins to the agent's certificate, and every request must carry a key the
   app makes. The agent reads that key and hands over the certificate's fingerprint over adb, through a place only the
-  adb shell can reach, after checking that it belongs to the PhoneBox app. Over USB the phone reaches the same paths as
+  adb shell can reach, after checking that it belongs to the Nookpad app. Over USB the phone reaches the same paths as
   over Wi-Fi, plus its pairing data and the feed proxy; the settings, shortcut tests and pairing controls stay on the
   computer. **Update the agent and the phone app together**: an older app can't use USB with this agent, and the
   settings page offers its update. If an app you don't trust was ever on the panel phone, pair Wi-Fi again and make a
@@ -1215,7 +1215,7 @@ selection fit side by side, device batteries refresh faster, and a phone that is
   minute, because reading headphones there takes seconds (#297, [RawreeUX](https://github.com/RawreeUX)).
 
 **Agent**
-- A new **Settings › Display › Open PhoneBox when the phone is plugged in** option (on by default, so nothing
+- A new **Settings › Display › Open Nookpad when the phone is plugged in** option (on by default, so nothing
   changes until you turn it off). Off, a phone that connects over USB, or reconnects after adb restarts, is left as it
   is instead of being woken with the panel brought to the front, for a phone that also runs app tests over adb (#291,
   [snackncode](https://github.com/snackncode)).
@@ -1332,8 +1332,8 @@ macOS Accessibility permission that survives updates.
 
 **Agent**
 - macOS: the Accessibility permission (shortcuts that press keys) carries over to later updates. The agent is signed
-  with PhoneBox's own certificate instead of ad hoc, whose signature changed with every build, so macOS dropped the
-  permission after every update. Updating from an older version needs it once more: remove PhoneBoxAgent under
+  with Nookpad's own certificate instead of ad hoc, whose signature changed with every build, so macOS dropped the
+  permission after every update. Updating from an older version needs it once more: remove NookpadAgent under
   System Settings › Privacy & Security › Accessibility with − and add it again. The setup script and the message on
   the phone say so (#269, [nejcbat-x](https://github.com/nejcbat-x)).
 - Shortcuts that press keys can use the keypad: `numpad0` to `numpad9`, `numpadenter`, `numpadadd`, `numpadsubtract`,
@@ -1459,7 +1459,7 @@ language.
 **New widget**
 - **Camera**: a live picture from an IP camera, a couple of frames a second. Add the camera in Settings › General ›
   Cameras with its RTSP address (rtsp://user:password@…); the computer pulls it with ffmpeg, which you install (or
-  point PhoneBox at). A camera is pulled only while a Camera widget for it is on the phone's screen, and stops a few
+  point Nookpad at). A camera is pulled only while a Camera widget for it is on the phone's screen, and stops a few
   seconds after it leaves. The address and its password stay on the computer; the phone only gets the pictures (#209,
   asked for by [Hoangminhfcb](https://github.com/Hoangminhfcb)).
 
@@ -1560,9 +1560,9 @@ Settings tile, Vietnamese, controls at the top of the screen, and a choice of th
   the battery and charging state, and the BlackShark V2 Pro headset only while Synapse isn't running.
 
 **Android app**
-- A Quick Settings tile: add PhoneBox in the phone's Edit tiles, and a tap brings the panel to the front (#180,
+- A Quick Settings tile: add Nookpad in the phone's Edit tiles, and a tap brings the panel to the front (#180,
   [arrowssuhail-oss](https://github.com/arrowssuhail-oss)).
-- Wi-Fi pairing page: on Android, when "Open in PhoneBox" opens a store instead of the app (some browsers do that,
+- Wi-Fi pairing page: on Android, when "Open in Nookpad" opens a store instead of the app (some browsers do that,
   common on LineageOS), a second link opens the pairing link directly (#175, [hassanxs](https://github.com/hassanxs)).
 
 **Panel**
@@ -1673,7 +1673,7 @@ some 40 fixes from an outside review: calendars, pushed values, settings, setup 
   and macOS autostart files quote paths with spaces and special characters (#118).
 - `scripts/install.ps1` builds into a temporary folder and stops the running agent only after the build succeeded
   (#120); `scripts/build.ps1` removes its per-platform staging folders (#127).
-- `scripts/uninstall.sh --help` prints its usage instead of removing PhoneBox, and a mistyped option stops before
+- `scripts/uninstall.sh --help` prints its usage instead of removing Nookpad, and a mistyped option stops before
   changing anything (#138, [rudycelekli](https://github.com/rudycelekli)).
 - Setup starts the agent even when the optional phone-app download fails, on Linux and macOS (#143, [rudycelekli](https://github.com/rudycelekli)) and on
   Windows (#149); the phone app is reported as skipped.
@@ -1704,14 +1704,14 @@ Anthropic less often and shows fewer errors.
     token Claude Code renews is used within a minute, instead of after a back-off of up to 15 minutes;
   - when the network isn't back yet (after sleep), the last reading stays without an error and the check is
     retried after 30 seconds, up to three times;
-  - a reply PhoneBox doesn't recognize (a captive portal, a changed format) keeps the last reading instead of
+  - a reply Nookpad doesn't recognize (a captive portal, a changed format) keeps the last reading instead of
     emptying the card.
 - The Codex quota skips a reading cut off mid-write for the complete one before it, instead of showing a JSON error,
   and a session log that is busy for a moment keeps the last reading.
 
 ## 0.9.11 — 2026-11-16
 
-PhoneBox now runs on Android 7 and 8 phones. Shortcut keys work in apps that read raw input, such as Discord, the
+Nookpad now runs on Android 7 and 8 phones. Shortcut keys work in apps that read raw input, such as Discord, the
 default Terminal shortcut works on Windows 10 and on Linux outside the Debian family, and setup explains a Smart App
 Control block instead of stopping.
 
@@ -1723,7 +1723,7 @@ Control block instead of stopping.
   [anandyakshit](https://github.com/anandyakshit) (#73). `setup.ps1` and `setup.sh` now accept these phones.
 
 **Agent**
-- `display.language` is checked like the other settings: a code PhoneBox has no translation for (or an empty one) falls
+- `display.language` is checked like the other settings: a code Nookpad has no translation for (or an empty one) falls
   back to `auto`, which follows the phone or the browser. It is also in the three default configuration files.
 - Shortcut keys on Windows press the left Shift, Ctrl and Alt and send real scan codes. Before, they sent the generic
   modifier keys with no scan code, and apps that read raw input, such as Discord, could take Shift for Right Shift
@@ -1739,13 +1739,13 @@ Control block instead of stopping.
 
 **Setup**
 - When Smart App Control blocks the unsigned agent, `setup.ps1` no longer stops with "An Application Control policy
-  has blocked this file". It says that PhoneBox is installed but can't run until the agent is signed (#56), and it
+  has blocked this file". It says that Nookpad is installed but can't run until the agent is signed (#56), and it
   no longer claims the release agent runs with Smart App Control on (#69). A block by AppLocker or another policy on
   a managed computer points to its administrator instead.
 
 ## 0.9.10 — 2026-11-16
 
-PhoneBox now speaks 11 languages. This is also a reliability release: updates are checked against the release
+Nookpad now speaks 11 languages. This is also a reliability release: updates are checked against the release
 checksums and no longer get stuck on a hung or refusing phone, and notifications sent while the agent restarts now
 reach the phone.
 
@@ -1755,7 +1755,7 @@ Most of the fixes come from an evidence-led audit. Each one was reproduced on th
 **Languages**
 - The panel and the settings page are translated into English, Türkçe, Deutsch, Français, Español, Italiano,
   Português, Nederlands, Polski, Русский and 中文.
-- By default PhoneBox follows the language of the phone (panel) or the browser (settings).
+- By default Nookpad follows the language of the phone (panel) or the browser (settings).
 - To choose a language yourself: Settings › General › Display › Language (`display.language`).
 - The README is restructured around a short quick start, with translations in `docs/README.<language>.md`.
 - New guides: [setup](docs/SETUP.md), [user guide](docs/GUIDE.md), [development](docs/DEVELOPMENT.md).
@@ -1795,11 +1795,11 @@ Most of the fixes come from an evidence-led audit. Each one was reproduced on th
 **Setup**
 - `setup.sh` no longer sets up a login service that systemd refuses to start (an install path with a quote, an
   apostrophe or a backslash). It says to use the desktop's startup applications instead.
-- With several phones connected, skipping the phone choice in `setup.sh` no longer ends setup with PhoneBox stopped.
+- With several phones connected, skipping the phone choice in `setup.sh` no longer ends setup with Nookpad stopped.
 
 ## 0.9.9 — 2026-11-15
 
-Install PhoneBox with one command on Windows, Linux and macOS. The installer checks the download and sets up what is
+Install Nookpad with one command on Windows, Linux and macOS. The installer checks the download and sets up what is
 missing. This release also adds OLED burn-in protection and Pomodoro sequences with long breaks.
 
 **Android app**
@@ -1822,9 +1822,9 @@ missing. This release also adds OLED burn-in protection and Pomodoro sequences w
   `curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash` on Linux and macOS. They
   download the latest release and check its checksum (and its build provenance with a signed-in GitHub CLI). They
   install adb and the optional helpers when missing, after asking, then the agent and start at login. They can also
-  put the app on a phone over USB, with step-by-step help for USB debugging, and finally start PhoneBox. Warnings
+  put the app on a phone over USB, with step-by-step help for USB debugging, and finally start Nookpad. Warnings
   cover the unsigned build, antivirus, USB debugging, firewall, Linux USB permissions and macOS prompts. Running
-  setup again updates or repairs PhoneBox and keeps the settings; `-DryRun` / `--dry-run` changes nothing. A CI workflow runs
+  setup again updates or repairs Nookpad and keeps the settings; `-DryRun` / `--dry-run` changes nothing. A CI workflow runs
   both installers on Windows, Linux x64/ARM64 and macOS every week.
 
 **Docs**
@@ -2287,7 +2287,7 @@ settings file.
 background glow and page dots, and whether the album art tints the background.
 
 **Custom HTML widget.** Write your own widget in HTML, CSS and JavaScript; it runs in a sandbox (no access to the
-panel, the agent or the phone) and gets the PC's data through `phonebox.on('state', …)`; it can run shortcuts.
+panel, the agent or the phone) and gets the PC's data through `nookpad.on('state', …)`; it can run shortcuts.
 
 **Keys and macros.** A shortcut key can also press a key combination (`ctrl+shift+m`, `win+d`, `f13`,
 media keys), type text or run a macro of several steps; on / off keys show their state on the phone (the mute key
@@ -2312,12 +2312,12 @@ or `webcal://` link) in Settings › General; the new Agenda widget lists the co
 next event. Recurring events, time zones and moved or cancelled occurrences are handled. A rule can react to "a
 calendar event is on" (e.g. show an on-air sign during meetings). The feed addresses never leave the computer.
 
-**Distribution.** A Scoop bucket in the repository (`scoop bucket add phonebox https://github.com/ersinkoc/phonebox`),
+**Distribution.** A Scoop bucket in the repository (`scoop bucket add nookpad https://github.com/ersinkoc/phonebox`),
 winget manifests ready for winget-pkgs, and a release workflow that builds everything on GitHub, publishes it with
 checksums and updates both. Agents installed this way put the app on the phone from Settings › General ›
 *Install the phone app*.
 
-**Engineering.** Agent unit tests (`agent/PhoneBox.Agent.Tests`: config normalization and migration, Wi-Fi path rules
+**Engineering.** Agent unit tests (`agent/Nookpad.Agent.Tests`: config normalization and migration, Wi-Fi path rules
 and tokens, webhook keys, calendars, rules, Home Assistant and OBS against fake servers, key parsing) and browser tests
 of the panel and settings page against the web demo (`tools/ui-tests`, Playwright, including every widget in the
 catalogue), both in CI. The panel's 2,800-line `app.js` is now ES modules: `main.js` and `widgets/*.js`.

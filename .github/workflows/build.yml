@@ -42,7 +42,7 @@ jobs:
         run: python3 tools/test-bridge-checks.py
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: phonebox-apk
+          name: nookpad-apk
           path: android/app/build/outputs/apk/debug/app-debug.apk
 
   ui:
@@ -87,7 +87,7 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Unit tests
-        run: dotnet test agent/PhoneBox.Agent.Tests --nologo
+        run: dotnet test agent/Nookpad.Agent.Tests --nologo
       - name: Local packaging staging cleanup
         if: matrix.rid == 'win-x64'
         shell: pwsh
@@ -107,8 +107,8 @@ jobs:
           python3 tools/test-unix-uninstall.py
       # the same build as the release (release.yml), so a pull request runs what ships
       - name: Publish agent (self-contained, single file)
-        run: dotnet publish agent/PhoneBox.Agent -c Release -f ${{ matrix.tfm }} -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o out --nologo
-      # The release signs with PhoneBox's own certificate (#269); here the same action signs with a throwaway one, so
+        run: dotnet publish agent/Nookpad.Agent -c Release -f ${{ matrix.tfm }} -r ${{ matrix.rid }} --self-contained true -p:PublishSingleFile=true -o out --nologo
+      # The release signs with Nookpad's own certificate (#269); here the same action signs with a throwaway one, so
       # every change tests the step each release depends on, without a secret (pull requests from forks have none).
       - name: Throwaway signing certificate (macOS)
         id: cert
@@ -116,10 +116,10 @@ jobs:
         run: |
           openssl version
           bash tools/make-macos-signing-cert.sh --out "$RUNNER_TEMP/cert"
-          password="$(cat "$RUNNER_TEMP/cert/phonebox-macos-signing.password")"
+          password="$(cat "$RUNNER_TEMP/cert/nookpad-macos-signing.password")"
           echo "::add-mask::$password"
           {
-            echo "p12=$(base64 < "$RUNNER_TEMP/cert/phonebox-macos-signing.p12" | tr -d '\n')"
+            echo "p12=$(base64 < "$RUNNER_TEMP/cert/nookpad-macos-signing.p12" | tr -d '\n')"
             echo "password=$password"
           } >> "$GITHUB_OUTPUT"
           rm -rf "$RUNNER_TEMP/cert"
@@ -129,7 +129,7 @@ jobs:
         if: startsWith(matrix.rid, 'osx-')
         uses: ./.github/actions/sign-macos-agent
         with:
-          binary: out/PhoneBoxAgent
+          binary: out/NookpadAgent
           p12-base64: ${{ steps.cert.outputs.p12 }}
           p12-password: ${{ steps.cert.outputs.password }}
       - name: Sign a different program with the same certificate
@@ -145,55 +145,55 @@ jobs:
       - name: Signature checks (macOS)
         if: startsWith(matrix.rid, 'osx-')
         run: |
-          if security find-certificate -c "PhoneBox Agent" >/dev/null 2>&1; then echo "::error::the signing keychain was left behind"; exit 1; fi
-          codesign --verify --strict --verbose=2 out/PhoneBoxAgent
-          requirement="$(codesign -d -r- out/PhoneBoxAgent 2>&1 | sed -n 's/^designated => //p')"
+          if security find-certificate -c "Nookpad Agent" >/dev/null 2>&1; then echo "::error::the signing keychain was left behind"; exit 1; fi
+          codesign --verify --strict --verbose=2 out/NookpadAgent
+          requirement="$(codesign -d -r- out/NookpadAgent 2>&1 | sed -n 's/^designated => //p')"
           echo "Designated requirement: $requirement"
           codesign --verify --verbose=2 -R="$requirement" "$RUNNER_TEMP/other-build"
           # and an ad hoc signature (what releases had before) does not, or the check above proves nothing
           cp "$RUNNER_TEMP/other-build" "$RUNNER_TEMP/adhoc-build"
-          codesign --force --sign - --identifier net.oxog.phonebox.agent "$RUNNER_TEMP/adhoc-build"
+          codesign --force --sign - --identifier my.nookpad.agent "$RUNNER_TEMP/adhoc-build"
           if codesign --verify -R="$requirement" "$RUNNER_TEMP/adhoc-build" 2>/dev/null; then echo "::error::an ad hoc build satisfies the requirement"; exit 1; fi
       # the disk image the release ships (release.yml), built and checked with the same throwaway certificate
       - name: Build the macOS app
         if: startsWith(matrix.rid, 'osx-')
         run: |
-          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' agent/PhoneBox.Agent/PhoneBox.Agent.csproj | head -n1)"
-          echo "PHONEBOX_VERSION=$version" >> "$GITHUB_ENV"
-          tools/make-macos-dmg.sh app out "$version" "$RUNNER_TEMP/dmg/PhoneBox.app"
+          version="$(sed -n 's:.*<Version>\(.*\)</Version>.*:\1:p' agent/Nookpad.Agent/Nookpad.Agent.csproj | head -n1)"
+          echo "NOOKPAD_VERSION=$version" >> "$GITHUB_ENV"
+          tools/make-macos-dmg.sh app out "$version" "$RUNNER_TEMP/dmg/Nookpad.app"
       - name: Sign the macOS app (throwaway certificate)
         if: startsWith(matrix.rid, 'osx-')
         uses: ./.github/actions/sign-macos-agent
         with:
-          binary: ${{ runner.temp }}/dmg/PhoneBox.app
+          binary: ${{ runner.temp }}/dmg/Nookpad.app
           p12-base64: ${{ steps.cert.outputs.p12 }}
           p12-password: ${{ steps.cert.outputs.password }}
       - name: Build and check the disk image
         if: startsWith(matrix.rid, 'osx-')
         run: |
-          tools/make-macos-dmg.sh dmg "$RUNNER_TEMP/dmg/PhoneBox.app" "$PHONEBOX_VERSION" "$RUNNER_TEMP/PhoneBox.dmg"
-          tools/check-macos-dmg.sh "$RUNNER_TEMP/PhoneBox.dmg" out/PhoneBoxAgent "$PHONEBOX_VERSION"
+          tools/make-macos-dmg.sh dmg "$RUNNER_TEMP/dmg/Nookpad.app" "$NOOKPAD_VERSION" "$RUNNER_TEMP/Nookpad.dmg"
+          tools/check-macos-dmg.sh "$RUNNER_TEMP/Nookpad.dmg" out/NookpadAgent "$NOOKPAD_VERSION"
       # the installer the release ships (release.yml): built, installed, run, upgraded over and uninstalled
       - name: Build and test the Windows installer
         if: matrix.rid == 'win-x64'
         shell: pwsh
         run: |
           ./tools/install-inno-setup.ps1
-          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/PhoneBox.Agent/PhoneBox.Agent.csproj)).Groups[1].Value
-          ./tools/make-windows-installer.ps1 -Exe out/PhoneBoxAgent.exe -Version $version -OutDir "$env:RUNNER_TEMP/installer"
-          ./tools/test-windows-installer.ps1 -Setup "$env:RUNNER_TEMP/installer/PhoneBox-$version-win-x64-setup.exe" -Version $version
+          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/Nookpad.Agent/Nookpad.Agent.csproj)).Groups[1].Value
+          ./tools/make-windows-installer.ps1 -Exe out/NookpadAgent.exe -Version $version -OutDir "$env:RUNNER_TEMP/installer"
+          ./tools/test-windows-installer.ps1 -Setup "$env:RUNNER_TEMP/installer/Nookpad-$version-win-x64-setup.exe" -Version $version
       - name: Smoke test the single-file agent (Windows)
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/PhoneBox.Agent/PhoneBox.Agent.csproj)).Groups[1].Value
-          python tools/smoke-agent.py out/PhoneBoxAgent.exe --version $version
+          $version = ([regex]'<Version>([^<]+)</Version>').Match((Get-Content -Raw agent/Nookpad.Agent/Nookpad.Agent.csproj)).Groups[1].Value
+          python tools/smoke-agent.py out/NookpadAgent.exe --version $version
           if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Smoke test (starts, serves the API)
         if: runner.os != 'Windows'
         run: |
-          chmod +x out/PhoneBoxAgent
-          out/PhoneBoxAgent > agent.log 2>&1 &
+          chmod +x out/NookpadAgent
+          out/NookpadAgent > agent.log 2>&1 &
           for i in $(seq 1 30); do curl -sf http://127.0.0.1:8765/api/state > state.json && break; sleep 1; done
           sleep 4
           curl -sf http://127.0.0.1:8765/api/state > state.json
@@ -212,7 +212,7 @@ jobs:
           python3 -c "import json; s=json.load(open('state.json')); p=json.load(open('procs.json')); assert s['pc'] and s['pc']['cpu'] is not None and s['pc']['ramTotalGb'] > 0, s['pc']; assert p['groups'], p; print('cpu', s['pc']['cpu'], 'ram', s['pc']['ramUsedGb'], '/', s['pc']['ramTotalGb'], 'procs', p['total'])"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: phonebox-agent-${{ matrix.rid }}
+          name: nookpad-agent-${{ matrix.rid }}
           path: out/
 
   artifact-transfer:

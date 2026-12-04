@@ -1,4 +1,4 @@
-package net.oxog.phonebox.deskpanel
+package my.nookpad.panel
 
 import java.io.ByteArrayInputStream
 import java.util.concurrent.CopyOnWriteArrayList

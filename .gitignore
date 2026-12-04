@@ -21,10 +21,10 @@ android/.kotlin/
 # Build output
 dist/
 
-# iOS / Xcode: the project is generated from ios/PhoneBox/project.yml by XcodeGen
-ios/PhoneBox/PhoneBox.xcodeproj/
-ios/PhoneBox/Support/Info.plist
-ios/PhoneBox/build/
+# iOS / Xcode: the project is generated from ios/Nookpad/project.yml by XcodeGen
+ios/Nookpad/Nookpad.xcodeproj/
+ios/Nookpad/Support/Info.plist
+ios/Nookpad/build/
 DerivedData/
 
 # Local tooling / personal data
@@ -55,4 +55,4 @@ tools/ui-tests/test-results/
 
 
 *.log
-*.txt
+*.txtios/Nookpad/NookpadKit/.build/
