@@ -674,6 +674,33 @@ export function metricText(m, s) {
   return [m.fmt ? m.fmt(v) : String(Math.round(v)), unit];
 }
 
+// ---------------------------------------------------------------- the phone's own place
+// When the app may use the phone's location (asked for once), the weather and prayer times follow the phone; without it
+// they stay on the place set on the computer. Read at most once a minute; the app adds the town's name when it knows it.
+let phoneSpot = null, phoneSpotAt = 0, phoneSpotAsked = false;
+export function phonePlace() {
+  if (!bridge?.phoneLocation) return null;
+  if (Date.now() - phoneSpotAt > 60_000) {
+    phoneSpotAt = Date.now();
+    try {
+      const r = JSON.parse(bridge.phoneLocation(!phoneSpotAsked) || 'null');
+      phoneSpotAsked = true;
+      if (r && Number.isFinite(r.lat) && Number.isFinite(r.lon)) phoneSpot = { lat: r.lat, lon: r.lon, city: typeof r.city === 'string' ? r.city : '' };
+    } catch (_) {}
+  }
+  return phoneSpot;
+}
+// the app calls this once the location is allowed, so the weather moves there now rather than in 15 minutes
+window.onPhoneLocation = () => { phoneSpotAt = 0; loadWeather(); emit('weather'); };
+
+/** The weather's place: the phone's (rounded to about a kilometre for Open-Meteo), else the one set on the computer. */
+export function wxPlace() {
+  const w = cfg.weather || DEFAULT_CFG.weather;
+  const p = phonePlace();
+  if (!p) return { lat: w.lat, lon: w.lon, city: w.city || '', phone: false };
+  return { lat: Math.round(p.lat * 100) / 100, lon: Math.round(p.lon * 100) / 100, city: p.city || tp('Phone location'), phone: true };
+}
+
 // ---------------------------------------------------------------- weather (Open-Meteo, straight from the phone)
 // The condition names are i18n keys: they are translated when the line is drawn, not when this table is built, so a
 // language change applies without reloading the panel.
@@ -696,11 +723,12 @@ let weatherRetry = 0;
 let weatherFor = ''; // the location the forecast in D.weather belongs to
 let unitShown = ''; // the unit the widgets last drew: a settings change redraws the cached forecast, no new request
 // the model is part of the key: another model is another forecast, fetched now rather than in up to 14 minutes
-const weatherKey = () => { const { lat, lon } = cfg.weather || DEFAULT_CFG.weather; const model = wxModel(); return `v3:${lat},${lon}${model ? ':' + model : ''}`; };
+const weatherKey = () => { const { lat, lon } = wxPlace(); const model = wxModel(); return `v3:${lat},${lon}${model ? ':' + model : ''}`; };
 // the agent passes only known model names; this guard keeps a hand-edited cached config out of the URL as well
 const wxModel = () => (/^[a-z0-9_]{1,40}$/.test(cfg.weather?.model || '') ? cfg.weather.model : '');
 export async function loadWeather(force = false) {
-  const { lat, lon, unit } = cfg.weather || DEFAULT_CFG.weather;
+  const { lat, lon } = wxPlace();
+  const { unit } = cfg.weather || DEFAULT_CFG.weather;
   const key = weatherKey();
   const cached = store.get('wx', null);
   // a new place starts from its own cache or from "Loading…", never from the previous place's forecast
@@ -758,7 +786,7 @@ export function wxLines({ humidity = false } = {}) {
   return {
     icon: wxIcon(c.weather_code, c.is_day),
     temp: wxDeg(c.temperature_2m) + '°',
-    desc: `${desc} · ${cfg.weather?.city || ''}`,
+    desc: `${desc} · ${wxPlace().city}`,
     range: (hi != null ? isolate(`↑${hi}° ↓${lo}°`) + ' · ' : '') + feelsLike + wet,
   };
 }
@@ -3160,8 +3188,8 @@ function showAodExit() {
 
 // AOD's weather line needs a place: without one it is neither shown nor asked for (PRIVACY.md).
 function aodWeatherWanted() {
-  const w = cfg.weather;
-  return aodOn && !!w?.city && Number.isFinite(w.lat) && Number.isFinite(w.lon);
+  const w = wxPlace();
+  return aodOn && !!w.city && Number.isFinite(w.lat) && Number.isFinite(w.lon);
 }
 
 // The weather line under the night clock, only in AOD and only with a place set; no forecast, no line (never an error).

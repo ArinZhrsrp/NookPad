@@ -1,4 +1,4 @@
-import { bridge, cfg, en, fmtHM, h, tp } from '../main.js';
+import { cfg, en, fmtHM, h, phonePlace, tp } from '../main.js';
 import { W } from '../registry.js';
 
 // ---------------------------------------------------------------- prayer times
@@ -319,22 +319,6 @@ export function inMalaysia(lat, lon) {
   return lat > border;
 }
 
-// The phone's own place, when the app can give it (asked for once, then at most once a minute); null leaves the
-// widget on the place set on the computer.
-let phoneSpot = null, phoneSpotAt = 0, phoneSpotAsked = false;
-function phonePlace() {
-  if (!bridge?.phoneLocation) return null;
-  if (Date.now() - phoneSpotAt > 60_000) {
-    phoneSpotAt = Date.now();
-    try {
-      const r = JSON.parse(bridge.phoneLocation(!phoneSpotAsked) || 'null');
-      phoneSpotAsked = true;
-      if (r && Number.isFinite(r.lat) && Number.isFinite(r.lon)) phoneSpot = { lat: r.lat, lon: r.lon };
-    } catch (_) {}
-  }
-  return phoneSpot;
-}
-
 W['prayer-times'] = {
   needs: ['tick'],
   create(box, { o }) {
@@ -370,7 +354,7 @@ W['prayer-times'] = {
         // the phone's place wins when the app has it; in Malaysia it also brings JAKIM's method
         const spot = phonePlace();
         const malaysia = !!spot && inMalaysia(spot.lat, spot.lon);
-        const loc = spot ? { coords: spot, label: tp('Phone location') + (malaysia ? ' · JAKIM' : ''), invalid: false } : resolveLocation(opts, cfg.weather);
+        const loc = spot ? { coords: spot, label: (spot.city || tp('Phone location')) + (malaysia ? ' · JAKIM' : ''), invalid: false } : resolveLocation(opts, cfg.weather);
         locEl.textContent = loc.label;
         if (!loc.coords) {
           nextRow.hidden = true;

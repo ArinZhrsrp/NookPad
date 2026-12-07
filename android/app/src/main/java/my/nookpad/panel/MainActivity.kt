@@ -826,6 +826,32 @@ class MainActivity : Activity(), SensorEventListener {
         super.onRequestPermissionsResult(requestCode, permissions, grantResults)
         if (requestCode == Dictation.PERMISSION_REQUEST)
             dictation.onPermission(grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED)
+        if (requestCode == LOCATION_REQUEST && grantResults.firstOrNull() == PackageManager.PERMISSION_GRANTED && !destroyed && hasWeb)
+            web.evaluateJavascript("window.onPhoneLocation && window.onPhoneLocation()", null)
+    }
+
+    // The town at the phone's place, for the weather and prayer times widgets: looked up off the main thread, once per
+    // place (about a kilometre), and given from the next call on; null until then or where the phone has no geocoder.
+    @Volatile private var placeNameKey = ""
+    @Volatile private var placeNameValue: String? = null
+    private var placeNameBusy = false
+    private fun placeName(lat: Double, lon: Double): String? {
+        val key = "%.2f,%.2f".format(java.util.Locale.ROOT, lat, lon)
+        if (key == placeNameKey) return placeNameValue
+        synchronized(this) {
+            if (placeNameBusy || !android.location.Geocoder.isPresent()) return placeNameValue
+            placeNameBusy = true
+        }
+        Thread {
+            val name = try {
+                @Suppress("DEPRECATION")
+                android.location.Geocoder(this).getFromLocation(lat, lon, 1)?.firstOrNull()?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
+            } catch (_: Exception) { null }
+            placeNameValue = name ?: placeNameValue
+            placeNameKey = key
+            synchronized(this) { placeNameBusy = false }
+        }.start()
+        return placeNameValue
     }
 
     private fun pushPhoneMedia(json: String) {
@@ -1219,7 +1245,9 @@ class MainActivity : Activity(), SensorEventListener {
                 }
             }
             best ?: return "null"
-            return JSONObject().put("lat", best.latitude).put("lon", best.longitude).put("at", best.time).toString()
+            val out = JSONObject().put("lat", best.latitude).put("lon", best.longitude).put("at", best.time)
+            placeName(best.latitude, best.longitude)?.let { out.put("city", it) }
+            return out.toString()
         }
 
         /**
