@@ -124,11 +124,11 @@ W['monitor-windows'] = {
       });
       // the list is drawn again when a window opens, closes or changes its title: keep where each column was scrolled to
       const tops = new Map([...box.querySelectorAll('.mw-col')].map((c) => [c.dataset.display, c.querySelector('.mw-list')?.scrollTop || 0]));
-      const left = box.querySelector('.mw-cols')?.scrollLeft || 0;
+      const rowTop = box.querySelector('.mw-cols')?.scrollTop || 0;
       const cols = h('div', 'mw-cols' + (displays.length === 1 ? ' mw-single' : ''), ...columns);
       // replaceChildren writes a null as the text "null", so a missing note is left out
       box.replaceChildren(...[title, data.error ? h('div', 'st-error', data.error) : null, cols].filter(Boolean));
-      cols.scrollLeft = left;
+      cols.scrollTop = rowTop;
       for (const c of cols.querySelectorAll('.mw-col')) { const t = tops.get(c.dataset.display); if (t) c.querySelector('.mw-list').scrollTop = t; }
     };
 

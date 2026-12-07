@@ -2106,9 +2106,12 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 
 /* Windows by monitor */
 .w-monitor-windows { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-/* one column per monitor, as tall as the widget; each column's window list scrolls on its own */
-.mw-cols { display: flex; flex-direction: row; gap: 10px; flex: 1; min-height: 0; overflow-x: auto; overscroll-behavior-x: contain; }
-.mw-col { flex: 1 1 0; min-width: 220px; display: flex; flex-direction: column; min-height: 0; background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 8px; }
+/* one column per monitor, as tall as the widget; each column's window list scrolls on its own. Nothing here scrolls
+   sideways: the pages turn sideways, and a sideways scroller in the middle of a page kept every swipe there for itself
+   (overscroll-behavior contain), even with nothing to scroll. Monitors that do not fit in one row wrap into rows of
+   the widget's height, reached by scrolling up and down, a row at a time. */
+.mw-cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-rows: 100%; gap: 10px; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; }
+.mw-col { min-width: 0; display: flex; flex-direction: column; min-height: 0; background: rgba(255, 255, 255, .04); border-radius: 12px; padding: 8px; scroll-snap-align: start; }
 .mw-display { display: flex; align-items: baseline; gap: 6px; padding: 0 2px 6px; }
 .mw-display b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mw-display small { color: var(--muted); font-size: 11px; white-space: nowrap; }
@@ -2139,9 +2142,11 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .mw-single .mw-sep { grid-column: 1 / -1; }
 
 .w-browser-tabs { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
-/* Browser tabs: one card per window, side by side; the row scrolls sideways, each card's tabs up and down */
-.btab-list { display: flex; flex-direction: row; gap: 10px; flex: 1; min-height: 0; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-bottom: 2px; }
-.btab-window { flex: 0 0 clamp(220px, 32%, 340px); width: clamp(220px, 32%, 340px); min-width: 0; max-width: 340px; display: flex; flex-direction: column; min-height: 0; gap: 4px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; padding: 8px; scroll-snap-align: start; }
+/* Browser tabs: one card per window, side by side, each card's tabs scrolling up and down. As with Windows by monitor
+   nothing scrolls sideways, so a swipe anywhere turns the page: cards that do not fit wrap into rows of the widget's
+   height, reached by scrolling up and down a row at a time. */
+.btab-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); grid-auto-rows: 100%; gap: 10px; flex: 1; min-height: 0; overflow-x: hidden; overflow-y: auto; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; }
+.btab-window { min-width: 0; display: flex; flex-direction: column; min-height: 0; gap: 4px; background: rgba(255, 255, 255, .05); border: 1px solid rgba(255, 255, 255, .08); border-radius: 14px; padding: 8px; scroll-snap-align: start; }
 .btab-head { display: flex; flex-direction: column; gap: 1px; padding: 0 4px 6px; border-bottom: 1px solid rgba(255, 255, 255, .08); margin-bottom: 2px; }
 .btab-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btab-head small { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

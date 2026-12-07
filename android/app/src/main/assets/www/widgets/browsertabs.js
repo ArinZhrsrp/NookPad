@@ -4,8 +4,8 @@ import { every } from './helpers.js';
 
 // ---------------------------------------------------------------- Browser tabs
 // The open browser windows (Chrome, Edge and Brave on macOS) as cards side by side, in the order their monitors stand on
-// the desk, each with its tabs in a list of its own. The row of cards scrolls sideways when they do not fit, and each
-// card's list scrolls up and down; neither scroll turns the panel's page. The active tab of each window is marked; tapping a tab shows it on the
+// the desk, each with its tabs in a list of its own. Cards that do not fit in one row wrap into further rows, reached by
+// scrolling up and down; nothing scrolls sideways, so a sideways swipe anywhere turns the panel's page. The active tab of each window is marked; tapping a tab shows it on the
 // computer, and its ✕ closes it (the browser can bring it back with ⌘⇧T). Private (incognito) windows are not listed. The agent reads the tabs only while this widget is on screen.
 
 const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
@@ -69,11 +69,11 @@ W['browser-tabs'] = {
       });
       // the list is drawn again when a title changes (an unread count): keep where each part was scrolled to
       const old = box.querySelector('.btab-list');
-      const left = old ? old.scrollLeft : 0;
+      const rowTop = old ? old.scrollTop : 0;
       const tops = new Map([...box.querySelectorAll('.btab-window')].map((c) => [c.dataset.win, c.querySelector('.btab-tabs')?.scrollTop || 0]));
       const list = h('div', 'btab-list', ...groups);
       box.replaceChildren(title, list);
-      list.scrollLeft = left;
+      list.scrollTop = rowTop;
       for (const c of list.querySelectorAll('.btab-window')) { const t = tops.get(c.dataset.win); if (t) c.querySelector('.btab-tabs').scrollTop = t; }
     };
 
