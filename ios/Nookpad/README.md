@@ -60,7 +60,7 @@ toolchain (the macOS workflow runs them):
 swift test --package-path ios/Nookpad/NookpadKit
 ```
 
-They cover both pairing-link forms (`https://ersinkoc.github.io/phonebox/pair/#…` and
+They cover both pairing-link forms (`https://arinzhrsrp.github.io/NookPad/pair/#…` and
 `nookpad://pair?…`), the allowed private/Tailscale IPv4 ranges, the check code, the `/agent/*` proxy
 allowlist (panel header, read-only images, methods and traversal attempts), and the USB handshake lines.
 
@@ -192,7 +192,7 @@ for each attached USB device when the pool has room, and favors the last working
   not launch it. Pair by scanning the QR code or pasting the link inside the app.
 - No app icon asset catalog is included yet (the Simulator build uses the default icon).
 - There is no automatic update mechanism, App Store release or TestFlight build.
-- CI builds the Simulator app. A [manual test on an iPhone 16e](https://github.com/ersinkoc/phonebox/issues/604)
+- CI builds the Simulator app. A manual test on an iPhone 16e
   confirmed pairing, panel rendering, and USB-to-Wi-Fi failover with a macOS agent.
 
 ## Layout

@@ -34,14 +34,14 @@ Pc-statistieken, AI-codeersessies, muziek en aanraakbediening via USB of Wi-Fi.<
 Windows, Linux en macOS. Geen root, geen Nookpad-account en geen clouddienst nodig.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Live demo proberen</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Downloaden</b></a> ·
+  <a href="https://arinzhrsrp.github.io/NookPad/"><b>Live demo proberen</b></a> ·
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><b>Downloaden</b></a> ·
   <a href="#snelstart"><b>Snelstart</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Build-status"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Nieuwste release"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml"><img src="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml/badge.svg" alt="Build-status"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><img src="https://img.shields.io/github/v/release/ArinZhrsrp/NookPad?label=release" alt="Nieuwste release"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT-licentie"></a>
@@ -69,13 +69,13 @@ Nookpad koppelt een schermvullende **Android-app** aan een lichte **desktop-agen
 **Windows 10/11 x64** (PowerShell):
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1 | iex
 ```
 
 **Linux of macOS**:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.sh | bash
 ```
 
 De instellingen openen op <http://127.0.0.1:8765>. Zie de [installatiehandleiding](SETUP.md).
@@ -84,7 +84,7 @@ De instellingen openen op <http://127.0.0.1:8765>. Zie de [installatiehandleidin
 
 | USB | Alleen Wi-Fi |
 |---|---|
-| Schakel **Opties voor ontwikkelaars → USB-foutopsporing** in en sluit de kabel aan. | Installeer de APK van de [nieuwste release](https://github.com/ersinkoc/phonebox/releases/latest), schakel **Wi-Fi & Tailscale** in en scan de QR-code. |
+| Schakel **Opties voor ontwikkelaars → USB-foutopsporing** in en sluit de kabel aan. | Installeer de APK van de [nieuwste release](https://github.com/ArinZhrsrp/NookPad/releases/latest), schakel **Wi-Fi & Tailscale** in en scan de QR-code. |
 
 ### 3. Aanpassen
 

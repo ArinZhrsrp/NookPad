@@ -20,7 +20,7 @@ The agent is the Linux one (see [What works where](SETUP.md#what-works-where)), 
 
 - A QNAP NAS with Container Station on an x64 or ARM64 CPU. The Linux builds need glibc, so the container is Debian,
   not Alpine.
-- The Nookpad app on the phone, installed from the [release page](https://github.com/ersinkoc/phonebox/releases/latest).
+- The Nookpad app on the phone, installed from the [release page](https://github.com/ArinZhrsrp/NookPad/releases/latest).
 - The phone and the NAS on the same network, or both on [Tailscale](https://tailscale.com).
 - SSH on the NAS (**Control Panel › Network & File Services › Telnet / SSH**) with TCP port forwarding allowed, and an
   account that may log in over SSH (an administrator on QTS 5.2): the settings page is reached only through an SSH
@@ -62,7 +62,7 @@ services:
         chown -R nookpad:nookpad /home/nookpad
         BIN=/home/nookpad/.local/share/Nookpad/app/NookpadAgent
         if [ ! -x "$$BIN" ]; then
-          su - nookpad -c 'curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
+          su - nookpad -c 'curl -fsSL https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.sh | bash -s -- --yes --no-phone --no-autostart --no-extras --no-start'
         fi
         if [ ! -x "$$BIN" ]; then
           echo "NookpadAgent was not installed in /home/nookpad/.local/share/Nookpad/app; see the setup output above." >&2

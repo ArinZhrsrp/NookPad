@@ -4,7 +4,7 @@ import Foundation
 /// (android/app/src/main/java/my/nookpad/panel/AgentLink.kt, `PairLink`).
 ///
 /// Accepted forms:
-/// - `https://ersinkoc.github.io/phonebox/pair/#v=1&pc=…&fp=…&port=…&h=…&c=…`
+/// - `https://arinzhrsrp.github.io/NookPad/pair/#v=1&pc=…&fp=…&port=…&h=…&c=…`
 ///   (the QR code itself; the data is in the fragment so it never reaches a web server)
 /// - `nookpad://pair?v=1&pc=…&fp=…&port=…&h=…&c=…`
 ///   (the "Open in Nookpad" button on that page)
@@ -42,7 +42,7 @@ public struct PairLink: Equatable, Identifiable, Sendable {
         let host = (components.host ?? "").lowercased()
 
         let raw: String
-        if scheme == "https" && host == "ersinkoc.github.io" && components.path.hasPrefix("/nookpad/pair") {
+        if scheme == "https" && host == "arinzhrsrp.github.io" && components.path.hasPrefix("/NookPad/pair") {
             guard let fragment = components.percentEncodedFragment else { return nil }
             raw = fragment
         } else if scheme == "nookpad" && host == "pair" {

@@ -34,14 +34,14 @@ PC stats, AI coding sessions, music and touch controls over USB or Wi-Fi.<br>
 Windows, Linux and macOS. No root, Nookpad account or cloud service required.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Try the live demo</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Download</b></a> ·
+  <a href="https://arinzhrsrp.github.io/NookPad/"><b>Try the live demo</b></a> ·
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><b>Download</b></a> ·
   <a href="#quick-start"><b>Quick start</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Latest release"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml"><img src="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml/badge.svg" alt="Build status"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><img src="https://img.shields.io/github/v/release/ArinZhrsrp/NookPad?label=release" alt="Latest release"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT license"></a>
@@ -94,13 +94,13 @@ Open a terminal and paste one line.
 **Windows 10/11:** open PowerShell (not as administrator) and run:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1 | iex
 ```
 
 **macOS or Linux:** open Terminal and run:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.sh | bash
 ```
 
 Setup downloads the latest release, checks it, offers anything that is missing (such as adb for USB), asks whether
@@ -109,7 +109,7 @@ to update or repair; your settings and paired phones stay.
 
 Read the scripts first if you like: [Windows](setup.ps1) · [macOS/Linux](setup.sh).
 
-> **First launch warnings.** Windows SmartScreen or antivirus may warn because release agents are not signed yet
+> **First launch warnings.** Windows SmartScreen or antivirus may warn because release agents are not code-signed
 > (see the [code signing policy](#code-signing-policy)). On macOS, if it is blocked, allow it in *System Settings ›
 > Privacy & Security › Open Anyway*.
 
@@ -205,12 +205,12 @@ More help: the [installation guide](docs/SETUP.md) (options, dependencies, unins
 <details>
 <summary><b>Other installation methods</b></summary>
 
-- **Manual download:** unzip the agent for your system from the [release page](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Manual download:** unzip the agent for your system from the [release page](https://github.com/ArinZhrsrp/NookPad/releases/latest)
   and run it. Install the APK on the phone. Checksums and build provenance accompany the release assets.
 - **Scoop (Windows):**
 
   ```powershell
-  scoop bucket add nookpad https://github.com/ersinkoc/phonebox
+  scoop bucket add nookpad https://github.com/ArinZhrsrp/NookPad
   scoop install main/adb nookpad/nookpad
   ```
 
@@ -315,48 +315,26 @@ Contributions are welcome; start with [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Code signing policy
 
-Free code signing provided by [SignPath.io](https://about.signpath.io/), certificate by
-[SignPath Foundation](https://signpath.org/).
-
-- **Windows agent:** SignPath Foundation accepted the project and a test-signed build passed; releases stay unsigned
-  until the Foundation's release certificate is issued.
-  The intended signing target is `NookpadAgent.exe` in the `win-x64` and `win-arm64` release zips, built by the
-  [release workflow](.github/workflows/release.yml). Every signing request requires manual approval.
-  Bundled runtime and library notices are in [THIRD-PARTY-NOTICES.txt](agent/Nookpad.Agent/THIRD-PARTY-NOTICES.txt).
-- **Android app:** release APKs use the project's own signing key, independently of SignPath.
-- **Team roles:** committer, reviewer and signing approver: [ersinkoc](https://github.com/ersinkoc).
-  Pull requests from other contributors are reviewed before merging.
+- **Windows agent:** `NookpadAgent.exe` is not code-signed. It is built from this repository by the
+  [release workflow](.github/workflows/release.yml), and every release lists the SHA-256 of each file in
+  `SHA256SUMS-<version>.txt`; the setup script installs only a file that matches. Bundled runtime and library notices
+  are in [THIRD-PARTY-NOTICES.txt](agent/Nookpad.Agent/THIRD-PARTY-NOTICES.txt).
+- **Android app:** release APKs are signed with the project's own key.
 - **Privacy:** see the [privacy policy](PRIVACY.md).
 
-## Thanks
+## Credits
 
-People who tested Nookpad on their own hardware:
-
-- [anandyakshit](https://github.com/anandyakshit): Android 7 support, on an Android 7.1.1 phone ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Sponsor
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="docs/sponsors/wrongstack.svg" width="900" alt="Sponsored by WrongStack — open-source AI coding with durable memory and multi-agent workflows. Explore wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Supported by <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  An open-source AI coding agent that remembers your codebase.<br>
-  <a href="https://wrongstack.com"><strong>Explore WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>View on GitHub &amp; give it a star ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
+Nookpad started as a fork of [PhoneBox](https://github.com/ersinkoc/phonebox) and was reworked to be easier for
+first-time users and more flexible: several profiles, each with its own pages and shortcuts, a tidier settings page
+and a step-by-step setup.
 
 ## Star History
 
-<a href="https://www.star-history.com/#ersinkoc/phonebox&Date">
+<a href="https://www.star-history.com/#ArinZhrsrp/NookPad&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
-    <img alt="Star history of ersinkoc/phonebox" src="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
+    <img alt="Star history of ArinZhrsrp/NookPad" src="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
   </picture>
 </a>
 

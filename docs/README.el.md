@@ -34,14 +34,14 @@
 Windows, Linux και macOS. Χωρίς root, λογαριασμό Nookpad ή υπηρεσία cloud.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Δοκιμάστε το ζωντανό demo</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Λήψη</b></a> ·
+  <a href="https://arinzhrsrp.github.io/NookPad/"><b>Δοκιμάστε το ζωντανό demo</b></a> ·
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><b>Λήψη</b></a> ·
   <a href="#γρήγορη-εκκίνηση"><b>Γρήγορη εκκίνηση</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Κατάσταση build"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Τελευταία έκδοση"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml"><img src="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml/badge.svg" alt="Κατάσταση build"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><img src="https://img.shields.io/github/v/release/ArinZhrsrp/NookPad?label=release" alt="Τελευταία έκδοση"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-5%2B-3ddc84" alt="Android 5+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Άδεια MIT"></a>
@@ -76,20 +76,20 @@ Windows, Linux και macOS. Χωρίς root, λογαριασμό Nookpad ή υ
 **Windows 10/11 x64** — επικολλήστε σε ένα κανονικό παράθυρο PowerShell:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1 | iex
 ```
 
 **Linux ή macOS** — εκτελέστε το με τον δικό σας χρήστη:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.sh | bash
 ```
 
 Το πρόγραμμα εγκατάστασης κατεβάζει την τελευταία έκδοση, ελέγχει το άθροισμα SHA-256, προτείνει τις εξαρτήσεις που λείπουν και την εκκίνηση κατά τη σύνδεση, και ανοίγει τις ρυθμίσεις στη διεύθυνση <http://127.0.0.1:8765>. Μπορεί επίσης να εγκαταστήσει την εφαρμογή Android μέσω USB.
 Εκτελέστε ξανά το πρόγραμμα εγκατάστασης για ενημέρωση ή επισκευή της εγκατάστασης, διατηρώντας τις ρυθμίσεις και τις συζεύξεις.
 
-> **Υπογραφή στα Windows:** οι πράκτορες των εκδόσεων δεν είναι ακόμη υπογεγραμμένοι: το SignPath Foundation αποδέχτηκε το Nookpad και η δοκιμαστική υπογραφή λειτουργεί· οι εκδόσεις θα υπογράφονται μόλις εκδοθεί το πιστοποιητικό εκδόσεων.
-> Το SmartScreen ή το antivirus ενδέχεται να εμφανίσουν προειδοποίηση ή να τους μπλοκάρουν. Δείτε την [πολιτική υπογραφής κώδικα](#πολιτική-υπογραφής-κώδικα)
+> **Υπογραφή στα Windows:** οι πράκτορες των εκδόσεων δεν είναι υπογεγραμμένοι.
+> Το SmartScreen ή το antivirus ενδέχεται να εμφανίσουν προειδοποίηση ή να τους μπλοκάρουν. Δείτε την [πολιτική υπογραφής κώδικα](../README.md#code-signing-policy)
 > και τις [προειδοποιήσεις εγκατάστασης](SETUP.md#quick-start). Εγκρίνετε τον εντοπισμό σφαλμάτων USB μόνο σε υπολογιστές που εμπιστεύεστε.
 
 Διαβάστε τα scripts πριν τα εκτελέσετε: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
@@ -99,7 +99,7 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 
 | USB | Μόνο Wi-Fi |
 |---|---|
-| Ενεργοποιήστε τις **Επιλογές για προγραμματιστές → Εντοπισμός σφαλμάτων USB**, συνδέστε ένα καλώδιο δεδομένων και αποδεχτείτε το αίτημα εξουσιοδότησης στο τηλέφωνο. Αφήστε το πρόγραμμα εγκατάστασης να εγκαταστήσει την εφαρμογή ή χρησιμοποιήστε **Ρυθμίσεις → Γενικά → Εγκατάσταση της εφαρμογής τηλεφώνου**. | Εγκαταστήστε το APK από την [τελευταία έκδοση](https://github.com/ersinkoc/phonebox/releases/latest). Το Wi-Fi είναι απενεργοποιημένο από προεπιλογή: ανοίξτε τη σελίδα ρυθμίσεων (εικονίδιο στην περιοχή ειδοποιήσεων ή `http://127.0.0.1:8765`), ενεργοποιήστε το **Γενικά → Wi-Fi & Tailscale → Να συνδέεται το τηλέφωνο χωρίς καλώδιο USB**, πατήστε **Αποθήκευση** και μετά **Επανεκκίνηση για εφαρμογή** στο πάνω μέρος. Επιλέξτε **Σύζευξη τηλεφώνου μέσω Wi-Fi**, σαρώστε τον κωδικό QR σύζευξης και επιβεβαιώστε ότι ο κωδικός ελέγχου ταιριάζει. |
+| Ενεργοποιήστε τις **Επιλογές για προγραμματιστές → Εντοπισμός σφαλμάτων USB**, συνδέστε ένα καλώδιο δεδομένων και αποδεχτείτε το αίτημα εξουσιοδότησης στο τηλέφωνο. Αφήστε το πρόγραμμα εγκατάστασης να εγκαταστήσει την εφαρμογή ή χρησιμοποιήστε **Ρυθμίσεις → Γενικά → Εγκατάσταση της εφαρμογής τηλεφώνου**. | Εγκαταστήστε το APK από την [τελευταία έκδοση](https://github.com/ArinZhrsrp/NookPad/releases/latest). Το Wi-Fi είναι απενεργοποιημένο από προεπιλογή: ανοίξτε τη σελίδα ρυθμίσεων (εικονίδιο στην περιοχή ειδοποιήσεων ή `http://127.0.0.1:8765`), ενεργοποιήστε το **Γενικά → Wi-Fi & Tailscale → Να συνδέεται το τηλέφωνο χωρίς καλώδιο USB**, πατήστε **Αποθήκευση** και μετά **Επανεκκίνηση για εφαρμογή** στο πάνω μέρος. Επιλέξτε **Σύζευξη τηλεφώνου μέσω Wi-Fi**, σαρώστε τον κωδικό QR σύζευξης και επιβεβαιώστε ότι ο κωδικός ελέγχου ταιριάζει. |
 | Ξυπνά και ανοίγει το πάνελ κατά τη σύνδεση· υποστηρίζει ενημερώσεις της εφαρμογής μέσω adb. | Δεν χρειάζεται adb ή επιλογές για προγραμματιστές· εγκαθιστάτε χειροκίνητα τις ενημερώσεις της εφαρμογής, εκτός αν ρυθμίσετε αργότερα το USB. |
 
 Η εφαρμογή τηλεφώνου δεν διατίθεται σε κανένα κατάστημα εφαρμογών· προέρχεται μόνο από τις εκδόσεις αυτού του αποθετηρίου. Τρέχει σε Android 5.0
@@ -116,12 +116,12 @@ curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | b
 <details>
 <summary><b>Άλλοι τρόποι εγκατάστασης</b></summary>
 
-- **Χειροκίνητη λήψη:** αποσυμπιέστε τον πράκτορα για το σύστημά σας από τη [σελίδα εκδόσεων](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Χειροκίνητη λήψη:** αποσυμπιέστε τον πράκτορα για το σύστημά σας από τη [σελίδα εκδόσεων](https://github.com/ArinZhrsrp/NookPad/releases/latest)
   και εκτελέστε τον. Εγκαταστήστε το APK στο τηλέφωνο. Τα αθροίσματα ελέγχου και η προέλευση του build συνοδεύουν τα αρχεία της έκδοσης.
 - **Scoop (Windows):**
 
   ```powershell
-  scoop bucket add nookpad https://github.com/ersinkoc/phonebox
+  scoop bucket add nookpad https://github.com/ArinZhrsrp/NookPad
   scoop install main/adb nookpad/nookpad
   ```
 
@@ -201,49 +201,13 @@ python tools/demo-server.py
 Δείτε τις [εντολές ανάπτυξης](DEVELOPMENT.md#development) για την εκτέλεση του πράκτορα, το build του APK και τη δοκιμή των αλλαγών.
 Οι συνεισφορές είναι ευπρόσδεκτες· ξεκινήστε από το [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Πολιτική υπογραφής κώδικα
-
-Δωρεάν υπογραφή κώδικα από το [SignPath.io](https://about.signpath.io/), πιστοποιητικό από το
-[SignPath Foundation](https://signpath.org/).
-
-- **Πράκτορας Windows:** το SignPath Foundation αποδέχτηκε το έργο και μια δοκιμαστικά υπογεγραμμένη έκδοση πέρασε τον έλεγχο· οι εκδόσεις μένουν χωρίς υπογραφή μέχρι να εκδοθεί το πιστοποιητικό εκδόσεων του Foundation.
-  Στόχος της υπογραφής είναι το `NookpadAgent.exe` στο zip έκδοσης `win-x64`, που χτίζεται από τη
-  [ροή εργασίας έκδοσης](../.github/workflows/release.yml). Κάθε αίτημα υπογραφής απαιτεί χειροκίνητη έγκριση.
-  Οι ειδοποιήσεις για το runtime και τις βιβλιοθήκες που περιλαμβάνονται βρίσκονται στο [THIRD-PARTY-NOTICES.txt](../agent/Nookpad.Agent/THIRD-PARTY-NOTICES.txt).
-- **Εφαρμογή Android:** τα APK των εκδόσεων χρησιμοποιούν το δικό τους κλειδί υπογραφής του έργου, ανεξάρτητα από το SignPath.
-- **Ρόλοι ομάδας:** committer, reviewer και εγκρίνων υπογραφής: [ersinkoc](https://github.com/ersinkoc).
-  Τα pull requests από άλλους συνεισφέροντες ελέγχονται πριν από τη συγχώνευση.
-- **Απόρρητο:** δείτε την [πολιτική απορρήτου](../PRIVACY.md).
-
-## Ευχαριστίες
-
-Άνθρωποι που δοκίμασαν το Nookpad στο δικό τους υλικό:
-
-- [anandyakshit](https://github.com/anandyakshit): υποστήριξη Android 7, σε τηλέφωνο με Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Χορηγός
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="sponsors/wrongstack.svg" width="900" alt="Με χορηγία της WrongStack — προγραμματισμός με AI ανοιχτού κώδικα με διαρκή μνήμη και ροές εργασίας πολλών πρακτόρων. Εξερευνήστε το wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Με την υποστήριξη της <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  Ένας πράκτορας προγραμματισμού με AI ανοιχτού κώδικα που θυμάται τον κώδικά σας.<br>
-  <a href="https://wrongstack.com"><strong>Εξερευνήστε τη WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>Δείτε το στο GitHub &amp; δώστε ένα αστέρι ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
-
 ## Ιστορικό αστεριών
 
-<a href="https://www.star-history.com/#ersinkoc/phonebox&Date">
+<a href="https://www.star-history.com/#ArinZhrsrp/NookPad&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
-    <img alt="Ιστορικό αστεριών του ersinkoc/phonebox" src="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
+    <img alt="Ιστορικό αστεριών του ArinZhrsrp/NookPad" src="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
   </picture>
 </a>
 

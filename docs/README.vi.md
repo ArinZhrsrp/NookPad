@@ -34,14 +34,14 @@ Thông số PC, các phiên lập trình bằng AI, nhạc và điều khiển c
 Windows, Linux và macOS. Không cần root, tài khoản Nookpad hay dịch vụ đám mây.</p>
 
 <p align="center">
-  <a href="https://ersinkoc.github.io/phonebox/"><b>Dùng thử bản demo trực tiếp</b></a> ·
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><b>Tải xuống</b></a> ·
+  <a href="https://arinzhrsrp.github.io/NookPad/"><b>Dùng thử bản demo trực tiếp</b></a> ·
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><b>Tải xuống</b></a> ·
   <a href="#bắt-đầu-nhanh"><b>Bắt đầu nhanh</b></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml"><img src="https://github.com/ersinkoc/phonebox/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
-  <a href="https://github.com/ersinkoc/phonebox/releases/latest"><img src="https://img.shields.io/github/v/release/ersinkoc/phonebox?label=release" alt="Bản phát hành mới nhất"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml"><img src="https://github.com/ArinZhrsrp/NookPad/actions/workflows/build.yml/badge.svg" alt="Trạng thái bản dựng"></a>
+  <a href="https://github.com/ArinZhrsrp/NookPad/releases/latest"><img src="https://img.shields.io/github/v/release/ArinZhrsrp/NookPad?label=release" alt="Bản phát hành mới nhất"></a>
   <img src="https://img.shields.io/badge/Windows%20%C2%B7%20Linux%20%C2%B7%20macOS-.NET%2010-512bd4" alt="Windows, Linux, macOS; .NET 10">
   <img src="https://img.shields.io/badge/Android-7%2B-3ddc84" alt="Android 7+">
   <a href="../LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="Giấy phép MIT"></a>
@@ -76,20 +76,20 @@ Bạn cần một chiếc **điện thoại Android 7+** và một máy tính đ
 **Windows 10/11 x64** — dán vào một cửa sổ PowerShell thông thường:
 
 ```powershell
-irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1 | iex
 ```
 
 **Linux hoặc macOS** — chạy bằng tài khoản người dùng của chính bạn:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
+curl -fsSL https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.sh | bash
 ```
 
 Trình cài đặt sẽ tải bản phát hành mới nhất, kiểm tra mã băm SHA-256 của nó, đề xuất các thành phần phụ thuộc còn thiếu và tùy chọn khởi động cùng lúc đăng nhập, rồi mở trang cài đặt tại <http://127.0.0.1:8765>. Nó cũng có thể cài ứng dụng Android qua USB.
 Chạy lại trình cài đặt để cập nhật hoặc sửa chữa bản cài đặt mà vẫn giữ nguyên cài đặt và các ghép nối.
 
-> **Ký số trên Windows:** các agent bản phát hành vẫn chưa được ký số: SignPath Foundation đã chấp nhận Nookpad và việc ký thử đã hoạt động; bản phát hành sẽ được ký khi chứng chỉ phát hành được cấp.
-> SmartScreen hoặc phần mềm diệt virus có thể cảnh báo hoặc chặn chúng. Xem [chính sách ký mã](#chính-sách-ký-mã)
+> **Ký số trên Windows:** các agent bản phát hành chưa được ký số.
+> SmartScreen hoặc phần mềm diệt virus có thể cảnh báo hoặc chặn chúng. Xem [chính sách ký mã](../README.md#code-signing-policy)
 > và [cảnh báo khi cài đặt](SETUP.md#quick-start). Chỉ nên cấp quyền gỡ lỗi USB trên những máy tính mà bạn tin tưởng.
 
 Hãy đọc các script trước khi chạy chúng: [Windows](../setup.ps1) · [Linux/macOS](../setup.sh).
@@ -99,7 +99,7 @@ Hãy đọc các script trước khi chạy chúng: [Windows](../setup.ps1) · [
 
 | USB | Chỉ Wi-Fi |
 |---|---|
-| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài đặt → Chung → Cài ứng dụng điện thoại**. | Cài APK từ [bản phát hành mới nhất](https://github.com/ersinkoc/phonebox/releases/latest). Bật **Cài đặt → Chung → Wi-Fi & Tailscale**, khởi động lại agent khi được yêu cầu, rồi chọn **Ghép nối điện thoại qua Wi-Fi**. Quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
+| Bật **Tùy chọn nhà phát triển → Gỡ lỗi USB**, cắm cáp dữ liệu và chấp nhận lời nhắc cấp quyền trên điện thoại. Để trình cài đặt cài ứng dụng, hoặc dùng **Cài đặt → Chung → Cài ứng dụng điện thoại**. | Cài APK từ [bản phát hành mới nhất](https://github.com/ArinZhrsrp/NookPad/releases/latest). Bật **Cài đặt → Chung → Wi-Fi & Tailscale**, khởi động lại agent khi được yêu cầu, rồi chọn **Ghép nối điện thoại qua Wi-Fi**. Quét mã QR ghép nối và xác nhận mã kiểm tra trùng khớp. |
 | Đánh thức và mở bảng điều khiển khi kết nối; hỗ trợ cập nhật ứng dụng qua adb. | Không cần adb hay tùy chọn nhà phát triển; cài bản cập nhật ứng dụng thủ công trừ khi bạn cấu hình USB về sau. |
 
 Để tự động dự phòng USB/Wi-Fi, hãy bật Wi-Fi và kết nối điện thoại qua USB một lần.
@@ -113,12 +113,12 @@ Vuốt, chạm vào các chấm chỉ trang hoặc dùng phím âm lượng củ
 <details>
 <summary><b>Các cách cài đặt khác</b></summary>
 
-- **Tải thủ công:** giải nén agent dành cho hệ điều hành của bạn từ [trang phát hành](https://github.com/ersinkoc/phonebox/releases/latest)
+- **Tải thủ công:** giải nén agent dành cho hệ điều hành của bạn từ [trang phát hành](https://github.com/ArinZhrsrp/NookPad/releases/latest)
   và chạy nó. Cài APK lên điện thoại. Mã kiểm tra và thông tin nguồn gốc bản dựng đi kèm với các tệp của bản phát hành.
 - **Scoop (Windows):**
 
   ```powershell
-  scoop bucket add nookpad https://github.com/ersinkoc/phonebox
+  scoop bucket add nookpad https://github.com/ArinZhrsrp/NookPad
   scoop install main/adb nookpad/nookpad
   ```
 
@@ -198,49 +198,13 @@ Mở <http://127.0.0.1:8790/panel/> hoặc <http://127.0.0.1:8790/settings/>.
 Xem [các lệnh phát triển](DEVELOPMENT.md#development) để chạy agent, dựng APK và kiểm thử thay đổi.
 Rất hoan nghênh đóng góp; hãy bắt đầu với [CONTRIBUTING.md](../CONTRIBUTING.md).
 
-## Chính sách ký mã
-
-Ký mã miễn phí do [SignPath.io](https://about.signpath.io/) cung cấp, chứng chỉ do
-[SignPath Foundation](https://signpath.org/) cấp.
-
-- **Agent Windows:** SignPath Foundation đã chấp nhận dự án và một bản dựng ký thử đã chạy được; các bản phát hành vẫn chưa được ký cho đến khi Foundation cấp chứng chỉ phát hành.
-  Đối tượng ký dự kiến là `NookpadAgent.exe` trong tệp zip bản phát hành `win-x64`, được dựng bởi
-  [quy trình phát hành](../.github/workflows/release.yml). Mọi yêu cầu ký đều cần phê duyệt thủ công.
-  Thông báo về runtime và thư viện đi kèm nằm trong [THIRD-PARTY-NOTICES.txt](../agent/Nookpad.Agent/THIRD-PARTY-NOTICES.txt).
-- **Ứng dụng Android:** các APK bản phát hành dùng khóa ký riêng của dự án, độc lập với SignPath.
-- **Vai trò trong nhóm:** người commit, người review và người phê duyệt ký số: [ersinkoc](https://github.com/ersinkoc).
-  Pull request từ các cộng tác viên khác sẽ được review trước khi hợp nhất.
-- **Quyền riêng tư:** xem [chính sách quyền riêng tư](../PRIVACY.md).
-
-## Lời cảm ơn
-
-Những người đã thử nghiệm Nookpad trên phần cứng của chính họ:
-
-- [anandyakshit](https://github.com/anandyakshit): hỗ trợ Android 7, trên một chiếc điện thoại Android 7.1.1 ([#73](https://github.com/ersinkoc/phonebox/issues/73)).
-
-## Nhà tài trợ
-
-<!-- sponsor: WrongStack -->
-<p align="center">
-  <a href="https://wrongstack.com">
-    <img src="sponsors/wrongstack.svg" width="900" alt="Được tài trợ bởi WrongStack — lập trình bằng AI mã nguồn mở với bộ nhớ bền vững và quy trình đa agent. Khám phá tại wrongstack.com.">
-  </a>
-</p>
-<p align="center">
-  <strong>Được hỗ trợ bởi <a href="https://wrongstack.com">WrongStack</a></strong> ·
-  Một agent lập trình bằng AI mã nguồn mở có khả năng ghi nhớ codebase của bạn.<br>
-  <a href="https://wrongstack.com"><strong>Khám phá WrongStack →</strong></a> ·
-  <a href="https://github.com/wrongstack/wrongstack"><strong>Xem trên GitHub &amp; tặng một ngôi sao ★</strong></a>
-</p>
-<!-- /sponsor: WrongStack -->
-
 ## Lịch sử ngôi sao
 
-<a href="https://www.star-history.com/#ersinkoc/phonebox&Date">
+<a href="https://www.star-history.com/#ArinZhrsrp/NookPad&Date">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date&theme=dark">
-    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
-    <img alt="Lịch sử ngôi sao của ersinkoc/phonebox" src="https://api.star-history.com/svg?repos=ersinkoc/phonebox&type=Date">
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date&theme=dark">
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
+    <img alt="Lịch sử ngôi sao của ArinZhrsrp/NookPad" src="https://api.star-history.com/svg?repos=ArinZhrsrp/NookPad&type=Date">
   </picture>
 </a>
 

@@ -21,47 +21,47 @@ public class UpdateChecksumTests
 {
   "assets": [
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/Nookpad-0.9.9.apk",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/Nookpad-0.9.9.apk",
       "name": "Nookpad-0.9.9.apk",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008188"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008188"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/Nookpad-0.9.9.intoto.jsonl",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/Nookpad-0.9.9.intoto.jsonl",
       "name": "Nookpad-0.9.9.intoto.jsonl",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008185"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008185"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-linux-arm64.zip",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-linux-arm64.zip",
       "name": "NookpadAgent-0.9.9-linux-arm64.zip",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008190"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008190"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-linux-x64.zip",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-linux-x64.zip",
       "name": "NookpadAgent-0.9.9-linux-x64.zip",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008184"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008184"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-osx-arm64.zip",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-osx-arm64.zip",
       "name": "NookpadAgent-0.9.9-osx-arm64.zip",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008193"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008193"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-osx-x64.zip",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-osx-x64.zip",
       "name": "NookpadAgent-0.9.9-osx-x64.zip",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008208"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008208"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-win-x64.zip",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-win-x64.zip",
       "name": "NookpadAgent-0.9.9-win-x64.zip",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008218"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008218"
     },
     {
-      "browser_download_url": "https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/SHA256SUMS-0.9.9.txt",
+      "browser_download_url": "https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/SHA256SUMS-0.9.9.txt",
       "name": "SHA256SUMS-0.9.9.txt",
-      "url": "https://api.github.com/repos/ersinkoc/phonebox/releases/assets/752008305"
+      "url": "https://api.github.com/repos/ArinZhrsrp/NookPad/releases/assets/752008305"
     }
   ],
-  "html_url": "https://github.com/ersinkoc/phonebox/releases/tag/v0.9.9",
+  "html_url": "https://github.com/ArinZhrsrp/NookPad/releases/tag/v0.9.9",
   "tag_name": "v0.9.9"
 }
 """;
@@ -130,7 +130,7 @@ b47da3d09583268d7bacef2d4375555313bf455af8a3ab16fd4d7ee95082826e  NookpadAgent-0
     public void TheAssetNameComesFromTheLinkNotTheCachedName()
     {
         Assert.Equal("NookpadAgent-0.9.9-win-x64.zip",
-            UpdateService.AssetName("https://github.com/ersinkoc/phonebox/releases/download/v0.9.9/NookpadAgent-0.9.9-win-x64.zip"));
+            UpdateService.AssetName("https://github.com/ArinZhrsrp/NookPad/releases/download/v0.9.9/NookpadAgent-0.9.9-win-x64.zip"));
     }
 
     [Fact]

@@ -5,11 +5,11 @@
 .DESCRIPTION
   Run it from a normal PowerShell window (not "Run as administrator"):
 
-    irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
+    irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1 | iex
 
   With options:
 
-    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1))) -NoPhone
+    & ([scriptblock]::Create((irm https://raw.githubusercontent.com/ArinZhrsrp/NookPad/main/setup.ps1))) -NoPhone
 
   What it does, asking first before anything outside the Nookpad folders:
     1. Checks this PC (Windows 10/11 x64 or Windows 11 ARM64) and finds the latest Nookpad release.
@@ -48,7 +48,7 @@ param(
     [switch]$AllowAdministrator
 )
 
-$Repo = 'ersinkoc/phonebox'
+$Repo = 'ArinZhrsrp/NookPad'
 $Package = 'my.nookpad.panel'
 $SettingsUrl = 'http://127.0.0.1:8765'
 
@@ -346,12 +346,11 @@ function Install-Nookpad {
     try { $smartAppControl = [int](Get-ItemProperty 'HKLM:\SYSTEM\CurrentControlSet\Control\CI\Policy' -ErrorAction Stop).VerifiedAndReputablePolicyState } catch { }
     if ($smartAppControl -eq 1) {
         Write-Caution 'Smart App Control is on. It blocks programs that are neither signed nor known to Microsoft, and'
-        Write-Caution 'NookpadAgent.exe is not code-signed yet (signing through SignPath Foundation is pending:'
-        Write-Caution "https://github.com/$Repo/issues/56), so Windows will probably refuse to start it. Setup still installs it."
+        Write-Caution 'NookpadAgent.exe is not code-signed, so Windows will probably refuse to start it. Setup still installs it.'
         Write-Caution 'Please keep Smart App Control on: on older Windows builds it cannot be turned back on without resetting Windows.'
     } elseif ($smartAppControl -eq 2) {
         Write-Caution 'Smart App Control is in evaluation mode: it blocks nothing yet. If Windows turns it on later, it will block'
-        Write-Caution "NookpadAgent.exe until the agent is code-signed (pending: https://github.com/$Repo/issues/56)."
+        Write-Caution 'NookpadAgent.exe, because the agent is not code-signed.'
     }
 
     Write-Step 'Finding the release'
@@ -378,15 +377,15 @@ function Install-Nookpad {
         Get-Download "$base/$zipName" $zip
         Assert-Checksum $zip $sums
         Test-Provenance $zip
-        Write-Info 'The agent is not code-signed yet (the SignPath Foundation application is pending). Windows SmartScreen'
+        Write-Info 'The agent is not code-signed. Windows SmartScreen'
         Write-Info 'or an antivirus can warn about new unsigned programs; the checksum above shows that this is the file'
-        Write-Info "GitHub built from the public source. Details: https://github.com/$Repo/issues/69"
+        Write-Info 'GitHub built from the public source.'
 
         $extract = Join-Path $temp 'agent'
         Expand-Archive -LiteralPath $zip -DestinationPath $extract -Force
         Get-ChildItem $extract -Recurse -File | Unblock-File
         if (-not (Test-Path (Join-Path $extract 'NookpadAgent.exe'))) {
-            throw "NookpadAgent.exe is missing from the download: an antivirus probably removed it. See https://github.com/$Repo/issues/69 and restore it from quarantine, or add an exclusion, then run setup again."
+            throw "NookpadAgent.exe is missing from the download: an antivirus probably removed it. Restore it from quarantine, or add an exclusion, then run setup again."
         }
 
         Write-Step 'Checking adb (needed for the USB connection to the phone)'
@@ -524,7 +523,7 @@ function Install-Nookpad {
                 Write-Caution "Windows did not let NookpadAgent.exe start: $why"
                 if ($appControl -and $smartAppControl -eq 1) {
                     Write-Caution 'Nookpad is installed, but Smart App Control will not run it until the agent is code-signed.'
-                    Write-Caution "Signing is pending: https://github.com/$Repo/issues/56. Please keep Smart App Control on."
+                    Write-Caution 'Please keep Smart App Control on.'
                 } else {
                     Write-Caution 'Nookpad is installed, but a policy on this computer does not allow it to run. On a work or school'
                     Write-Caution 'computer, ask its administrator to allow NookpadAgent.exe.'
@@ -541,7 +540,7 @@ function Install-Nookpad {
             } elseif ($blocked) {
                 # explained above
             } elseif (-not (Test-Path $exe)) {
-                Write-Caution "NookpadAgent.exe was removed, probably by an antivirus. See https://github.com/$Repo/issues/69."
+                Write-Caution "NookpadAgent.exe was removed, probably by an antivirus. Restore it from quarantine or add an exclusion."
             } else {
                 Write-Caution "The agent did not answer. Its log: $env:LOCALAPPDATA\Nookpad\agent.log"
                 if ($smartAppControl -eq 1) {

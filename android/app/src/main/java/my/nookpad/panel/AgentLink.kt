@@ -870,14 +870,14 @@ class AgentLink(private val context: Context) {
             }
 
             /**
-             * Reads https://ersinkoc.github.io/phonebox/pair/#v=1&... (the QR code; the data is in the fragment so it
+             * Reads https://arinzhrsrp.github.io/NookPad/pair/#v=1&... (the QR code; the data is in the fragment so it
              * never reaches a web server) or nookpad://pair?v=1&... (the "Open in Nookpad" button on that page).
              * Anything malformed returns null.
              */
             fun parse(uri: Uri?): PairLink? {
                 if (uri == null) return null
                 val raw = when {
-                    uri.scheme == "https" && uri.host == "ersinkoc.github.io" && uri.path?.startsWith("/nookpad/pair") == true -> uri.encodedFragment
+                    uri.scheme == "https" && uri.host == "arinzhrsrp.github.io" && uri.path?.startsWith("/NookPad/pair") == true -> uri.encodedFragment
                     uri.scheme == "nookpad" && uri.host == "pair" -> uri.encodedQuery
                     else -> null
                 } ?: return null

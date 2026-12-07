@@ -65,7 +65,7 @@ public sealed class GameCovers : IDisposable
             Timeout = TimeSpan.FromSeconds(15),
             MaxResponseContentBufferSize = MaxArtBytes,
         };
-        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"Nookpad/{AppPaths.Version} (+https://github.com/ersinkoc/phonebox)");
+        _http.DefaultRequestHeaders.UserAgent.ParseAdd($"Nookpad/{AppPaths.Version} (+https://github.com/ArinZhrsrp/NookPad)");
         _index = ReadIndex();
     }
 
