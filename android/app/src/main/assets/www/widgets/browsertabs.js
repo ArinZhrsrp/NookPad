@@ -50,20 +50,21 @@ W['browser-tabs'] = {
       const windows = data.windows || [];
       if (!windows.length) { box.replaceChildren(title, h('div', 'empty', tp('No browser windows open'))); return; }
       const groups = windows.map((w, n) => {
-        const head = h('div', 'btab-head',
+        // drawn like the Windows widget: a column per browser window, a row per tab (mw-* classes, shared with windows.js)
+        const head = h('div', 'mw-display btab-head',
           h('b', null, `${w.browser} · ${tp('Window')} ${n + 1}`),
           h('small', null, [w.displayName, w.minimized ? tp('minimized') : null, `${w.tabs.length} ${tp('tabs')}`].filter(Boolean).join(' · ')));
         const rows = w.tabs.map((t) => {
-          const x = h('button', 'btab-x', '✕'); x.type = 'button';
+          const x = h('button', 'mw-chip mw-x', '✕'); x.type = 'button';
           x.setAttribute('aria-label', tp('Close tab {name}').replace('{name}', t.title || t.url));
           x.disabled = closing.has(t.id);
           x.onclick = (e) => { e.stopPropagation(); closeTab(w, t); };
-          const row = h('div', 'btab-tab' + (t.active ? ' btab-active' : '') + (busy === t.id || closing.has(t.id) ? ' btab-busy' : ''),
-            h('span', 'btab-info', h('span', 'btab-title', t.title || t.url), h('small', 'btab-host', host(t.url))), x);
+          const row = h('div', 'mw-win btab-tab' + (t.active ? ' btab-active' : '') + (busy === t.id || closing.has(t.id) ? ' mw-raising' : ''),
+            h('div', 'mw-info', h('span', 'mw-app', t.title || t.url), h('span', 'mw-title', host(t.url))), h('div', 'mw-actions', x));
           row.onclick = () => show(w, t);
           return row;
         });
-        const card = h('div', 'btab-window', head, h('div', 'btab-tabs', ...rows));
+        const card = h('div', 'mw-col btab-window', head, h('div', 'mw-list btab-tabs', ...rows));
         card.dataset.win = w.id;
         return card;
       });
@@ -71,7 +72,7 @@ W['browser-tabs'] = {
       const old = box.querySelector('.btab-list');
       const rowTop = old ? old.scrollTop : 0;
       const tops = new Map([...box.querySelectorAll('.btab-window')].map((c) => [c.dataset.win, c.querySelector('.btab-tabs')?.scrollTop || 0]));
-      const list = h('div', 'btab-list', ...groups);
+      const list = h('div', 'mw-cols btab-list', ...groups);
       box.replaceChildren(title, list);
       list.scrollTop = rowTop;
       for (const c of list.querySelectorAll('.btab-window')) { const t = tops.get(c.dataset.win); if (t) c.querySelector('.btab-tabs').scrollTop = t; }
