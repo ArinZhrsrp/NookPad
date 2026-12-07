@@ -6,7 +6,7 @@ import { every } from './helpers.js';
 // The open browser windows (Chrome, Edge and Brave on macOS) as cards side by side, in the order their monitors stand on
 // the desk, each with its tabs in a list of its own. The row of cards scrolls sideways when they do not fit, and each
 // card's list scrolls up and down; neither scroll turns the panel's page. The active tab of each window is marked; tapping a tab shows it on the
-// computer. Private (incognito) windows are not listed. The agent reads the tabs only while this widget is on screen.
+// computer, and its ✕ closes it (the browser can bring it back with ⌘⇧T). Private (incognito) windows are not listed. The agent reads the tabs only while this widget is on screen.
 
 const host = (url) => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch (_) { return ''; } };
 
@@ -14,6 +14,8 @@ W['browser-tabs'] = {
   needs: ['tick'],
   create(box, { o }) {
     let data = null, failed = false, lastKey = '', busy = null;
+    // the tabs being closed fade until the list comes back without them
+    const closing = new Set();
     const load = () => api('/browser-tabs', 'GET', 10000).then((r) => { data = r; failed = false; }, () => { failed = true; });
     const redraw = () => { lastKey = ''; render(); };
     const show = async (win, tab) => {
@@ -27,8 +29,19 @@ W['browser-tabs'] = {
       setTimeout(async () => { await load(); busy = null; redraw(); }, 300);
     };
 
+    const closeTab = async (win, tab) => {
+      haptic(); closing.add(tab.id); redraw();
+      const label = tab.title || tp('Tab');
+      try {
+        const q = `browser=${encodeURIComponent(win.browser)}&window=${encodeURIComponent(win.id)}&tab=${encodeURIComponent(tab.id)}`;
+        const r = await api('/browser-tabs/close?' + q, 'POST', 10000);
+        if (r && r.ok === false) toast(r.error || tp('Could not close the tab'), 'err', label, 5);
+      } catch (e) { toast(tp('Could not close the tab') + ' (' + e.message + ')', 'err', label); }
+      setTimeout(async () => { await load(); closing.delete(tab.id); redraw(); }, 300);
+    };
+
     const render = () => {
-      const key = JSON.stringify([data, failed, busy]);
+      const key = JSON.stringify([data, failed, busy, [...closing]]);
       if (key === lastKey) return;
       lastKey = key;
       const title = h('div', 'w-title', o.title || tp('Browser tabs'));
@@ -41,8 +54,12 @@ W['browser-tabs'] = {
           h('b', null, `${w.browser} · ${tp('Window')} ${n + 1}`),
           h('small', null, [w.displayName, w.minimized ? tp('minimized') : null, `${w.tabs.length} ${tp('tabs')}`].filter(Boolean).join(' · ')));
         const rows = w.tabs.map((t) => {
-          const row = h('div', 'btab-tab' + (t.active ? ' btab-active' : '') + (busy === t.id ? ' btab-busy' : ''),
-            h('span', 'btab-title', t.title || t.url), h('small', 'btab-host', host(t.url)));
+          const x = h('button', 'btab-x', '✕'); x.type = 'button';
+          x.setAttribute('aria-label', tp('Close tab {name}').replace('{name}', t.title || t.url));
+          x.disabled = closing.has(t.id);
+          x.onclick = (e) => { e.stopPropagation(); closeTab(w, t); };
+          const row = h('div', 'btab-tab' + (t.active ? ' btab-active' : '') + (busy === t.id || closing.has(t.id) ? ' btab-busy' : ''),
+            h('span', 'btab-info', h('span', 'btab-title', t.title || t.url), h('small', 'btab-host', host(t.url))), x);
           row.onclick = () => show(w, t);
           return row;
         });

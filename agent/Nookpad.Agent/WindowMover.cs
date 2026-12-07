@@ -3,8 +3,12 @@ namespace Nookpad.Agent;
 /// <summary>A monitor, in the desktop's global coordinates (top-left origin, as macOS and Windows both report windows).</summary>
 public sealed record DeskDisplay(string Id, string Name, bool Main, int X, int Y, int W, int H);
 
-/// <summary>An app window on one of the monitors.</summary>
-public sealed record DeskWindow(string Id, string App, string? Title, string Display, int X, int Y, int W, int H);
+/// <summary>
+/// An app window on one of the monitors. <see cref="State"/>: null for a window that is showing; "minimized"; "hidden"
+/// (its app is hidden); "away" for an open app with no window here (its windows are on another desktop, or it has none),
+/// which a tap switches to.
+/// </summary>
+public sealed record DeskWindow(string Id, string App, string? Title, string Display, int X, int Y, int W, int H, string? State = null);
 
 public sealed record DeskWindows(bool Available, string? Error, IReadOnlyList<DeskDisplay> Displays, IReadOnlyList<DeskWindow> Windows);
 
@@ -12,6 +16,9 @@ public sealed record BrowserTab(string Id, string Title, string Url, bool Active
 
 /// <summary>A browser window and its tabs. <see cref="Display"/>: the monitor it is on (null when it is off every monitor).</summary>
 public sealed record BrowserWindow(string Id, string Browser, string? Display, string? DisplayName, bool Minimized, IReadOnlyList<BrowserTab> Tabs);
+
+/// <summary>What quitting an app did: <see cref="Running"/> when it is still open (it may be asking to save, or hung).</summary>
+public sealed record QuitResult(string? Error, bool Running, string? App);
 
 public sealed record BrowserTabs(bool Available, string? Error, IReadOnlyList<BrowserWindow> Windows);
 
@@ -24,14 +31,37 @@ internal interface IWindowMover
     DeskWindows List();
     /// <summary>Null when done, otherwise what went wrong.</summary>
     string? Move(string window, string display);
+    /// <summary>Brings a window to the front where it is, as a click on it would. Null when done, otherwise what went wrong.</summary>
+    string? Raise(string window);
     /// <summary>The tabs of the running browsers' windows (Browser tabs widget).</summary>
     BrowserTabs AllTabs();
     /// <summary>Shows one tab on the computer. Null when done, otherwise what went wrong.</summary>
     string? ActivateTab(string browser, string window, string tab);
+    /// <summary>Closes a window as its close button would (the app may still ask to save). Null when done.</summary>
+    string? Close(string window);
+    /// <summary>Closes one browser tab. Null when done, otherwise what went wrong.</summary>
+    string? CloseTab(string browser, string window, string tab);
+    /// <summary>
+    /// Quits the app a window (or an "app:pid" row) belongs to, as its own Quit does; with <paramref name="force"/>,
+    /// ends it at once, as Force Quit does (anything unsaved is lost).
+    /// </summary>
+    QuitResult Quit(string window, bool force);
 }
 
 internal static class WindowMover
 {
+    /// <summary>Waits up to <paramref name="ms"/> for a process to end; true when it has.</summary>
+    internal static bool Ended(int pid, int ms)
+    {
+        try
+        {
+            using var p = System.Diagnostics.Process.GetProcessById(pid);
+            return p.WaitForExit(ms);
+        }
+        catch (ArgumentException) { return true; }        // already gone
+        catch (InvalidOperationException) { return true; }
+    }
+
     public static IWindowMover? Create()
     {
 #if WINDOWS

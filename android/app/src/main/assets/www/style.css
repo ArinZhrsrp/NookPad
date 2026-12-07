@@ -2116,6 +2116,21 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .mw-chip:active { background: rgba(255, 255, 255, .2); }
 .mw-chip:disabled { opacity: .5; }
 .mw-empty { color: var(--muted); font-size: 12px; padding: 6px 8px; }
+.mw-win { cursor: pointer; transition: opacity .15s; }
+.mw-win:active { background: rgba(255, 255, 255, .14); }
+.mw-win.mw-raising { opacity: .5; }
+/* a window that is not showing (minimized, hidden app, another desktop): dimmer, with its state beside the app */
+.mw-win.mw-away { background: rgba(255, 255, 255, .03); }
+.mw-win.mw-away .mw-app { color: var(--muted); }
+.mw-state { font-style: normal; font-weight: 400; font-size: 11px; color: var(--muted); }
+.mw-sep { flex-shrink: 0; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; padding: 6px 2px 0; }
+.mw-chip.mw-x { padding: 6px 9px; }
+/* the second tap of ✕ quits the app: red so it does not read as one more move button */
+.mw-chip.mw-quit { border-color: rgba(248, 113, 113, .6); background: rgba(248, 113, 113, .18); color: #fecaca; }
+/* one monitor: its windows fill the width as tiles, several to a row, instead of one long list */
+.mw-single .mw-col { min-width: 0; }
+.mw-single .mw-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); align-content: start; }
+.mw-single .mw-sep { grid-column: 1 / -1; }
 
 .w-browser-tabs { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; overflow: hidden; }
 /* Browser tabs: one card per window, side by side; the row scrolls sideways, each card's tabs up and down */
@@ -2125,10 +2140,14 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .btab-head b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btab-head small { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btab-tabs { display: flex; flex-direction: column; gap: 4px; flex: 1; min-height: 0; min-width: 0; overflow-y: auto; overscroll-behavior-y: contain; }
-.btab-tab { display: flex; flex-direction: column; flex-shrink: 0; min-width: 0; padding: 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); cursor: pointer; }
+.btab-tab { display: flex; flex-direction: row; align-items: center; gap: 6px; flex-shrink: 0; min-width: 0; padding: 6px 4px 6px 10px; border-radius: 10px; background: rgba(255, 255, 255, .06); cursor: pointer; }
 .btab-tab:active { background: rgba(255, 255, 255, .16); }
 .btab-tab.btab-active { background: rgba(255, 255, 255, .13); }
 .btab-tab.btab-active .btab-title { font-weight: 600; }
 .btab-tab.btab-busy { opacity: .5; }
 .btab-title, .btab-host { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btab-host { color: var(--muted); font-size: 11px; }
+.btab-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
+.btab-x { flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; }
+.btab-x:active { background: rgba(255, 255, 255, .18); color: inherit; }
+.btab-x:disabled { opacity: .4; }

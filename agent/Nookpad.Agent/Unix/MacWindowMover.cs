@@ -58,6 +58,7 @@ internal sealed class MacWindowMover : IWindowMover
     [DllImport(ApplicationServices)] private static extern int AXUIElementCopyAttributeValue(nint element, nint attribute, out nint value);
     [DllImport(ApplicationServices)] private static extern int AXUIElementSetAttributeValue(nint element, nint attribute, nint value);
     [DllImport(ApplicationServices)] private static extern int AXUIElementSetMessagingTimeout(nint element, float seconds);
+    [DllImport(ApplicationServices)] private static extern int AXUIElementPerformAction(nint element, nint action);
     [DllImport(ApplicationServices, EntryPoint = "AXValueGetValue")] [return: MarshalAs(UnmanagedType.I1)] private static extern bool AXValueGetPoint(nint value, int type, out CGPoint point);
     [DllImport(ApplicationServices, EntryPoint = "AXValueGetValue")] [return: MarshalAs(UnmanagedType.I1)] private static extern bool AXValueGetSize(nint value, int type, out CGSize size);
     [DllImport(ApplicationServices, EntryPoint = "AXValueCreate")] private static extern nint AXValueCreatePoint(int type, ref CGPoint point);
@@ -71,7 +72,12 @@ internal sealed class MacWindowMover : IWindowMover
     private static readonly nint KNumber = Cf("kCGWindowNumber"), KPid = Cf("kCGWindowOwnerPID"), KOwner = Cf("kCGWindowOwnerName"),
         KName = Cf("kCGWindowName"), KLayer = Cf("kCGWindowLayer"), KBounds = Cf("kCGWindowBounds"), KAlpha = Cf("kCGWindowAlpha"),
         AXWindows = Cf("AXWindows"), AXTitle = Cf("AXTitle"), AXPosition = Cf("AXPosition"), AXSize = Cf("AXSize"),
-        AXMinimized = Cf("AXMinimized"), AXFullScreen = Cf("AXFullScreen");
+        AXMinimized = Cf("AXMinimized"), AXFullScreen = Cf("AXFullScreen"),
+        AXRaise = Cf("AXRaise"), AXMain = Cf("AXMain"), AXFrontmost = Cf("AXFrontmost"), AXHidden = Cf("AXHidden"), AXSubrole = Cf("AXSubrole"),
+        AXCloseButton = Cf("AXCloseButton"), AXPress = Cf("AXPress");
+    // kCFBooleanTrue is an exported constant (a pointer to the CFBoolean), not a function
+    private static readonly nint CfTrue = Marshal.ReadIntPtr(NativeLibrary.GetExport(NativeLibrary.Load(CoreFoundation), "kCFBooleanTrue"));
+    private static readonly nint CfFalse = Marshal.ReadIntPtr(NativeLibrary.GetExport(NativeLibrary.Load(CoreFoundation), "kCFBooleanFalse"));
 
     private readonly Lock _gate = new();
     private (long At, Dictionary<string, (string? Name, (int X, int Y, int W, int H)? Usable)> Screens)? _screens;
@@ -103,10 +109,76 @@ internal sealed class MacWindowMover : IWindowMover
                 windows.Add(new(r.Number.ToString(), r.Owner, string.IsNullOrWhiteSpace(title) ? null : title, d.Id,
                     (int)r.Frame.X, (int)r.Frame.Y, (int)r.Frame.W, (int)r.Frame.H));
             }
+            if (trusted) windows.AddRange(Elsewhere(displays, raw));
             return new(true, trusted ? null : "Allow Nookpad in System Settings › Privacy & Security › Accessibility to see titles and move windows",
                 displays, windows);
         }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException) { return new(false, "Windows by monitor needs macOS", [], []); }
+    }
+
+    /// <summary>
+    /// The windows that are open but not showing, so the phone can switch to them too: minimized windows, the windows of
+    /// hidden apps, and every other app in the Dock that has no window here (its windows are on another desktop, which
+    /// Accessibility cannot see, or it has none). Only apps with a Dock icon count, not menu bar helpers.
+    /// </summary>
+    private static List<DeskWindow> Elsewhere(List<DeskDisplay> displays, List<Raw> raw)
+    {
+        var list = new List<DeskWindow>();
+        var main = displays.FirstOrDefault(d => d.Main) ?? displays[0];
+        var apps = ParseApps(Sh.Run("lsappinfo", "list") ?? "");
+        var away = new List<DeskWindow>();
+        foreach (var (pid, name) in apps)
+        {
+            if (pid == Environment.ProcessId || NotWindows.Contains(name)) continue;
+            var showing = raw.Where(r => r.Pid == pid).ToList();
+            var app = AXUIElementCreateApplication(pid);
+            if (app == 0) continue;
+            var added = false;
+            try
+            {
+                AXUIElementSetMessagingTimeout(app, 0.25f);
+                var hidden = Bool(app, AXHidden) == true;
+                if (AXUIElementCopyAttributeValue(app, AXWindows, out var array) == 0 && array != 0)
+                    try
+                    {
+                        var count = CFArrayGetCount(array);
+                        for (nint i = 0; i < count; i++)
+                        {
+                            var w = CFArrayGetValueAtIndex(array, i);
+                            if (Frame(w) is not { } f || showing.Any(r => Same(r.Frame, f))) continue;
+                            if (AxText(w, AXSubrole) != "AXStandardWindow") continue;
+                            var state = Bool(w, AXMinimized) == true ? "minimized" : hidden ? "hidden" : null;
+                            if (state is null) continue;
+                            var d = WindowMover.DisplayOf(displays, (int)f.X, (int)f.Y, (int)f.W, (int)f.H) ?? main;
+                            var title = AxText(w, AXTitle);
+                            list.Add(new($"ax:{pid}:{(int)f.X},{(int)f.Y},{(int)f.W},{(int)f.H}", name, string.IsNullOrWhiteSpace(title) ? null : title,
+                                d.Id, (int)f.X, (int)f.Y, (int)f.W, (int)f.H, state));
+                            added = true;
+                        }
+                    }
+                    finally { CFRelease(array); }
+            }
+            finally { CFRelease(app); }
+            if (showing.Count == 0 && !added) away.Add(new($"app:{pid}", name, null, main.Id, main.X, main.Y, 0, 0, "away"));
+        }
+        list.AddRange(away.OrderBy(a => a.App, StringComparer.CurrentCultureIgnoreCase));
+        return list;
+    }
+
+    /// <summary>The apps with a Dock icon (type "Foreground") in `lsappinfo list`: pid and name.</summary>
+    internal static List<(int Pid, string Name)> ParseApps(string text)
+    {
+        var apps = new List<(int, string)>();
+        string? name = null;
+        foreach (var raw in text.Split('\n'))
+        {
+            var line = raw.Trim();
+            var head = System.Text.RegularExpressions.Regex.Match(line, "^\\d+\\) \"(.*)\" ASN:");
+            if (head.Success) { name = head.Groups[1].Value; continue; }
+            var info = System.Text.RegularExpressions.Regex.Match(line, "^pid = (\\d+) .*type=\"Foreground\"");
+            if (info.Success && name is { Length: > 0 }) { apps.Add((int.Parse(info.Groups[1].Value), name)); name = null; }
+        }
+        return apps;
     }
 
     private List<DeskDisplay> Displays() => Displays(out _);
@@ -239,6 +311,11 @@ internal sealed class MacWindowMover : IWindowMover
                 SetSize(target.Element, w, h);
                 SetPosition(target.Element, x, y);
             }
+            // in front on its new monitor, not behind the windows already there: the window on top of its app, and the
+            // app in front (as a click on the window would do)
+            AXUIElementPerformAction(target.Element, AXRaise);
+            AXUIElementSetAttributeValue(target.Element, AXMain, CfTrue);
+            AXUIElementSetAttributeValue(app, AXFrontmost, CfTrue);
             return null;
         }
         finally
@@ -247,6 +324,149 @@ internal sealed class MacWindowMover : IWindowMover
             _held.Clear();
             CFRelease(app);
         }
+    }
+
+    public string? Raise(string window)
+    {
+        if (window.StartsWith("app:", StringComparison.Ordinal) || window.StartsWith("ax:", StringComparison.Ordinal)) return RaiseElsewhere(window);
+        if (!uint.TryParse(window, out var number)) return "Unknown window";
+        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        if (RawWindows().FirstOrDefault(r => r.Number == number) is not { Owner: not null } raw || raw.Pid == 0) return "The window is gone";
+        var app = AXUIElementCreateApplication(raw.Pid);
+        if (app == 0) return "The app does not answer";
+        try
+        {
+            AXUIElementSetMessagingTimeout(app, 1f);
+            var target = AxWindowElements(app).FirstOrDefault(a => Same(a.Frame, raw.Frame));
+            if (target.Element == 0) return "macOS would not let Nookpad bring this window forward";
+            AXUIElementPerformAction(target.Element, AXRaise);
+            AXUIElementSetAttributeValue(target.Element, AXMain, CfTrue);
+            AXUIElementSetAttributeValue(app, AXFrontmost, CfTrue);
+            return null;
+        }
+        finally
+        {
+            foreach (var e in _held) CFRelease(e);
+            _held.Clear();
+            CFRelease(app);
+        }
+    }
+
+    /// <summary>
+    /// A window that is not showing: "ax:pid:x,y,w,h" (minimized, or its app hidden) comes back and to the front;
+    /// "app:pid" opens the app as a click on its Dock icon does, which goes to the desktop holding its windows.
+    /// </summary>
+    private string? RaiseElsewhere(string id)
+    {
+        var parts = id.Split(':');
+        if (parts.Length < 2 || !int.TryParse(parts[1], out var pid) || pid <= 0) return "Unknown window";
+        if (parts[0] == "app")
+        {
+            var path = Sh.Run("lsappinfo", "info", "-only", "bundlepath", pid.ToString());
+            var bundle = path is null ? null : System.Text.RegularExpressions.Regex.Match(path, "=\"(.+\\.app)\"") is { Success: true } m ? m.Groups[1].Value : null;
+            if (bundle is null) return "The app is not running any more";
+            return Sh.RunWithTimeout(5000, "open", bundle) is null ? "macOS would not open the app" : null;
+        }
+        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        var f = parts.Length == 3 ? parts[2].Split(',') : [];
+        if (f.Length != 4 || !f.All(v => int.TryParse(v, out _))) return "Unknown window";
+        var frame = new CGRect { X = int.Parse(f[0]), Y = int.Parse(f[1]), W = int.Parse(f[2]), H = int.Parse(f[3]) };
+        var app = AXUIElementCreateApplication(pid);
+        if (app == 0) return "The app does not answer";
+        try
+        {
+            AXUIElementSetMessagingTimeout(app, 1f);
+            AXUIElementSetAttributeValue(app, AXHidden, CfFalse);
+            var target = AxWindowElements(app).FirstOrDefault(a => Same(a.Frame, frame));
+            if (target.Element == 0) return "The window is gone";
+            AXUIElementSetAttributeValue(target.Element, AXMinimized, CfFalse);
+            AXUIElementPerformAction(target.Element, AXRaise);
+            AXUIElementSetAttributeValue(target.Element, AXMain, CfTrue);
+            AXUIElementSetAttributeValue(app, AXFrontmost, CfTrue);
+            return null;
+        }
+        finally
+        {
+            foreach (var e in _held) CFRelease(e);
+            _held.Clear();
+            CFRelease(app);
+        }
+    }
+
+    /// <summary>
+    /// Presses the window's own close button, as a click on it would: the app decides (it may ask to save first).
+    /// An app with no window here ("app:pid") is not closed: quitting an app is left to the person at the computer.
+    /// </summary>
+    public string? Close(string window)
+    {
+        if (window.StartsWith("app:", StringComparison.Ordinal)) return "Open the app first: Nookpad closes windows, not apps";
+        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        int pid; CGRect frame;
+        if (window.StartsWith("ax:", StringComparison.Ordinal))
+        {
+            var parts = window.Split(':');
+            var f = parts.Length == 3 ? parts[2].Split(',') : [];
+            if (parts.Length != 3 || !int.TryParse(parts[1], out pid) || f.Length != 4 || !f.All(v => int.TryParse(v, out _))) return "Unknown window";
+            frame = new CGRect { X = int.Parse(f[0]), Y = int.Parse(f[1]), W = int.Parse(f[2]), H = int.Parse(f[3]) };
+        }
+        else
+        {
+            if (!uint.TryParse(window, out var number)) return "Unknown window";
+            if (RawWindows().FirstOrDefault(r => r.Number == number) is not { Owner: not null } raw || raw.Pid == 0) return "The window is gone";
+            (pid, frame) = (raw.Pid, raw.Frame);
+        }
+        var app = AXUIElementCreateApplication(pid);
+        if (app == 0) return "The app does not answer";
+        try
+        {
+            AXUIElementSetMessagingTimeout(app, 1f);
+            var target = AxWindowElements(app).FirstOrDefault(a => Same(a.Frame, frame));
+            if (target.Element == 0) return "The window is gone";
+            if (AXUIElementCopyAttributeValue(target.Element, AXCloseButton, out var button) != 0 || button == 0) return "This window has no close button";
+            try { return AXUIElementPerformAction(button, AXPress) == 0 ? null : "macOS would not let Nookpad close this window"; }
+            finally { CFRelease(button); }
+        }
+        finally
+        {
+            foreach (var e in _held) CFRelease(e);
+            _held.Clear();
+            CFRelease(app);
+        }
+    }
+
+    // NSRunningApplication (AppKit) quits an app the way the Dock's Quit and Force Quit do, with no Automation prompt
+    private const string ObjC = "/usr/lib/libobjc.A.dylib";
+    [DllImport(ObjC)] private static extern nint objc_getClass(string name);
+    [DllImport(ObjC)] private static extern nint sel_registerName(string name);
+    [DllImport(ObjC, EntryPoint = "objc_msgSend")] private static extern nint SendInt(nint receiver, nint selector, int value);
+    [DllImport(ObjC, EntryPoint = "objc_msgSend")] [return: MarshalAs(UnmanagedType.I1)] private static extern bool SendBool(nint receiver, nint selector);
+    [DllImport(ObjC)] private static extern nint objc_autoreleasePoolPush();
+    [DllImport(ObjC)] private static extern void objc_autoreleasePoolPop(nint pool);
+    private static readonly Lazy<bool> AppKit = new(() => NativeLibrary.TryLoad("/System/Library/Frameworks/AppKit.framework/AppKit", out _));
+
+    public QuitResult Quit(string window, bool force)
+    {
+        int pid;
+        if (window.StartsWith("app:", StringComparison.Ordinal) || window.StartsWith("ax:", StringComparison.Ordinal))
+        {
+            if (!int.TryParse(window.Split(':')[1], out pid)) return new("Unknown window", false, null);
+        }
+        else if (uint.TryParse(window, out var number) && RawWindows().FirstOrDefault(r => r.Number == number) is { Pid: > 0 } raw) pid = raw.Pid;
+        else return new("The window is gone", false, null);
+        // only an app with a Dock icon, never Nookpad itself
+        var app = ParseApps(Sh.Run("lsappinfo", "list") ?? "").FirstOrDefault(a => a.Pid == pid);
+        if (app.Pid == 0 || pid == Environment.ProcessId) return new("Only an app in the Dock can be quit from the phone", false, null);
+        if (!AppKit.Value) return new("macOS would not let Nookpad quit apps", false, app.Name);
+        var pool = objc_autoreleasePoolPush();
+        try
+        {
+            var running = SendInt(objc_getClass("NSRunningApplication"), sel_registerName("runningApplicationWithProcessIdentifier:"), pid);
+            if (running == 0) return new(null, false, app.Name);
+            if (!SendBool(running, sel_registerName(force ? "forceTerminate" : "terminate")) && !force)
+                return new($"{app.Name} would not quit", true, app.Name);
+        }
+        finally { objc_autoreleasePoolPop(pool); }
+        return new(null, !WindowMover.Ended(pid, force ? 2000 : 2500), app.Name);
     }
 
     private readonly List<nint> _held = []; // the AXWindows array of the window being moved, released after the move
@@ -418,6 +638,16 @@ internal sealed class MacWindowMover : IWindowMover
         catch (Exception) { return "macOS did not answer"; }
     }
 
+    public string? CloseTab(string browser, string window, string tab)
+    {
+        if (!TabBrowsers.Contains(browser)) return "Unknown browser";
+        if (!RunningBrowsers().Contains(browser)) return $"{browser} is not running";
+        var input = new JsonObject { ["browser"] = browser, ["window"] = window, ["tab"] = tab };
+        var output = _osa(CloseTabScript, [input.ToJsonString()], 6000);
+        try { return JsonNode.Parse(output ?? "")?["error"]?.GetValue<string>() is { } e ? Friendly(e) : output is null ? "macOS did not answer" : null; }
+        catch (Exception) { return "macOS did not answer"; }
+    }
+
     private static List<string> RunningBrowsers()
     {
         var names = new HashSet<string>(StringComparer.Ordinal);
@@ -449,6 +679,21 @@ internal sealed class MacWindowMover : IWindowMover
               }
             }
             return JSON.stringify({ windows: out });
+          } catch (e) { return JSON.stringify({ error: String(e) }); }
+        }
+        """;
+
+    private const string CloseTabScript = """
+        function run(argv) {
+          try {
+            const input = JSON.parse(argv[0]);
+            const app = Application(input.browser);
+            const win = app.windows().find(w => { try { return String(w.id()) === String(input.window); } catch (e) { return false; } });
+            if (!win) return JSON.stringify({ error: 'The window is gone' });
+            const tab = win.tabs().find(t => { try { return String(t.id()) === String(input.tab); } catch (e) { return false; } });
+            if (!tab) return JSON.stringify({ error: 'The tab is gone' });
+            tab.close();
+            return JSON.stringify({ ok: true });
           } catch (e) { return JSON.stringify({ error: String(e) }); }
         }
         """;

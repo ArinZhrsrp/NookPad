@@ -147,7 +147,7 @@ public static class Lan
     public static bool AllowedOverLan(PathString path) =>
         path == "/api/controls/spotify/state" || path.StartsWithSegments("/api/controls/spotify/action")
         || path == "/api/controls/plex/state" || path.StartsWithSegments("/api/controls/plex/action")
-        || path == "/api/windows" || path == "/api/windows/move" || path == "/api/browser-tabs" || path == "/api/browser-tabs/activate" || path == "/api/controls/state" || path == "/api/controls/levels" || path == "/api/controls/listen" || path.StartsWithSegments("/api/controls/radio-logo") || path.StartsWithSegments("/api/controls/command") || path.StartsWithSegments("/api/controls/obs")
+        || path == "/api/windows" || path == "/api/windows/move" || path == "/api/windows/raise" || path == "/api/windows/quit" || path == "/api/browser-tabs" || path == "/api/browser-tabs/activate" || path == "/api/browser-tabs/close" || path == "/api/controls/state" || path == "/api/controls/levels" || path == "/api/controls/listen" || path.StartsWithSegments("/api/controls/radio-logo") || path.StartsWithSegments("/api/controls/command") || path.StartsWithSegments("/api/controls/obs")
         || path.StartsWithSegments("/api/state") || path.StartsWithSegments("/api/config") || path.StartsWithSegments("/api/art")
         || path.StartsWithSegments("/api/media") || path.StartsWithSegments("/api/volume") || path.StartsWithSegments("/api/quotas")
         || path == "/api/stocks" || path == "/api/stocks/minutes"

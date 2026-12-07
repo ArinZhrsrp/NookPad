@@ -856,6 +856,20 @@ app.MapPost("/api/windows/move", async (string id, string display, ILogger<Progr
     if (error is not null) log.LogInformation("windows: moving window {Id} to display {Display}: {Error}", id, display, error);
     return Results.Json(new { ok = error is null, error });
 });
+// A tap on a window brings it to the front where it is (a minimized or hidden one comes back first).
+app.MapPost("/api/windows/raise", async (string id, ILogger<Program> log) =>
+{
+    var error = windowMover is null ? NoWindowMover : await Task.Run(() => windowMover.Raise(id));
+    if (error is not null) log.LogInformation("windows: bringing window {Id} forward: {Error}", id, error);
+    return Results.Json(new { ok = error is null, error });
+});
+// Quits the window's app as its own Quit does; force ends it at once. running: it is still open (asking to save, or hung).
+app.MapPost("/api/windows/quit", async (string id, bool? force, ILogger<Program> log) =>
+{
+    var r = windowMover is null ? new QuitResult(NoWindowMover, false, null) : await Task.Run(() => windowMover.Quit(id, force == true));
+    log.LogInformation("windows: quitting the app of window {Id} (force {Force}): {Result}", id, force == true, r.Error ?? (r.Running ? "still running" : "quit"));
+    return Results.Json(new { ok = r.Error is null, error = r.Error, running = r.Running, app = r.App });
+});
 // Browser tabs: every tab of the running browsers by window and monitor; tapping one shows it on the computer.
 app.MapGet("/api/browser-tabs", async () =>
     Results.Json(windowMover is null ? new BrowserTabs(false, NoWindowMover, []) : await Task.Run(windowMover.AllTabs)));
@@ -863,6 +877,12 @@ app.MapPost("/api/browser-tabs/activate", async (string browser, string window, 
 {
     var error = windowMover is null ? NoWindowMover : await Task.Run(() => windowMover.ActivateTab(browser, window, tab));
     if (error is not null) log.LogInformation("browser tabs: showing tab {Tab}: {Error}", tab, error);
+    return Results.Json(new { ok = error is null, error });
+});
+app.MapPost("/api/browser-tabs/close", async (string browser, string window, string tab, ILogger<Program> log) =>
+{
+    var error = windowMover is null ? NoWindowMover : await Task.Run(() => windowMover.CloseTab(browser, window, tab));
+    if (error is not null) log.LogInformation("browser tabs: closing tab {Tab}: {Error}", tab, error);
     return Results.Json(new { ok = error is null, error });
 });
 

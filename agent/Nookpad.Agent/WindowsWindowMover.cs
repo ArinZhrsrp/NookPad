@@ -52,6 +52,12 @@ internal sealed class WindowsWindowMover : IWindowMover
     [DllImport("user32.dll")] private static extern nint MonitorFromWindow(nint hwnd, uint flags);
     [DllImport("user32.dll")] private static extern bool ShowWindow(nint hwnd, int cmd);
     [DllImport("user32.dll")] private static extern bool SetWindowPos(nint hwnd, nint after, int x, int y, int w, int h, uint flags);
+    [DllImport("user32.dll")] private static extern bool SetForegroundWindow(nint hwnd);
+    [DllImport("user32.dll")] private static extern bool PostMessage(nint hwnd, uint msg, nint wParam, nint lParam);
+    [DllImport("user32.dll")] private static extern bool BringWindowToTop(nint hwnd);
+    [DllImport("user32.dll")] private static extern nint GetForegroundWindow();
+    [DllImport("user32.dll")] private static extern bool AttachThreadInput(uint attach, uint to, bool on);
+    [DllImport("kernel32.dll")] private static extern uint GetCurrentThreadId();
     [DllImport("dwmapi.dll")] private static extern int DwmGetWindowAttribute(nint hwnd, int attribute, out int value, int size);
 
     private const uint GW_OWNER = 4, MONITOR_DEFAULTTONEAREST = 2, MONITORINFOF_PRIMARY = 1;
@@ -72,7 +78,7 @@ internal sealed class WindowsWindowMover : IWindowMover
             var handle = MonitorFromWindow(hwnd, MONITOR_DEFAULTTONEAREST);
             var monitor = monitors.FirstOrDefault(m => m.Handle == handle) ?? monitors[0];
             windows.Add(new(((long)hwnd).ToString(), AppName(hwnd), Title(hwnd), monitor.Display.Id,
-                r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top));
+                r.Left, r.Top, r.Right - r.Left, r.Bottom - r.Top, IsIconic(hwnd) ? "minimized" : null));
         }
         return new(true, null, [.. monitors.Select(m => m.Display)], windows);
     }
@@ -94,13 +100,79 @@ internal sealed class WindowsWindowMover : IWindowMover
         if (!SetWindowPos(hwnd, 0, x, y, w, h, SWP_NOZORDER | SWP_NOACTIVATE)) return "Windows would not let Nookpad move this window";
         // it fills the new monitor (maximized, not full screen); restoring it later brings back the size placed above
         ShowWindow(hwnd, SW_MAXIMIZE);
+        ToFront(hwnd);
         return null;
+    }
+
+    public string? Raise(string window)
+    {
+        if (!long.TryParse(window, out var id)) return "Unknown window";
+        var hwnd = (nint)id;
+        if (!IsWindowVisible(hwnd)) return "The window is gone";
+        if (IsIconic(hwnd)) ShowWindow(hwnd, SW_RESTORE);
+        ToFront(hwnd);
+        return null;
+    }
+
+    /// <summary>
+    /// In front on its new monitor, not behind the windows already there. Windows lets a background program bring a
+    /// window forward only while it shares input with the one in front, so Nookpad joins that thread for the moment.
+    /// </summary>
+    private static void ToFront(nint hwnd)
+    {
+        if (SetForegroundWindow(hwnd)) return;
+        var front = GetForegroundWindow();
+        var frontThread = front == 0 ? 0 : GetWindowThreadProcessId(front, out _);
+        var self = GetCurrentThreadId();
+        var joined = frontThread != 0 && frontThread != self && AttachThreadInput(self, frontThread, true);
+        try { BringWindowToTop(hwnd); SetForegroundWindow(hwnd); }
+        finally { if (joined) AttachThreadInput(self, frontThread, false); }
     }
 
 
     private const string TabsMacOnly = "Browser tabs are only on macOS for now";
     public BrowserTabs AllTabs() => new(false, TabsMacOnly, []);
     public string? ActivateTab(string browser, string window, string tab) => TabsMacOnly;
+    public string? CloseTab(string browser, string window, string tab) => TabsMacOnly;
+
+    /// <summary>
+    /// Quits the app a window belongs to: every one of its windows is asked to close (as Alt+F4 does, so it may ask to
+    /// save); with <paramref name="force"/> the process is ended at once, as Task Manager's End task does.
+    /// </summary>
+    public QuitResult Quit(string window, bool force)
+    {
+        const uint WM_CLOSE = 0x0010;
+        if (!long.TryParse(window, out var id)) return new("Unknown window", false, null);
+        GetWindowThreadProcessId((nint)id, out var upid);
+        var pid = (int)upid;
+        if (pid <= 4 || pid == Environment.ProcessId) return new("The window is gone", false, null);
+        string? name = null;
+        try
+        {
+            using var p = System.Diagnostics.Process.GetProcessById(pid);
+            name = p.ProcessName;
+            if (string.Equals(name, "explorer", StringComparison.OrdinalIgnoreCase)) return new("File Explorer is part of Windows: close its windows instead", false, name);
+            if (force) { p.Kill(true); return new(null, !WindowMover.Ended(pid, 2000), name); }
+        }
+        catch (ArgumentException) { return new(null, false, name); }
+        catch (Exception e) when (e is System.ComponentModel.Win32Exception or InvalidOperationException) { return new("Windows would not let Nookpad end this app", true, name); }
+        foreach (var hwnd in TopWindows())
+        {
+            GetWindowThreadProcessId(hwnd, out var owner);
+            if (owner == upid) PostMessage(hwnd, WM_CLOSE, 0, 0);
+        }
+        return new(null, !WindowMover.Ended(pid, 2500), name);
+    }
+
+    /// <summary>Asks the window to close, as its close button does (WM_CLOSE): the app may still ask to save.</summary>
+    public string? Close(string window)
+    {
+        const uint WM_CLOSE = 0x0010;
+        if (!long.TryParse(window, out var id)) return "Unknown window";
+        var hwnd = (nint)id;
+        if (!IsWindowVisible(hwnd)) return "The window is gone";
+        return PostMessage(hwnd, WM_CLOSE, 0, 0) ? null : "Windows would not let Nookpad close this window";
+    }
 
     private static DeskDisplay Work(Monitor m) =>
         m.Display with { X = m.Work.Left, Y = m.Work.Top, W = m.Work.Right - m.Work.Left, H = m.Work.Bottom - m.Work.Top };
@@ -135,7 +207,7 @@ internal sealed class WindowsWindowMover : IWindowMover
         var self = (uint)Environment.ProcessId;
         EnumWindows((hwnd, _) =>
         {
-            if (!IsWindowVisible(hwnd) || IsIconic(hwnd) || GetWindow(hwnd, GW_OWNER) != 0) return true;
+            if (!IsWindowVisible(hwnd) || GetWindow(hwnd, GW_OWNER) != 0) return true; // minimized ones stay: the phone can bring them back
             if ((GetWindowLong(hwnd, GWL_EXSTYLE) & WS_EX_TOOLWINDOW) != 0 || GetWindowTextLength(hwnd) == 0) return true;
             if (DwmGetWindowAttribute(hwnd, DWMWA_CLOAKED, out var cloaked, sizeof(int)) == 0 && cloaked != 0) return true; // another virtual desktop
             var cls = new StringBuilder(64); GetClassName(hwnd, cls, cls.Capacity);
