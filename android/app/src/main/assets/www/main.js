@@ -2212,22 +2212,31 @@ function centreDot() {
   const bar = $('dots');
   const dots = [...bar.querySelectorAll('.dot')];
   const wheel = bar.classList.contains('pagebar') && !bar.classList.contains('pb-vertical');
-  if (!wheel) { dots.forEach((d) => { d.style.transform = d.style.opacity = d.style.zIndex = ''; }); bar.style.paddingLeft = bar.style.paddingRight = ''; }
+  if (!wheel) dots.forEach((d) => { d.style.transform = d.style.opacity = d.style.zIndex = d.style.pointerEvents = ''; delete d.dataset.k; delete d.dataset.hid; });
   if (!bar.classList.contains('pagebar')) { bar.classList.remove('pb-scroll'); return; }
   const on = bar.querySelector('.dot.on');
   if (!on) return;
   if (wheel) {
-    const cur = dots.indexOf(on);
+    // an endless wheel: every page has a place by its shortest way round from the current one, so the last page sits
+    // just before the first; the ones too far out to fit are hidden (and a slide along the bar skips them)
+    const n = dots.length, cur = dots.indexOf(on), half = on.offsetWidth / 2, slot = 40;
+    const side = Math.max(1, Math.floor((bar.clientWidth / 2 - half - 8) / slot) + 1);
     dots.forEach((d, i) => {
-      const k = i - cur, a = Math.abs(k);
-      d.style.transform = k ? `perspective(300px) rotateY(${Math.sign(k) * Math.min(62, 30 + 14 * (a - 1))}deg) scale(${Math.max(0.55, 0.9 - 0.12 * a)})` : '';
-      d.style.opacity = k ? String(Math.max(0.2, 0.85 - 0.17 * a)) : '';
+      let k = (((i - cur) % n) + n) % n;
+      if (k > n / 2) k -= n;
+      const a = Math.abs(k), was = d.dataset.k === undefined ? k : +d.dataset.k;
+      d.dataset.k = k;
+      // the one that wraps round from one end to the other jumps instead of sliding across the others
+      if (Math.abs(k - was) > n / 2) { d.style.transition = 'none'; void d.offsetWidth; }
+      const x = k ? Math.sign(k) * (half + slot / 2 + (a - 1) * slot) : 0;
+      d.style.transform = `translateX(-50%) translateX(${x}px)` + (k ? ` perspective(300px) rotateY(${Math.sign(k) * Math.min(62, 30 + 14 * (a - 1))}deg) scale(${Math.max(0.55, 0.9 - 0.12 * a)})` : '');
+      const hid = a > side;
+      d.style.opacity = hid ? '0' : k ? String(Math.max(0.2, 0.85 - 0.17 * a)) : '';
+      d.style.pointerEvents = hid ? 'none' : '';
+      if (hid) d.dataset.hid = '1'; else delete d.dataset.hid;
       d.style.zIndex = String(20 - a);
+      if (d.style.transition === 'none') requestAnimationFrame(() => { d.style.transition = ''; });
     });
-    // room on both sides, so the first and the last page can come to the middle too
-    const pad = Math.max(0, (bar.clientWidth - on.offsetWidth) / 2);
-    bar.style.paddingLeft = bar.style.paddingRight = pad + 'px';
-    bar.scrollTo({ left: on.offsetLeft - pad, behavior: 'smooth' });
     return;
   }
   const over = bar.scrollHeight > bar.clientHeight + 1;
@@ -2703,6 +2712,7 @@ function dotAt(a) {
   const v = barVertical();
   let best = 0, gap = Infinity;
   $('dots').querySelectorAll('.dot').forEach((d, i) => {
+    if (d.dataset.hid) return; // out of sight on the endless wheel
     const r = d.getBoundingClientRect();
     const dist = v ? Math.abs(a - (r.top + r.height / 2)) : Math.abs(a - (r.left + r.width / 2));
     if (dist < gap) { gap = dist; best = i; }
