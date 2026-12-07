@@ -383,6 +383,14 @@ dd { margin: 0; word-break: break-all; }
    (hover, press, busy). Zeigarnik: unsaved work is named. Only transform/opacity animate (plus colours). */
 :root { --ease: cubic-bezier(.2, .7, .2, 1); }
 html { scrollbar-gutter: stable; -webkit-tap-highlight-color: transparent; }
+/* a slim rounded scrollbar in the theme's colours, everywhere (page, lists, editors), not the system's grey bar */
+/* Firefox only: in Chrome and Safari these would override the ::-webkit-scrollbar look below */
+@supports (-moz-appearance: none) { * { scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--muted) 45%, transparent) transparent; } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--muted) 40%, transparent); border-radius: 10px; border: 3px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background-color: color-mix(in srgb, var(--accent) 70%, transparent); }
+::-webkit-scrollbar-thumb:active { background-color: var(--accent); }
 body { -webkit-font-smoothing: antialiased; }
 ::selection { background: color-mix(in srgb, var(--accent) 30%, transparent); }
 button, a, select, summary, label.switch, .seg button { touch-action: manipulation; }

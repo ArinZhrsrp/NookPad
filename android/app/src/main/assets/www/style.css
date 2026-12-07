@@ -2201,3 +2201,24 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .mw-display.btab-head { flex-direction: column; align-items: stretch; gap: 1px; } /* a long window name keeps its line */
 .btab-tab.btab-active { background: rgba(255, 255, 255, .13); box-shadow: inset 3px 0 0 var(--accent, #2dd4bf); }
 .btab-tab.btab-active .mw-app { font-weight: 700; }
+
+/* AI usage (small): a header, then one slim bar per limit that fits */
+.w-quotamini { display: flex; flex-direction: column; gap: 4px; padding: 7px 10px; }
+.qm-head { display: flex; align-items: baseline; gap: 6px; font-size: 12px; min-width: 0; }
+.qm-n { font-weight: 700; color: var(--q); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 1; min-width: 0; }
+.qm-r { color: var(--muted); font-size: 11px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.qm-rows { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 4px; }
+.qm-row { display: flex; align-items: center; gap: 6px; height: 14px; font-size: 11px; }
+.qm-l { color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; flex: 0 1 auto; max-width: 38%; }
+.qm-bar { position: relative; flex: 1; min-width: 24px; height: 6px; border-radius: 3px; background: color-mix(in srgb, var(--text) 12%, transparent); }
+.qm-bar i { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--qc); }
+.qm-bar b { position: absolute; top: -2px; bottom: -2px; width: 2px; margin-left: -1px; border-radius: 1px; background: var(--text); opacity: .55; }
+.qm-p { font-weight: 700; font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
+.qm-empty { color: var(--muted); font-size: 11px; }
+.w-quotamini.qm-one { flex-direction: row; align-items: center; gap: 8px; padding-block: 0; }
+.qm-one .qm-head { display: contents; }
+.qm-one .qm-n { flex: 0 1 auto; font-size: 13px; }
+.qm-one .qm-rows { order: 1; flex: 1; min-width: 0; }
+.qm-one .qm-r { order: 2; }
+.qm-one .qm-l, .qm-narrow .qm-r { display: none; }
+.qm-one .qm-p { font-size: 13px; }

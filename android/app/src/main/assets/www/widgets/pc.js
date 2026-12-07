@@ -1985,6 +1985,43 @@ W.quotaring = {
   },
 };
 
+/** One AI service's usage limits as slim bars: fits a small box (2 × 1 and up); rows that do not fit are left out. */
+W.quotamini = {
+  needs: ['quotas', 'tick'],
+  create(box, { o }) {
+    const prov = o.provider || 'claude';
+    const st = Q_STYLE[String(prov).split('@')[0]] || { color: '#94a3b8', logo: '●' };
+    box.style.setProperty('--q', st.color);
+    const name = h('span', 'qm-n'), left = h('span', 'qm-r'), rows = h('div', 'qm-rows');
+    box.append(h('div', 'qm-head', name, left), rows);
+    let last = 0;
+    const render = () => {
+      const p = quotaProviders().find((x) => x.id === prov);
+      // one line when the box is one row high: name, bar, percent, reset; when narrow, the logo, bar and percent only
+      const one = box.clientHeight < 72, narrow = box.clientWidth < 220;
+      box.classList.toggle('qm-one', one);
+      box.classList.toggle('qm-narrow', one && narrow);
+      name.textContent = one && narrow ? st.logo : `${st.logo} ${p?.name || prov}`;
+      const limits = p?.limits || [];
+      if (!limits.length) { left.textContent = ''; rows.replaceChildren(h('div', 'qm-empty', D.quotas ? tp('No data') : tp('Waiting…'))); return; }
+      const fit = one ? 1 : Math.max(1, Math.floor(rows.clientHeight / 18));
+      left.textContent = limits[0].resetsAt ? '↻ ' + shortDur(limits[0].resetsAt - Date.now()) : '';
+      left.title = fmtReset(limits[0].resetsAt);
+      rows.replaceChildren(...limits.slice(0, fit).map((l) => {
+        const pace = paceInfo(l), pct = Math.max(0, Math.min(100, l.percent));
+        const fill = h('i'); fill.style.width = pct + '%';
+        const bar = h('div', 'qm-bar', fill);
+        if (pace?.elapsed != null) { const tick = h('b'); tick.style.left = pace.elapsed * 100 + '%'; bar.append(tick); }
+        const row = h('div', 'qm-row', h('span', 'qm-l', quotaText(l.label)), bar, h('span', 'qm-p', Math.round(l.percent) + '%'));
+        row.style.setProperty('--qc', l.percent >= 95 ? '#ef4444' : l.percent >= 80 ? '#f59e0b' : 'var(--q)');
+        return row;
+      }));
+    };
+    new ResizeObserver(() => render()).observe(box);
+    return { update(kind) { if (kind === 'tick' && Date.now() - last < 30_000) return; last = Date.now(); render(); } };
+  },
+};
+
 W.volume = {
   needs: ['state'],
   create(box) {
