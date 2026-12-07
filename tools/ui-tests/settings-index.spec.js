@@ -10,9 +10,9 @@ test('the index groups every general setting under its area', async ({ page }) =
   await page.goto('/settings/#s/layout');
   const groups = page.locator('#nav .idx-group');
   await expect(groups).toHaveCount(5);
-  // System's settings share the top group with Layout's editors
+  // System's settings share the top group, Layout, with its editors
   await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout & System', 'Widgets & data', 'Connections', 'Device', 'AI agents',
+    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents',
   ]);
   await expect(page.locator('#nav .idx-group[data-area="layout"] a[data-slug]').first()).toHaveAttribute('href', /^#s\/system\//);
   await expect(generalCards(page)).toHaveCount(36);

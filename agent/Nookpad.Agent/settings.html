@@ -5457,10 +5457,9 @@ function buildIndex({ keepView = false } = {}) {
     }
   };
   for (const area of AREAS) {
-    // System's settings sit in the top group, under Layout's rows: one group "Layout & System"
+    // System's settings sit in the top group "Layout", under its rows
     if (area.id === 'system') continue;
-    const title = area.id === 'layout' ? `${t(area.key)} & ${t('s.area.system')}` : t(area.key);
-    const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, title));
+    const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, t(area.key)));
     group.dataset.area = area.id;
     if (area.id === 'layout') {
       for (const id of LAYOUT_ROWS) group.append(indexRow('#' + id, '', t('s.nav.' + id)));
