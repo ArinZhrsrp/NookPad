@@ -2206,13 +2206,17 @@ export function updateDots() {
   $('dots').querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === curPage));
   centreDot();
 }
-/** The side page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. */
+/** The page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. */
 function centreDot() {
   const bar = $('dots');
-  if (!bar.classList.contains('pb-vertical') || !bar.classList.contains('pagebar')) return;
-  bar.classList.toggle('pb-scroll', bar.scrollHeight > bar.clientHeight + 1);
+  if (!bar.classList.contains('pagebar')) { bar.classList.remove('pb-scroll'); return; }
+  const v = bar.classList.contains('pb-vertical');
+  const over = v ? bar.scrollHeight > bar.clientHeight + 1 : bar.scrollWidth > bar.clientWidth + 1;
+  bar.classList.toggle('pb-scroll', over);
   const on = bar.querySelector('.dot.on');
-  if (on && bar.scrollHeight > bar.clientHeight) bar.scrollTo({ top: on.offsetTop - (bar.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
+  if (!on || !over) return;
+  if (v) bar.scrollTo({ top: on.offsetTop - (bar.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
+  else bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
 }
 
 export let snapTimer = 0;
@@ -2668,15 +2672,10 @@ export function applyPageBar() {
   if (reflow) requestAnimationFrame(() => goPage(curPage, true));
   fitPageBar();
 }
-/** Adds .pb-tight when a bottom/top page bar does not fit the screen, so only the current page keeps its name (#553). */
+/** Lays out the page bar after a change: both the bottom and the side bar are carousels that scroll (no .pb-tight any more). */
 export function fitPageBar() {
-  const d = $('dots');
-  d.classList.remove('pb-tight'); // measure with every name showing
-  if (d.classList.contains('pb-vertical')) { centreDot(); return; }
-  if (!d.classList.contains('pagebar')) return;
-  // the buttons shrink before the bar overflows, so a name cut short ("首", "播…") is the sign that it does not fit
-  const cut = [...d.querySelectorAll('.dot-nm')].some((n) => n.scrollWidth > n.clientWidth);
-  if (cut || d.scrollWidth > d.clientWidth) d.classList.add('pb-tight');
+  $('dots').classList.remove('pb-tight');
+  centreDot();
 }
 /** Whether the dots show as a page bar down the left or right edge (slides then go up and down). */
 const barVertical = () => $('dots').classList.contains('pagebar') && $('dots').classList.contains('pb-vertical');

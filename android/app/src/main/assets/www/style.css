@@ -214,6 +214,34 @@ body.pagebar-docked #dots.pagebar.pb-vertical {
   border-radius: 0; left: 0; border-width: 0 1px 0 0;
 }
 body.pagebar-docked.pagebar-right #dots.pagebar.pb-vertical { left: auto; right: 0; border-width: 0 0 0 1px; }
+/* the bottom (or top) page bar is a carousel: small icon buttons, the current page larger with its name and kept in the
+   middle (main.js centreDot); with more pages than fit, it scrolls sideways (a slide along it picks a page) and its ends
+   fade (.pb-scroll). Docked, it is a pill floating in its own strip, so it covers no widget. */
+#dots.pagebar:not(.pb-vertical) {
+  gap: 2px; padding: 4px 6px; border-radius: 22px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none;
+  max-width: min(calc(100vw - 24px), 620px); height: 46px;
+}
+#dots.pagebar:not(.pb-vertical)::-webkit-scrollbar { display: none; }
+#dots.pagebar.pb-scroll:not(.pb-vertical) {
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent);
+}
+#dots.pagebar:not(.pb-vertical) .dot {
+  flex: 0 0 auto; height: 36px; max-width: none; padding: 0 9px; gap: 6px; border-radius: 14px;
+  opacity: .55; transform: scale(.88); transition: transform .2s, opacity .2s, background .2s, padding .2s;
+}
+#dots.pagebar:not(.pb-vertical) .dot:first-child { margin-left: auto; }
+#dots.pagebar:not(.pb-vertical) .page-pause { margin-right: auto; }
+#dots.pagebar:not(.pb-vertical) .dot:not(.on) .dot-ic + .dot-nm { display: none; } /* a page without an icon keeps its name */
+#dots.pagebar:not(.pb-vertical) .dot.on { opacity: 1; transform: none; padding: 0 14px; }
+#dots.pagebar:not(.pb-vertical) .dot.on .dot-nm { max-width: 140px; font-size: 13px; }
+#dots.pagebar:not(.pb-vertical) .dot.aim { opacity: 1; transform: none; }
+#dots.pagebar:not(.pb-vertical) .page-all, #dots.pagebar:not(.pb-vertical) .page-pause { flex: 0 0 auto; min-width: 32px; min-height: 36px; opacity: .7; }
+body.pagebar-docked #dots.pagebar:not(.pb-vertical) {
+  left: 50%; right: auto; bottom: 4px; transform: translateX(-50%); height: 44px; max-width: min(calc(100vw - 24px), 620px);
+  border-radius: 22px; border-width: 1px; padding: 3px 6px; justify-content: flex-start;
+}
+body.pagebar-docked.controls-top #dots.pagebar:not(.pb-vertical) { top: 4px; bottom: auto; border-width: 1px; }
 /* over a wallpaper the bar is a tinted strip of glass, so the picture runs to the edge (no live blur: see appearance.css) */
 body.has-wallpaper #dots.pagebar { background: rgba(20, 20, 46, .42); border-color: rgba(255, 255, 255, .18); }
 body.has-wallpaper #dots.pagebar .dot { text-shadow: 0 1px 3px rgba(10, 10, 30, .55); }
