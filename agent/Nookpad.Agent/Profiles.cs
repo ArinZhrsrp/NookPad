@@ -180,6 +180,48 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
         }
     }
 
+    /// <summary>A copy of a profile (pages, look and wallpaper) named "&lt;name&gt; copy", which becomes the one in use.</summary>
+    public string? Duplicate(string id)
+    {
+        lock (_gate)
+        {
+            Ensure();
+            if (Items().Count >= MaxProfiles) return $"At most {MaxProfiles} profiles";
+            if (id == ActiveId) Sync(); // the live setup is newer than its file
+            if (Read(id) is not { } source) return "No such profile";
+            var name = CleanName(NameOf(source, id) + " copy");
+            var copy = (JsonObject)source.DeepClone(); copy["name"] = name;
+            var newId = NewId(name);
+            Write(newId, copy);
+            foreach (var e in WallpaperExts)
+            {
+                var pic = Path.Combine(_dir, id + ".wallpaper" + e);
+                if (File.Exists(pic)) AppPaths.CopyPrivate(pic, Path.Combine(_dir, newId + ".wallpaper" + e));
+            }
+            if (id == ActiveId) { SetActive(newId); return null; } // the same setup: nothing on the panel changes
+            Sync();
+            LoadWallpaper(newId);
+            if (Apply(copy) is { } err) { LoadWallpaper(ActiveId); return err; }
+            SetActive(newId);
+            return null;
+        }
+    }
+
+    /// <summary>The profile in use back to the starting pages and the original look, without a wallpaper.</summary>
+    public string? Reset()
+    {
+        lock (_gate)
+        {
+            Ensure();
+            var a = ActiveId;
+            Sync(); // kept until the reset is saved, so a failed one can put the picture back
+            if (LiveWallpaper() is { } live) File.Delete(live);
+            if (Apply(new JsonObject { ["pages"] = new JsonArray(), ["look"] = new JsonObject() }) is { } err) { LoadWallpaper(a); return err; }
+            Sync();
+            return null;
+        }
+    }
+
     public string? Rename(string id, string? name)
     {
         lock (_gate)

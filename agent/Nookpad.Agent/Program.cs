@@ -523,6 +523,8 @@ app.MapPost("/api/profiles/use", (string id, ILogger<Program> log) =>
     return ProfileAnswer(err);
 });
 app.MapPost("/api/profiles/create", (string name, bool? blank) => { string? err; lock (IconCommit) err = profiles.Create(name, blank == true); return ProfileAnswer(err); });
+app.MapPost("/api/profiles/duplicate", (string id) => { string? err; lock (IconCommit) err = profiles.Duplicate(id); return ProfileAnswer(err); });
+app.MapPost("/api/profiles/reset", () => { string? err; lock (IconCommit) err = profiles.Reset(); return ProfileAnswer(err); });
 app.MapPost("/api/profiles/rename", (string id, string name) => ProfileAnswer(profiles.Rename(id, name)));
 app.MapPost("/api/profiles/delete", (string id) => { string? err; lock (IconCommit) err = profiles.Delete(id); return ProfileAnswer(err); });
 

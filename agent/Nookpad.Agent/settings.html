@@ -593,8 +593,10 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <label for="profSel"><b>Profile</b></label>
         <select id="profSel" aria-label="Profile"></select>
         <button type="button" class="btn sm" id="profNew">＋ New profile</button>
+        <button type="button" class="btn sm" id="profDup">Duplicate</button>
         <button type="button" class="btn sm" id="profRename">Rename</button>
-        <button type="button" class="btn sm" id="profDelete">Delete</button>
+        <button type="button" class="btn sm" id="profReset">Reset to default</button>
+        <button type="button" class="btn sm danger" id="profDelete">Delete</button>
         <span class="hint">Each profile has its own pages, look and wallpaper. Shortcuts, rules and accounts are shared. Switch on the phone from the all-pages view.</span>
       </div>
       <div class="pages-layout">
@@ -5060,6 +5062,16 @@ $('profRename').addEventListener('click', async () => {
   const cur = profs.items.find((p) => p.id === profs.active);
   const name = prompt('New name', cur ? cur.name : ''); if (!name) return;
   afterProfile(await profCall('rename?id=' + encodeURIComponent(profs.active) + '&name=' + encodeURIComponent(name)));
+});
+$('profDup').addEventListener('click', async () => {
+  if (profDirty()) return;
+  afterProfile(await profCall('duplicate?id=' + encodeURIComponent(profs.active)));
+});
+$('profReset').addEventListener('click', async () => {
+  const cur = profs.items.find((p) => p.id === profs.active);
+  if (!confirm('Reset the profile "' + (cur ? cur.name : '') + '" to the default pages and look? Its pages, look and wallpaper are replaced. This cannot be undone.')) return;
+  if (profDirty()) return;
+  afterProfile(await profCall('reset'));
 });
 $('profDelete').addEventListener('click', async () => {
   const cur = profs.items.find((p) => p.id === profs.active);

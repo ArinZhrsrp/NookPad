@@ -79,4 +79,32 @@ public sealed class ProfileTests : IDisposable
         Assert.Null(profiles.Rename("default", "Kerja"));
         Assert.Equal("Kerja", Assert.Single(profiles.List().Items).Name);
     }
+
+    [Fact]
+    public void Duplicate_copies_the_live_setup_and_wallpaper_and_switches_to_the_copy()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        File.WriteAllBytes(Path.Combine(_dir, "wallpaper.jpg"), [7]);
+        Assert.Null(profiles.Duplicate("default"));
+        var list = profiles.List();
+        Assert.Equal("default-copy", list.Active);
+        Assert.Contains(list.Items, i => i.Name == "Default copy");
+        Assert.Equal("Work", cfg.Get().Pages[0].Title);
+        Assert.Equal([7], File.ReadAllBytes(Path.Combine(_dir, "page-profiles", "default-copy.wallpaper.jpg")));
+    }
+
+    [Fact]
+    public void Reset_puts_the_starting_pages_and_original_look_back_and_drops_the_wallpaper()
+    {
+        var cfg = Store("Work", "#111111", "de");
+        var profiles = new ProfileStore(cfg, _dir);
+        File.WriteAllBytes(Path.Combine(_dir, "wallpaper.jpg"), [7]);
+        Assert.Null(profiles.Reset());
+        Assert.NotEqual("Work", cfg.Get().Pages[0].Title);
+        Assert.NotEqual("#111111", cfg.Get().Display.Accent);
+        Assert.Equal("de", cfg.Get().Display.Language); // shared, untouched
+        Assert.False(File.Exists(Path.Combine(_dir, "wallpaper.jpg")));
+        Assert.Equal("default", profiles.List().Active);
+    }
 }
