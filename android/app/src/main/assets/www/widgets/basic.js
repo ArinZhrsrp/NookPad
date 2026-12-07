@@ -1139,7 +1139,8 @@ W.shortcuts = {
   create(box, { o }) {
     const all = cfg.shortcuts || [];
     const ids = Array.isArray(o.ids) && o.ids.length ? o.ids : null;
-    const list = ids ? ids.map((id) => all.find((s) => s.id === id)).filter(Boolean) : all;
+    // the keys picked, in the order of the Shortcuts list: a reorder there shows here too
+    const list = ids ? all.filter((s) => ids.includes(s.id)) : all;
     if (!list.length) {
       box.append(h('div', 'empty', all.length ? t('w.shortcutsMissing') : t('w.shortcutsWait')));
       return {};
