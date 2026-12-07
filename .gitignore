@@ -55,4 +55,5 @@ tools/ui-tests/test-results/
 
 
 *.log
-*.txtios/Nookpad/NookpadKit/.build/
+*.txt
+ios/Nookpad/NookpadKit/.build/
