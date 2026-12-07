@@ -213,16 +213,20 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
         }
     }
 
-    /// <summary>The profile in use back to the starting pages and shortcuts and the original look, without a wallpaper.</summary>
-    public string? Reset()
+    /// <summary>
+    /// One part of the profile in use back to how it starts: "pages" (the starting pages) or "shortcuts" (the system's
+    /// starting shortcuts). The rest of the profile (the other part, the look, the wallpaper) stays as it is.
+    /// </summary>
+    public string? Reset(string? part)
     {
         lock (_gate)
         {
             Ensure();
-            var a = ActiveId;
-            Sync(); // kept until the reset is saved, so a failed one can put the picture back
-            if (LiveWallpaper() is { } live) File.Delete(live);
-            if (Apply(new JsonObject { ["pages"] = new JsonArray(), ["shortcuts"] = AppPaths.DefaultShortcuts(), ["look"] = new JsonObject() }) is { } err) { LoadWallpaper(a); return err; }
+            if (part is not ("pages" or "shortcuts")) return "Nothing to reset";
+            var live = JsonSerializer.SerializeToNode(config.Get(), ConfigStore.WriteOpts)!.AsObject();
+            // an empty page list gets the starting pages (ConfigStore.DefaultPages)
+            live[part] = part == "pages" ? new JsonArray() : AppPaths.DefaultShortcuts();
+            if (config.Save(live.ToJsonString(ConfigStore.WriteOpts)) is { } err) return err;
             Sync();
             return null;
         }

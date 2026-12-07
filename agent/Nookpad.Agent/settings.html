@@ -595,7 +595,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <button type="button" class="btn sm" id="profNew">＋ New profile</button>
         <button type="button" class="btn sm" id="profDup">Duplicate</button>
         <button type="button" class="btn sm" id="profRename">Rename</button>
-        <button type="button" class="btn sm" id="profReset">Reset to default</button>
+        <button type="button" class="btn sm" id="profReset">Reset pages</button>
         <button type="button" class="btn sm danger" id="profDelete">Delete</button>
         <span class="hint">Each profile has its own pages, shortcuts, look and wallpaper; rules and accounts are shared. Switch on the phone with a Profiles widget.</span>
       </div>
@@ -5068,10 +5068,13 @@ $('profDup').addEventListener('click', async () => {
   afterProfile(await profCall('duplicate?id=' + encodeURIComponent(profs.active)));
 });
 $('profReset').addEventListener('click', async () => {
+  // only what this section edits: the pages here, the shortcuts on the Shortcuts section; the look and wallpaper stay
+  const part = $('profReset').dataset.part || 'pages';
   const cur = profs.items.find((p) => p.id === profs.active);
-  if (!confirm('Reset the profile "' + (cur ? cur.name : '') + '" to the default pages and look? Its pages, look and wallpaper are replaced. This cannot be undone.')) return;
+  const what = part === 'shortcuts' ? 'shortcuts' : 'pages';
+  if (!confirm('Reset the ' + what + ' of the profile "' + (cur ? cur.name : '') + '" to the default ' + what + '? Only its ' + what + ' are replaced; everything else stays. This cannot be undone.')) return;
   if (profDirty()) return;
-  afterProfile(await profCall('reset'));
+  afterProfile(await profCall('reset?part=' + part));
 });
 $('profDelete').addEventListener('click', async () => {
   const cur = profs.items.find((p) => p.id === profs.active);
@@ -5489,6 +5492,9 @@ function markIndex({ reveal = true } = {}) {
   // the profile bar stands above what a profile holds: the pages, or the shortcuts
   const bar = $('profBar');
   if (bar) {
+    const reset = $('profReset');
+    reset.dataset.part = open === 'shortcuts' ? 'shortcuts' : 'pages';
+    reset.textContent = open === 'shortcuts' ? 'Reset shortcuts' : 'Reset pages';
     if (open === 'shortcuts') { const deck = $('deck'); if (bar.nextElementSibling !== deck) deck.before(bar); }
     else { const layout = document.querySelector('#pages .pages-layout'); if (layout && bar.nextElementSibling !== layout) layout.before(bar); }
   }

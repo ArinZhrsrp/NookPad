@@ -95,17 +95,31 @@ public sealed class ProfileTests : IDisposable
     }
 
     [Fact]
-    public void Reset_puts_the_starting_pages_and_original_look_back_and_drops_the_wallpaper()
+    public void Reset_pages_changes_only_the_pages_and_reset_shortcuts_only_the_shortcuts()
     {
         var cfg = Store("Work", "#111111", "de");
         var profiles = new ProfileStore(cfg, _dir);
+        var live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["shortcuts"] = new JsonArray(new JsonObject { ["id"] = "slack", ["label"] = "Slack", ["cmd"] = "open" });
+        Assert.Null(cfg.Save(live.ToJsonString()));
         File.WriteAllBytes(Path.Combine(_dir, "wallpaper.jpg"), [7]);
-        Assert.Null(profiles.Reset());
+
+        Assert.Null(profiles.Reset("pages"));
         Assert.NotEqual("Work", cfg.Get().Pages[0].Title);
-        Assert.NotEqual("#111111", cfg.Get().Display.Accent);
-        Assert.Equal("de", cfg.Get().Display.Language); // shared, untouched
-        Assert.False(File.Exists(Path.Combine(_dir, "wallpaper.jpg")));
-        Assert.Equal("default", profiles.List().Active);
+        Assert.Equal("slack", Assert.Single(cfg.Get().Shortcuts).Id);
+        Assert.Equal("#111111", cfg.Get().Display.Accent);
+        Assert.Equal([7], File.ReadAllBytes(Path.Combine(_dir, "wallpaper.jpg")));
+
+        var pagesNow = cfg.Get().Pages[0].Title;
+        Assert.Null(profiles.Reset("shortcuts"));
+        Assert.Contains(cfg.Get().Shortcuts, s => s.Id == "lock");
+        Assert.Equal(pagesNow, cfg.Get().Pages[0].Title);
+        Assert.Equal("#111111", cfg.Get().Display.Accent);
+        Assert.Equal([7], File.ReadAllBytes(Path.Combine(_dir, "wallpaper.jpg")));
+        Assert.Equal("de", cfg.Get().Display.Language);
+
+        Assert.NotNull(profiles.Reset(null));
+        Assert.NotNull(profiles.Reset("look"));
     }
 
     [Fact]
@@ -128,7 +142,7 @@ public sealed class ProfileTests : IDisposable
         Assert.Null(profiles.Use("game"));
         Assert.Equal("steam", Assert.Single(cfg.Get().Shortcuts).Id);
 
-        Assert.Null(profiles.Reset());
+        Assert.Null(profiles.Reset("shortcuts"));
         Assert.Contains(cfg.Get().Shortcuts, s => s.Id == "lock");
         Assert.Null(profiles.Use("default"));
         Assert.Equal("slack", Assert.Single(cfg.Get().Shortcuts).Id);
