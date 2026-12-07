@@ -5682,7 +5682,7 @@ function route({ keepView = false } = {}) {
   applyFocus(focused ? r : null, keepView);
   markIndex({ reveal: !keepView });
   if (id === 'webhooks') loadPushed();
-  if (focused && !keepView) window.scrollTo(0, 0);
+  if (!keepView) window.scrollTo(0, 0); // every section and setting opens at its top, not where the last one was left
   fitLeads();
 }
 window.addEventListener('hashchange', () => route());

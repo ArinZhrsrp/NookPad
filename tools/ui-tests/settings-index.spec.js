@@ -510,3 +510,18 @@ test('scrolling the settings moves only the content: the column and the header s
   expect(await where()).toEqual(before);
   expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY)).toBe('none');
 });
+
+test('opening another section or setting starts at its top, not where the last one was scrolled to', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 600 });
+  await page.goto('/settings/#pages');
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  await page.locator('#nav a[href="#shortcuts"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await page.locator('#nav a[data-slug="weather"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+  await page.evaluate(() => window.scrollTo(0, 800));
+  await page.locator('#nav a[href="#rules"]').click();
+  await expect.poll(() => page.evaluate(() => scrollY)).toBe(0);
+});
