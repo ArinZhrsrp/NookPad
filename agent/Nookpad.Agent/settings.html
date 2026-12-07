@@ -4235,6 +4235,9 @@ function actionFields(s, upd, text, cmdIn, preset) {
     fill();
     fields.push(box);
   }
+  if (s.toggle && !isMute) fields.push(h('label', { class: 'check' },
+    h('input', { type: 'checkbox', checked: !!s.mutes, onchange: (e) => { if (e.target.checked) s.mutes = true; else delete s.mutes; changed(); } }),
+    tc('Mute key: on means muted, shown red on the phone (a microphone, a call)')));
   if (s.toggle && !isMute) {
     fields.push(text('stateKey', t('s.k.stateKey'), 'e.g. teams-muted',
       tc('A value pushed to /api/push/<key> (true / on / 1 = on), or <key>=<value> to be on while the key holds that value. Without it the phone shows the state after each tap.')));
