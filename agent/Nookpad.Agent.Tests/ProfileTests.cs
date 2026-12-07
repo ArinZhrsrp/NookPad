@@ -1,0 +1,82 @@
+using System.Text.Json.Nodes;
+using Nookpad.Agent;
+using Xunit;
+
+/// <summary>
+/// Profiles: each holds the pages, the look (display settings in ProfileStore.LookKeys) and the wallpaper picture;
+/// switching saves the live ones into the profile in use and puts the other profile's into config.json.
+/// </summary>
+public sealed class ProfileTests : IDisposable
+{
+    private readonly string _dir = Directory.CreateTempSubdirectory("nookpad-profiles-").FullName;
+    private string ConfigPath => Path.Combine(_dir, "config.json");
+    public void Dispose() { try { Directory.Delete(_dir, true); } catch { } }
+
+    private ConfigStore Store(string pageTitle, string accent, string language = "en")
+    {
+        File.WriteAllText(ConfigPath, new JsonObject
+        {
+            ["pages"] = new JsonArray(new JsonObject { ["id"] = "p1", ["title"] = pageTitle, ["widgets"] = new JsonArray() }),
+            ["display"] = new JsonObject { ["accent"] = accent, ["language"] = language },
+        }.ToJsonString());
+        return new ConfigStore(ConfigPath);
+    }
+
+    [Fact]
+    public void The_setup_in_use_becomes_the_profile_Default()
+    {
+        var p = new ProfileStore(Store("Work", "#111111"), _dir).List();
+        Assert.Equal("default", p.Active);
+        Assert.Equal("Default", Assert.Single(p.Items).Name);
+    }
+
+    [Fact]
+    public void Switching_swaps_pages_look_and_wallpaper_but_keeps_shared_settings()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        File.WriteAllBytes(Path.Combine(_dir, "wallpaper.jpg"), [1, 2, 3]);
+        profiles.List();
+
+        // a copy of Default named Game, then changed: other pages, another accent, a PNG wallpaper, another language
+        Assert.Null(profiles.Create("Game", blank: false));
+        Assert.Equal("game", profiles.List().Active);
+        var live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["pages"]![0]!["title"] = "Steam";
+        live["display"]!["accent"] = "#ff0000";
+        live["display"]!["language"] = "de";
+        Assert.Null(cfg.Save(live.ToJsonString()));
+        File.Delete(Path.Combine(_dir, "wallpaper.jpg"));
+        File.WriteAllBytes(Path.Combine(_dir, "wallpaper.png"), [9]);
+
+        Assert.Null(profiles.Use("default"));
+        Assert.Equal("Work", cfg.Get().Pages[0].Title);
+        Assert.Equal("#111111", cfg.Get().Display.Accent);
+        Assert.Equal("de", cfg.Get().Display.Language); // shared, not part of a profile
+        Assert.Equal([1, 2, 3], File.ReadAllBytes(Path.Combine(_dir, "wallpaper.jpg")));
+        Assert.False(File.Exists(Path.Combine(_dir, "wallpaper.png")));
+
+        Assert.Null(profiles.Use("game"));
+        Assert.Equal("Steam", cfg.Get().Pages[0].Title);
+        Assert.Equal("#ff0000", cfg.Get().Display.Accent);
+        Assert.Equal([9], File.ReadAllBytes(Path.Combine(_dir, "wallpaper.png")));
+        Assert.False(File.Exists(Path.Combine(_dir, "wallpaper.jpg")));
+    }
+
+    [Fact]
+    public void Deleting_the_profile_in_use_switches_to_another_and_the_last_one_stays()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        Assert.Null(profiles.Create("Nitro", blank: true));
+        Assert.NotEqual("Work", cfg.Get().Pages[0].Title); // blank: the starting pages
+
+        Assert.Null(profiles.Delete("nitro"));
+        Assert.Equal("default", profiles.List().Active);
+        Assert.Equal("Work", cfg.Get().Pages[0].Title);
+        Assert.NotNull(profiles.Delete("default"));
+        Assert.NotNull(profiles.Use("../config"));
+        Assert.Null(profiles.Rename("default", "Kerja"));
+        Assert.Equal("Kerja", Assert.Single(profiles.List().Items).Name);
+    }
+}

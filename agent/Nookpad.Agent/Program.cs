@@ -510,6 +510,22 @@ app.MapPut("/api/settings", async (HttpRequest req, ConfigStore cfg, ControlDeck
     return Results.Ok(new { version = savedVersion.ToString(CultureInfo.InvariantCulture) });
 });
 
+// Profiles: several setups (pages, look and wallpaper) for this computer. The phone may list them and switch; making,
+// renaming and deleting them is for the settings page on this computer. The query string carries everything: the
+// Android proxy forwards no request body.
+var profiles = new ProfileStore(configStore, configDir);
+IResult ProfileAnswer(string? error) => Results.Json(new { ok = error is null, error, profiles = profiles.List() });
+app.MapGet("/api/profiles", () => Results.Json(profiles.List()));
+app.MapPost("/api/profiles/use", (string id, ILogger<Program> log) =>
+{
+    string? err; lock (IconCommit) err = profiles.Use(id);
+    if (err is null) log.LogInformation("profile {Id} in use", id); else log.LogWarning("profile {Id}: {Error}", id, err);
+    return ProfileAnswer(err);
+});
+app.MapPost("/api/profiles/create", (string name, bool? blank) => { string? err; lock (IconCommit) err = profiles.Create(name, blank == true); return ProfileAnswer(err); });
+app.MapPost("/api/profiles/rename", (string id, string name) => ProfileAnswer(profiles.Rename(id, name)));
+app.MapPost("/api/profiles/delete", (string id) => { string? err; lock (IconCommit) err = profiles.Delete(id); return ProfileAnswer(err); });
+
 // Narrow write path for the phone: only the text of a Note widget may be changed.
 // The text travels in the query string: the Android proxy forwards no request body.
 app.MapPost("/api/widget/{pageId}/{widgetId}/note", (string pageId, string widgetId, string? text, string? version, ConfigStore cfg) =>

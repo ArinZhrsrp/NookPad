@@ -179,13 +179,24 @@ body.controls-top #dots.pagebar:not(.pb-vertical) { bottom: auto; top: 6px; }
   max-width: none; max-height: calc(100vh - 12px);
 }
 body.pagebar-right #dots.pagebar.pb-vertical { left: auto; right: 6px; }
-/* flex-shrink 0: shrunk to min-height the name was cut off below the icon; with too many pages the bar scrolls instead */
-#dots.pagebar.pb-vertical .dot { flex-direction: column; justify-content: center; width: 64px; height: auto; min-height: 40px; padding: 4px; gap: 2px; flex: 0 0 auto; }
-#dots.pagebar.pb-vertical .dot-nm { max-width: 58px; font-size: 10.5px; line-height: 1.25; }
-#dots.pagebar.pb-vertical { gap: 2px; }
-#dots.pagebar.pb-vertical .page-all, #dots.pagebar.pb-vertical .page-pause { min-height: 30px; flex: 0 0 auto; }
+/* a carousel: small icon buttons, the current page larger with its name and kept in the middle (main.js updateDots);
+   with more pages than fit, the bar scrolls (a slide along it picks a page) and its ends fade (.pb-scroll) */
+#dots.pagebar.pb-vertical { gap: 3px; padding: 6px 4px; border-radius: 20px; overflow-y: auto; scrollbar-width: none; max-height: calc(100vh - 24px); }
+#dots.pagebar.pb-vertical::-webkit-scrollbar { display: none; }
+#dots.pagebar.pb-vertical.pb-scroll { -webkit-mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent); mask-image: linear-gradient(transparent, #000 22px, #000 calc(100% - 22px), transparent); }
+#dots.pagebar.pb-vertical .dot {
+  flex-direction: column; justify-content: center; width: 40px; height: auto; min-height: 34px; padding: 3px; gap: 1px; flex: 0 0 auto;
+  border-radius: 12px; opacity: .55; transform: scale(.86); transition: transform .2s, opacity .2s, background .2s;
+}
+#dots.pagebar.pb-vertical .dot-ic { font-size: 17px; }
+#dots.pagebar.pb-vertical .dot-ic svg { width: 17px; height: 17px; }
+#dots.pagebar.pb-vertical .dot-nm { max-width: 44px; font-size: 9.5px; line-height: 1.2; }
+#dots.pagebar.pb-vertical .dot:not(.on) .dot-ic + .dot-nm { display: none; } /* a page without an icon keeps its name */
+#dots.pagebar.pb-vertical .dot.on { opacity: 1; transform: none; width: 48px; min-height: 44px; }
+#dots.pagebar.pb-vertical .dot.aim { opacity: 1; transform: none; }
+#dots.pagebar.pb-vertical .page-all, #dots.pagebar.pb-vertical .page-pause { min-width: 36px; min-height: 28px; flex: 0 0 auto; opacity: .7; }
 /* always shown: the bar gets its own strip of the screen and the pages the rest */
-body.pagebar-docked { --pb-h: 52px; --pb-w: 76px; }
+body.pagebar-docked { --pb-h: 52px; --pb-w: 58px; }
 body.pagebar-docked:not(.pagebar-left):not(.pagebar-right) #pager,
 body.pagebar-docked:not(.pagebar-left):not(.pagebar-right) .page { height: calc(100vh - var(--pb-h)); }
 body.pagebar-docked:not(.pagebar-left):not(.pagebar-right) .page { padding-bottom: 10px; }
@@ -288,6 +299,10 @@ body.controls-top .battery-reminder { top: 84px; }
 #ovPcs { margin-inline-start: auto; display: flex; gap: 6px; }
 .ov-pc { border: 1px solid var(--line); background: var(--card); color: var(--text); border-radius: 999px; padding: 5px 12px; font: inherit; font-size: 13px; }
 .ov-pc.on { border-color: rgba(var(--ambient), .8); background: rgba(var(--ambient), .16); font-weight: 600; }
+.ov-profiles { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.ov-profiles .ov-pc { font-size: 14px; padding: 7px 14px; }
+.ov-profiles .ov-pc:disabled { opacity: .5; }
+.ov-prof-lbl { font-size: 12px; color: var(--muted); margin-right: 2px; }
 #ovConn { white-space: nowrap; flex: none; }
 .w-pcswitch { padding: 9px 12px; display: flex; flex-direction: column; gap: 6px; }
 .pcs-row { flex: 1; display: flex; flex-wrap: wrap; align-items: center; align-content: center; gap: 8px; min-height: 0; overflow: hidden; }

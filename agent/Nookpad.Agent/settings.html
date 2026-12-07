@@ -37,6 +37,9 @@ header .ver { color: var(--muted); font-size: 12px; }
 .btn.primary:disabled { opacity: .45; cursor: default; }
 .btn.danger { color: var(--danger); }
 .btn.sm { padding: 4px 9px; font-size: 12.5px; border-radius: 7px; }
+.profbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
+.profbar select { min-width: 160px; }
+.profbar .hint { flex-basis: 100%; margin: 0; }
 .icon-btn { border: 1px solid var(--line); background: var(--panel); width: 30px; height: 30px; border-radius: 8px; cursor: pointer; display: grid; place-items: center; }
 .ico { width: 1em; height: 1em; vertical-align: -0.15em; flex: none; }
 .ico.m { margin-right: 0.35em; }
@@ -558,6 +561,14 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
       <p class="lead" data-i18n="s.pages.lead">Each page is a 12 × 6 grid of widgets. Pick a page on the left, arrange its widgets on the phone below and set their options.
         Drag pages to reorder them; the first one is the home page the panel returns to when idle. On the phone, swipe, use the volume keys,
         or tap a dot to go to its page (or slide along the dots to pick one); tap the current dot or the grid button next to the dots, or long-press an empty part of a page, for an overview of all pages.</p>
+      <div class="profbar row" id="profBar">
+        <label for="profSel"><b>Profile</b></label>
+        <select id="profSel" aria-label="Profile"></select>
+        <button type="button" class="btn sm" id="profNew">＋ New profile</button>
+        <button type="button" class="btn sm" id="profRename">Rename</button>
+        <button type="button" class="btn sm" id="profDelete">Delete</button>
+        <span class="hint">Each profile has its own pages, look and wallpaper. Shortcuts, rules and accounts are shared. Switch on the phone from the all-pages view.</span>
+      </div>
       <div class="pages-layout">
         <div id="pageTabs"></div>
         <div id="pageEditor">
@@ -4981,6 +4992,47 @@ function fillDefaults() {
   cfg.pi = { sessions: false, shareSessionTitles: false, phoneApprovals: false, ...cfg.pi };
   cfg.gentleShell = { sessions: false, shareSessionTitles: false, phoneApprovals: false, ...cfg.gentleShell };
 }
+
+// ---------------------------------------------------------------- profiles: several setups (pages, look, wallpaper)
+let profs = { active: '', items: [] };
+async function profCall(path) {
+  try { return await (await fetch('/api/profiles/' + path, { method: 'POST' })).json(); }
+  catch (_) { return { ok: false, error: 'No connection' }; }
+}
+function paintProfiles() {
+  const sel = $('profSel');
+  sel.replaceChildren(...profs.items.map((p) => { const o = document.createElement('option'); o.value = p.id; o.textContent = p.name; o.selected = p.id === profs.active; return o; }));
+  $('profDelete').disabled = profs.items.length < 2;
+}
+async function loadProfiles() { try { profs = await (await fetch('/api/profiles', { cache: 'no-store' })).json(); paintProfiles(); } catch (_) {} }
+async function afterProfile(r) {
+  if (r.profiles) profs = r.profiles;
+  if (!r.ok) { toast(r.error || 'Failed', true); paintProfiles(); return; }
+  await load({ keepView: true }); paintProfiles();
+}
+const profDirty = () => JSON.stringify(cfg) !== saved && !confirm('Unsaved changes will be lost. Continue?');
+$('profSel').addEventListener('change', async () => {
+  if (profDirty()) { paintProfiles(); return; }
+  afterProfile(await profCall('use?id=' + encodeURIComponent($('profSel').value)));
+});
+$('profNew').addEventListener('click', async () => {
+  const name = prompt('Name of the new profile (e.g. Work, Game)', ''); if (!name) return;
+  if (profDirty()) return;
+  const blank = !confirm('Start "' + name + '" as a copy of the current profile?\n(Cancel = start with the default pages)');
+  afterProfile(await profCall('create?name=' + encodeURIComponent(name) + '&blank=' + blank));
+});
+$('profRename').addEventListener('click', async () => {
+  const cur = profs.items.find((p) => p.id === profs.active);
+  const name = prompt('New name', cur ? cur.name : ''); if (!name) return;
+  afterProfile(await profCall('rename?id=' + encodeURIComponent(profs.active) + '&name=' + encodeURIComponent(name)));
+});
+$('profDelete').addEventListener('click', async () => {
+  const cur = profs.items.find((p) => p.id === profs.active);
+  if (!confirm('Delete the profile "' + (cur ? cur.name : '') + '"? This cannot be undone.')) return;
+  if (profDirty()) return;
+  afterProfile(await profCall('delete?id=' + encodeURIComponent(profs.active)));
+});
+loadProfiles();
 
 async function load({ keepView = false } = {}) {
   // next to the settings page as ../panel/ (the agent serves the panel there, so does the web demo)

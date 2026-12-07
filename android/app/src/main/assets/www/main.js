@@ -2204,6 +2204,15 @@ export function reflowPage(pi) {
 export function updateDots() {
   $('dots').querySelectorAll('i').forEach((d, i) => d.classList.toggle('on', i === curPage));
   $('dots').querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === curPage));
+  centreDot();
+}
+/** The side page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. */
+function centreDot() {
+  const bar = $('dots');
+  if (!bar.classList.contains('pb-vertical') || !bar.classList.contains('pagebar')) return;
+  bar.classList.toggle('pb-scroll', bar.scrollHeight > bar.clientHeight + 1);
+  const on = bar.querySelector('.dot.on');
+  if (on && bar.scrollHeight > bar.clientHeight) bar.scrollTo({ top: on.offsetTop - (bar.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
 }
 
 export let snapTimer = 0;
@@ -2563,10 +2572,44 @@ export function openOverview() {
     b.addEventListener('click', (e) => { e.stopPropagation(); switchPc(pc); });
     return b;
   }) : []));
+  renderProfiles();
   $('ovGrid').style.setProperty('--n', Math.min(4, Math.ceil(Math.sqrt(pages.length * 1.6))));
   ov.hidden = false;
 }
 window.openOverview = openOverview;
+
+// ---------------------------------------------------------------- profiles: setups made on the computer ("Work", "Game"...),
+// each with its own pages, look and wallpaper. The overview lists them once there are two; tapping one switches to it.
+let profileList = null, profileBusy = false;
+function paintProfiles() {
+  const row = $('ovProfiles');
+  const items = profileList?.items || [];
+  row.hidden = PREVIEW || items.length < 2;
+  row.replaceChildren(h('span', 'ov-prof-lbl', tp('Profile')), ...items.map((p) => {
+    const b = h('button', 'ov-pc' + (p.id === profileList.active ? ' on' : ''), p.name);
+    b.type = 'button';
+    b.disabled = profileBusy;
+    b.addEventListener('click', (e) => { e.stopPropagation(); useProfile(p); });
+    return b;
+  }));
+}
+async function renderProfiles() {
+  if (PREVIEW) return;
+  paintProfiles();
+  try { profileList = await api('/profiles', 'GET', 4000); } catch (_) {}
+  paintProfiles();
+}
+async function useProfile(p) {
+  if (profileBusy || !profileList || p.id === profileList.active) return;
+  haptic(); profileBusy = true; paintProfiles();
+  try {
+    const r = await api('/profiles/use?id=' + encodeURIComponent(p.id), 'POST', 15000);
+    if (r && r.profiles) profileList = r.profiles;
+    if (r && r.ok === false) toast(r.error || tp('Could not switch'), 'err', p.name, 5);
+    else { closeOverview(); toast(p.name, 'ok', tp('Profile')); await loadConfig(); }
+  } catch (e) { toast(tp('Could not switch') + ' (' + e.message + ')', 'err', p.name); }
+  profileBusy = false; paintProfiles();
+}
 
 /** The computers this phone is paired with over Wi-Fi: [{ id, name, active }] (empty outside the app). */
 export function pairedPcs() {
@@ -2629,7 +2672,8 @@ export function applyPageBar() {
 export function fitPageBar() {
   const d = $('dots');
   d.classList.remove('pb-tight'); // measure with every name showing
-  if (!d.classList.contains('pagebar') || d.classList.contains('pb-vertical')) return;
+  if (d.classList.contains('pb-vertical')) { centreDot(); return; }
+  if (!d.classList.contains('pagebar')) return;
   // the buttons shrink before the bar overflows, so a name cut short ("首", "播…") is the sign that it does not fit
   const cut = [...d.querySelectorAll('.dot-nm')].some((n) => n.scrollWidth > n.clientWidth);
   if (cut || d.scrollWidth > d.clientWidth) d.classList.add('pb-tight');
