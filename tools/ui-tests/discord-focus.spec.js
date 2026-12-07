@@ -123,8 +123,8 @@ test('a redraw keeps the scrolled place on the right side', async ({ page }) => 
   await show(page, { size: { w: 12, h: 2 }, viewport: { width: 780, height: 360 } });
   const right = page.locator('.dcf-right');
   await expect(page.locator('.dcf-chan').first()).toBeVisible();
-  const max = await right.evaluate((el) => el.scrollHeight - el.clientHeight);
-  expect(max).toBeGreaterThan(10);
+  // the first draw can come before the widget has its final size: wait for the right side to overflow
+  await expect.poll(() => right.evaluate((el) => el.scrollHeight - el.clientHeight)).toBeGreaterThan(10);
   await right.evaluate((el) => { el.scrollTop = el.scrollHeight; });
   const before = await right.evaluate((el) => el.scrollTop);
   // a change that redraws the widget (the mic): the place stays

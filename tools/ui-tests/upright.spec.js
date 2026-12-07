@@ -82,6 +82,8 @@ async function openUpright(page, pages) {
   await page.goto('/settings/#pages');
   await expect(page.locator('#canvas .wb')).toHaveCount(2);
   await page.locator('#screenSeg [data-screen="upright"]').click();
+  // the profile bar above the editor pushes the canvas partly below the fold: bring it into view for mouse work
+  await page.locator('#canvas').evaluate((c) => c.scrollIntoView({ block: 'center' }));
 }
 
 test('the editor shows the automatic upright layout, and the first move makes it the page\'s own', async ({ page }) => {

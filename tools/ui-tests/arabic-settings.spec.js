@@ -108,7 +108,8 @@ test('Advanced JSON has LTR editing, scroll and unchanged Arabic string values',
   await editor.fill(json);
   const scroll = await editor.evaluate(el => ({ width: el.clientWidth, content: el.scrollWidth }));
   expect(scroll.content).toBeGreaterThan(scroll.width);
-  await editor.press('Control+Home');
+  // caret at the start (Control+Home is not a text shortcut on macOS), then the right arrow must extend forward in LTR
+  await editor.evaluate(el => { el.focus(); el.setSelectionRange(0, 0); });
   await editor.press('Shift+ArrowRight');
   expect(await editor.evaluate(el => el.value.slice(el.selectionStart, el.selectionEnd))).toBe('{');
   await page.locator('#applyJson').click();

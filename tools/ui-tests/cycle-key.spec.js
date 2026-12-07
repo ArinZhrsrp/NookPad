@@ -32,10 +32,10 @@ test('the key editor can turn a key into one that cycles, and lists the other ke
   await page.goto('/settings/#shortcuts');
   const keys = page.locator('#deck .key:not(.add)');
   await expect(keys.first()).toBeVisible();
-  const what = page.locator('section.on select').first();
+  const what = page.locator('#shortcuts #editor select').first();
   await what.selectOption({ label: 'Cycle through other keys' });
   await page.getByRole('button', { name: 'Add a key' }).click();
-  const rows = page.locator('section.on select').nth(1);
+  const rows = page.locator('#shortcuts #editor select').nth(1);
   await expect(rows).toBeVisible();
   const own = (await keys.first().locator('.kl').textContent()).trim();
   expect(await rows.locator('option').allTextContents()).not.toContain(own);
@@ -74,7 +74,7 @@ test("a cycle key shows the icon of the key that ran, and its own picture goes a
 test('deleting a key takes it out of the cycles that list it', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 860 });
   await page.goto('/settings/#shortcuts');
-  const keys = page.locator('#deck .key:not(.add)'), selects = page.locator('section.on select');
+  const keys = page.locator('#deck .key:not(.add)'), selects = page.locator('#shortcuts #editor select');
   await expect(keys.first()).toBeVisible();
   await keys.nth(0).click();
   await selects.first().selectOption({ label: 'Cycle through other keys' });
@@ -83,7 +83,7 @@ test('deleting a key takes it out of the cycles that list it', async ({ page }) 
   await expect(selects).toHaveCount(base + 1);                  // one row: the first other key
   await keys.nth(1).click();                                     // that key
   page.once('dialog', (d) => d.accept());
-  await page.getByRole('button', { name: 'Delete' }).click();
+  await page.locator('#editor').getByRole('button', { name: 'Delete' }).click();
   await keys.nth(0).click();                                     // back to the cycle key
   await expect(selects).toHaveCount(base);                       // its list no longer holds the deleted key
 });

@@ -641,14 +641,14 @@ try {
       <h2 data-i18n="s.nav.pages">Pages</h2>
       <p class="lead" data-i18n="s.pages.lead">Each page is a grid of widgets: 12 columns by 6 rows on a phone (a tablet adds rows). Pick a page on the left, arrange its widgets on the phone below and set their options. Drag pages to reorder them; the first one is the home page the panel returns to when idle. Each profile has its own pages. On the phone, swipe, use the volume keys, or tap a dot to go to its page (or slide along the dots to pick one); tap the current dot or the grid button next to the dots, or long-press an empty part of a page, for an overview of all pages.</p>
       <div class="profbar row" id="profBar">
-        <label for="profSel"><b>Profile</b></label>
-        <select id="profSel" aria-label="Profile"></select>
-        <button type="button" class="btn sm" id="profNew">＋ New profile</button>
-        <button type="button" class="btn sm" id="profDup">Duplicate</button>
-        <button type="button" class="btn sm" id="profRename">Rename</button>
-        <button type="button" class="btn sm" id="profReset">Reset pages</button>
-        <button type="button" class="btn sm danger" id="profDelete">Delete</button>
-        <span class="hint">Each profile has its own pages, shortcuts, look and wallpaper; rules and accounts are shared. Switch on the phone with a Profiles widget.</span>
+        <label for="profSel"><b data-i18n="s.prof.label">Profile</b></label>
+        <select id="profSel" aria-label="Profile" data-i18n-aria="s.prof.label"></select>
+        <button type="button" class="btn sm" id="profNew" data-i18n="s.prof.new">＋ New profile</button>
+        <button type="button" class="btn sm" id="profDup" data-i18n="s.prof.dup">Duplicate</button>
+        <button type="button" class="btn sm" id="profRename" data-i18n="s.prof.rename">Rename</button>
+        <button type="button" class="btn sm" id="profReset" data-i18n="s.prof.resetPages">Reset pages</button>
+        <button type="button" class="btn sm danger" id="profDelete" data-i18n="s.prof.delete">Delete</button>
+        <span class="hint" data-i18n="s.prof.hint">Each profile has its own pages, shortcuts, look and wallpaper; rules and accounts are shared. Switch on the phone with a Profiles widget.</span>
       </div>
       <div class="pages-layout">
         <div id="pageTabs"></div>
@@ -5117,20 +5117,20 @@ async function afterProfile(r) {
   if (!r.ok) { toast(r.error || 'Failed', true); paintProfiles(); return; }
   await load({ keepView: true }); paintProfiles(); refreshWallpaper(); // each profile has its own picture
 }
-const profDirty = () => JSON.stringify(cfg) !== saved && !confirm('Unsaved changes will be lost. Continue?');
+const profDirty = () => JSON.stringify(cfg) !== saved && !confirm(t('s.prof.unsaved'));
 $('profSel').addEventListener('change', async () => {
   if (profDirty()) { paintProfiles(); return; }
   afterProfile(await profCall('use?id=' + encodeURIComponent($('profSel').value)));
 });
 $('profNew').addEventListener('click', async () => {
-  const name = prompt('Name of the new profile (e.g. Work, Game)', ''); if (!name) return;
+  const name = prompt(t('s.prof.newPrompt'), ''); if (!name) return;
   if (profDirty()) return;
-  const blank = !confirm('Start "' + name + '" as a copy of the current profile?\n(Cancel = start with the default pages)');
+  const blank = !confirm(t('s.prof.copyConfirm', { name }));
   afterProfile(await profCall('create?name=' + encodeURIComponent(name) + '&blank=' + blank));
 });
 $('profRename').addEventListener('click', async () => {
   const cur = profs.items.find((p) => p.id === profs.active);
-  const name = prompt('New name', cur ? cur.name : ''); if (!name) return;
+  const name = prompt(t('s.prof.renamePrompt'), cur ? cur.name : ''); if (!name) return;
   afterProfile(await profCall('rename?id=' + encodeURIComponent(profs.active) + '&name=' + encodeURIComponent(name)));
 });
 $('profDup').addEventListener('click', async () => {
@@ -5141,14 +5141,13 @@ $('profReset').addEventListener('click', async () => {
   // only what this section edits: the pages here, the shortcuts on the Shortcuts section; the look and wallpaper stay
   const part = $('profReset').dataset.part || 'pages';
   const cur = profs.items.find((p) => p.id === profs.active);
-  const what = part === 'shortcuts' ? 'shortcuts' : 'pages';
-  if (!confirm('Reset the ' + what + ' of the profile "' + (cur ? cur.name : '') + '" to the default ' + what + '? Only its ' + what + ' are replaced; everything else stays. This cannot be undone.')) return;
+  if (!confirm(t(part === 'shortcuts' ? 's.prof.resetShortcutsConfirm' : 's.prof.resetPagesConfirm', { name: cur ? cur.name : '' }))) return;
   if (profDirty()) return;
   afterProfile(await profCall('reset?part=' + part));
 });
 $('profDelete').addEventListener('click', async () => {
   const cur = profs.items.find((p) => p.id === profs.active);
-  if (!confirm('Delete the profile "' + (cur ? cur.name : '') + '"? This cannot be undone.')) return;
+  if (!confirm(t('s.prof.deleteConfirm', { name: cur ? cur.name : '' }))) return;
   if (profDirty()) return;
   afterProfile(await profCall('delete?id=' + encodeURIComponent(profs.active)));
 });
@@ -5624,7 +5623,8 @@ function markIndex({ reveal = true } = {}) {
   if (bar) {
     const reset = $('profReset');
     reset.dataset.part = open === 'shortcuts' ? 'shortcuts' : 'pages';
-    reset.textContent = open === 'shortcuts' ? 'Reset shortcuts' : 'Reset pages';
+    reset.dataset.i18n = open === 'shortcuts' ? 's.prof.resetShortcuts' : 's.prof.resetPages';
+    reset.textContent = t(reset.dataset.i18n);
     if (open === 'shortcuts') { const deck = $('deck'); if (bar.nextElementSibling !== deck) deck.before(bar); }
     else { const layout = document.querySelector('#pages .pages-layout'); if (layout && bar.nextElementSibling !== layout) layout.before(bar); }
   }
