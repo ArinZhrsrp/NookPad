@@ -2201,6 +2201,7 @@ body.controls-top .ap-foot { order: -1; margin-bottom: 4px; }
 .btab-title, .btab-host { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .btab-host { color: var(--muted); font-size: 11px; }
 .btab-info { display: flex; flex-direction: column; flex: 1; min-width: 0; }
-.btab-x { flex-shrink: 0; width: 30px; height: 30px; border: 0; border-radius: 999px; background: transparent; color: var(--muted); font-size: 13px; }
-.btab-x:active { background: rgba(255, 255, 255, .18); color: inherit; }
+/* a red-tinted circle, so the close button stands out over any wallpaper; solid red while pressed */
+.btab-x { flex-shrink: 0; width: 28px; height: 28px; display: grid; place-items: center; padding: 0; border: 1px solid rgba(248, 113, 113, .55); border-radius: 999px; background: rgba(239, 68, 68, .26); color: #ffd4d4; font-size: 12px; font-weight: 700; line-height: 1; }
+.btab-x:active { background: #ef4444; border-color: #ef4444; color: #fff; }
 .btab-x:disabled { opacity: .4; }
