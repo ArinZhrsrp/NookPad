@@ -522,6 +522,18 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 .idx-rest a { display: flex; padding: 5px 10px; font-size: 13px; border-radius: 8px; color: var(--text); text-decoration: none; }
 .idx-rest a:hover { background: var(--panel-2); }
 .idx-rest a.on { background: color-mix(in srgb, var(--accent) 13%, var(--panel)); font-weight: 650; }
+/* one rhythm for the whole list: every row the same height and its name at the same edge (no icon pushing some in),
+   the groups evenly apart, a menu's head lined up with the rows */
+#idxList a, .idx-head { min-height: 32px; padding: 6px 10px; border: 1px solid transparent; border-radius: 8px; font-size: 13px; gap: 8px; }
+#idxList a::before { content: none; }
+#idxList > .idx-group { margin-bottom: 16px; }
+.idx-title, .idx-sub { padding: 0 11px 6px; }
+.idx-rest { margin-top: 4px; padding-top: 16px; }
+.idx-rest > .idx-sub { padding-bottom: 8px; }
+.idx-menu { margin-bottom: 1px; }
+.idx-head .idx-title { padding: 0; }
+.idx-items { margin: 1px 0 6px 16px; padding-inline-start: 6px; }
+.idx-rest > .idx-group:last-child { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); }
 #idxEmpty { color: var(--muted); font-size: 12.5px; padding: 2px 10px 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 #idxEmpty[hidden] { display: none; }
 /* a card this system does not have takes its row with it, so the list offers only what opens here */
