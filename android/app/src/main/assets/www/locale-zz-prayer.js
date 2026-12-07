@@ -29,7 +29,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Namaz vakitleri",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Sonraki vakte canlı geri sayımla çevrimdışı hesaplanan günlük namaz vakitleri.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Çevrimdışı hesaplanan günlük namaz vakitleri ve bir sonraki vaktin saati.",
       "Calculation method": "Hesaplama yöntemi",
       "Muslim World League": "Dünya İslam Birliği (MWL)",
       "ISNA": "ISNA",
@@ -63,7 +63,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Gebetszeiten",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Tägliche islamische Gebetszeiten, offline berechnet mit Live-Countdown zum nächsten Gebet.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Tägliche islamische Gebetszeiten, offline berechnet, mit der Uhrzeit des nächsten Gebets.",
       "Calculation method": "Berechnungsmethode",
       "Muslim World League": "Islamische Weltliga (MWL)",
       "ISNA": "ISNA",
@@ -97,7 +97,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Horaires de prière",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Horaires quotidiens de prière calculés hors ligne avec compte à rebours en direct.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Horaires quotidiens de prière islamique calculés hors ligne, avec l'heure de la prochaine prière.",
       "Calculation method": "Méthode de calcul",
       "Muslim World League": "Ligue islamique mondiale",
       "ISNA": "ISNA",
@@ -131,7 +131,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Horarios de oración",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Horarios diarios de oración islámica calculados sin conexión con cuenta regresiva en vivo.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Horarios diarios de oración islámica calculados sin conexión, con la hora de la próxima oración.",
       "Calculation method": "Método de cálculo",
       "Muslim World League": "Liga Mundial Musulmana",
       "ISNA": "ISNA",
@@ -165,7 +165,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Orari di preghiera",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Orari quotidiani di preghiera islamica calcolati offline con conto alla rovescia dal vivo.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Orari quotidiani di preghiera islamica calcolati offline, con l'ora della prossima preghiera.",
       "Calculation method": "Metodo di calcolo",
       "Muslim World League": "Lega Musulmana Mondiale",
       "ISNA": "ISNA",
@@ -199,7 +199,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Horários de oração",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Horários diários de oração islâmica calculados offline com contagem decrescente em direto.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Horários diários de oração islâmica calculados offline, com a hora da próxima oração.",
       "Calculation method": "Método de cálculo",
       "Muslim World League": "Liga Muçulmana Mundial",
       "ISNA": "ISNA",
@@ -233,7 +233,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Horários de oração",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Horários diários de oração islâmica calculados offline com contagem regressiva ao vivo.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Horários diários de oração islâmica calculados offline, com o horário da próxima oração.",
       "Calculation method": "Método de cálculo",
       "Muslim World League": "Liga Muçulmana Mundial",
       "ISNA": "ISNA",
@@ -267,7 +267,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Ore de rugăciune",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Orele zilnice de rugăciune islamică calculate offline, cu numărătoare inversă în direct.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Orele zilnice de rugăciune islamică calculate offline, cu ora următoarei rugăciuni.",
       "Calculation method": "Metodă de calcul",
       "Muslim World League": "Liga Mondială Musulmană",
       "ISNA": "ISNA",
@@ -301,7 +301,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Gebedstijden",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Dagelijkse islamitische gebedstijden offline berekend met een live afteltimer.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Dagelijkse islamitische gebedstijden offline berekend, met de tijd van het volgende gebed.",
       "Calculation method": "Berekeningsmethode",
       "Muslim World League": "Islamitische Wereldliga",
       "ISNA": "ISNA",
@@ -335,7 +335,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Godziny modlitw",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Dzienne islamskie godziny modlitw obliczane offline z odliczaniem na żywo.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Dzienne islamskie godziny modlitw obliczane offline, z godziną następnej modlitwy.",
       "Calculation method": "Metoda obliczania",
       "Muslim World League": "Światowa Liga Muzułmańska",
       "ISNA": "ISNA",
@@ -369,7 +369,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Время намаза",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Ежедневное расписание намаза, рассчитываемое офлайн, с обратным отсчётом.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Ежедневное расписание намаза, рассчитываемое офлайн, со временем следующего намаза.",
       "Calculation method": "Метод расчёта",
       "Muslim World League": "Всемирная исламская лига",
       "ISNA": "ISNA",
@@ -403,7 +403,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Ώρες προσευχής",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Καθημερινές ισλαμικές ώρες προσευχής υπολογισμένες εκτός σύνδεσης με ζωντανή αντίστροφη μέτρηση.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Καθημερινές ισλαμικές ώρες προσευχής υπολογισμένες εκτός σύνδεσης, με την ώρα της επόμενης προσευχής.",
       "Calculation method": "Μέθοδος υπολογισμού",
       "Muslim World League": "Παγκόσμια Ισλαμική Ένωση",
       "ISNA": "ISNA",
@@ -437,7 +437,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Giờ cầu nguyện",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Giờ cầu nguyện Hồi giáo hằng ngày tính ngoại tuyến với bộ đếm ngược trực tiếp.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Giờ cầu nguyện Hồi giáo hằng ngày tính ngoại tuyến, kèm giờ của lần cầu nguyện tiếp theo.",
       "Calculation method": "Phương pháp tính",
       "Muslim World League": "Liên đoàn Thế giới Hồi giáo",
       "ISNA": "ISNA",
@@ -471,7 +471,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "礼拜时间",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "离线计算每日伊斯兰礼拜时间，并实时倒计时至下一次礼拜。",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "离线计算每日伊斯兰礼拜时间，并显示下一次礼拜的时间。",
       "Calculation method": "计算方法",
       "Muslim World League": "世界穆斯林联盟",
       "ISNA": "ISNA",
@@ -505,7 +505,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "礼拝時刻",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "オフラインで毎日の礼拝時刻を計算し、次の礼拝までリアルタイムでカウントダウンします。",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "オフラインで毎日の礼拝時刻を計算し、次の礼拝の時刻を表示します。",
       "Calculation method": "計算方式",
       "Muslim World League": "世界ムスリム連盟",
       "ISNA": "ISNA",
@@ -539,7 +539,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "예배 시간",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "오프라인으로 매일 이슬람 예배 시간을 계산하고 다음 예배까지 실시간 카운트다운을 표시합니다.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "오프라인으로 매일 이슬람 예배 시간을 계산하고 다음 예배 시각을 표시합니다.",
       "Calculation method": "계산 방식",
       "Muslim World League": "세계무슬림연맹",
       "ISNA": "ISNA",
@@ -573,7 +573,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Jadwal sholat",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Jadwal sholat harian dihitung offline dengan hitung mundur langsung ke waktu berikutnya.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Jadwal sholat harian dihitung offline, dengan jam waktu sholat berikutnya.",
       "Calculation method": "Metode perhitungan",
       "Muslim World League": "Liga Muslim Dunia",
       "ISNA": "ISNA",
@@ -607,7 +607,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "เวลาละหมาด",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "คำนวณเวลาละหมาดประจำวันแบบออฟไลน์พร้อมนับถอยหลังสดไปยังเวลาถัดไป",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "คำนวณเวลาละหมาดประจำวันแบบออฟไลน์ พร้อมแสดงเวลาของการละหมาดถัดไป",
       "Calculation method": "วิธีการคำนวณ",
       "Muslim World League": "สันนิบาตมุสลิมโลก",
       "ISNA": "ISNA",
@@ -641,7 +641,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Час намазу",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Щоденний розклад намазу, обчислений офлайн, із живим відліком до наступної молитви.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Щоденний розклад намазу, обчислений офлайн, із часом наступної молитви.",
       "Calculation method": "Метод обчислення",
       "Muslim World League": "Всесвітня ісламська ліга",
       "ISNA": "ISNA",
@@ -675,7 +675,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "नमाज़ का समय",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "अगली नमाज़ की लाइव उल्टी गिनती के साथ ऑफ़लाइन गणना किया गया दैनिक नमाज़ समय।",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "ऑफ़लाइन गणना किया गया दैनिक नमाज़ समय, अगली नमाज़ के समय के साथ।",
       "Calculation method": "गणना विधि",
       "Muslim World League": "मुस्लिम वर्ल्ड लीग",
       "ISNA": "ISNA",
@@ -709,7 +709,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "Časy modliteb",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "Denní časy islámských modliteb vypočítané offline s živým odpočtem do další modlitby.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "Denní časy islámských modliteb vypočítané offline, s časem další modlitby.",
       "Calculation method": "Metoda výpočtu",
       "Muslim World League": "Světová islámská liga",
       "ISNA": "ISNA",
@@ -743,7 +743,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "مواقيت الصلاة",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "مواقيت الصلاة اليومية محسوبة بدون إنترنت مع عدّاد تنازلي مباشر للصلاة القادمة.",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "مواقيت الصلاة اليومية محسوبة بدون إنترنت، مع وقت الصلاة القادمة.",
       "Calculation method": "طريقة الحساب",
       "Muslim World League": "رابطة العالم الإسلامي",
       "ISNA": "الجمعية الإسلامية لأمريكا الشمالية (ISNA)",
@@ -777,7 +777,7 @@ window.NookpadLocaleData = Object.assign(pbPrayerMerge(window.NookpadLocaleData 
     },
     "catalog": {
       "Prayer times": "禮拜時間",
-      "Daily Islamic prayer times calculated offline with a live countdown to the next prayer.": "離線計算每日伊斯蘭禮拜時間，並即時倒數至下一次禮拜。",
+      "Daily Islamic prayer times calculated offline, with the time of the next prayer.": "離線計算每日伊斯蘭禮拜時間，並顯示下一次禮拜的時間。",
       "Calculation method": "計算方式",
       "Muslim World League": "世界穆斯林聯盟",
       "ISNA": "ISNA",
