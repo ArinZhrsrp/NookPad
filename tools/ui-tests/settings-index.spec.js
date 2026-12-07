@@ -9,10 +9,12 @@ const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`)
 test('the index groups every general setting under its area', async ({ page }) => {
   await page.goto('/settings/#s/layout');
   const groups = page.locator('#nav .idx-group');
-  await expect(groups).toHaveCount(6);
+  await expect(groups).toHaveCount(5);
+  // System's settings share the top group with Layout's editors
   await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
+    'Layout & System', 'Widgets & data', 'Connections', 'Device', 'AI agents',
   ]);
+  await expect(page.locator('#nav .idx-group[data-area="layout"] a[data-slug]').first()).toHaveAttribute('href', /^#s\/system\//);
   await expect(generalCards(page)).toHaveCount(36);
   // One row per card in the DOM, and each row sits in the area its card declares.
   await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(9);

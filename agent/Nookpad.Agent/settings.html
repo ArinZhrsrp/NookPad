@@ -5451,16 +5451,21 @@ function buildIndex({ keepView = false } = {}) {
   const navTop = nav ? nav.scrollTop : 0;
   for (const card of generalCards()) card.dataset.slug = slugOf(card);
   host.textContent = '';
+  const cardRows = (group, areaId) => {
+    for (const card of generalCards().filter((c) => c.dataset.area === areaId)) {
+      group.append(indexRow('#s/' + areaId + '/' + card.dataset.slug, card.dataset.slug, cardTitle(card)));
+    }
+  };
   for (const area of AREAS) {
-    const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, t(area.key)));
+    // System's settings sit in the top group, under Layout's rows: one group "Layout & System"
+    if (area.id === 'system') continue;
+    const title = area.id === 'layout' ? `${t(area.key)} & ${t('s.area.system')}` : t(area.key);
+    const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, title));
     group.dataset.area = area.id;
     if (area.id === 'layout') {
       for (const id of LAYOUT_ROWS) group.append(indexRow('#' + id, '', t('s.nav.' + id)));
-    } else {
-      for (const card of generalCards().filter((c) => c.dataset.area === area.id)) {
-        group.append(indexRow('#s/' + area.id + '/' + card.dataset.slug, card.dataset.slug, cardTitle(card)));
-      }
-    }
+      cardRows(group, 'system');
+    } else cardRows(group, area.id);
     host.append(group);
   }
   const rest = h('div', { class: 'idx-rest' }, h('span', { class: 'idx-sub' }, t('s.idx.more')));
