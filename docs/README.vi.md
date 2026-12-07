@@ -169,8 +169,6 @@ bản dựng phát hành. Xem [bảng tương thích đầy đủ](SETUP.md#what
 | [Nhật ký thay đổi](../CHANGELOG.md) | Lịch sử phát hành và các thay đổi chưa phát hành |
 | [Danh sách kiểm tra phát hành](RELEASING.md) | Quy trình dựng, ký số và công bố của người bảo trì |
 
-Các [tiện ích bổ sung cho UMIDIGI BISON](../extras/umidigi-bison) chứa bản tinh chỉnh có thể hoàn tác, không cần root, từng được dùng trên chiếc điện thoại phát triển gốc.
-
 ## Bảo mật & quyền riêng tư
 
 Máy chủ cài đặt trên máy tính lắng nghe tại `127.0.0.1:8765`; USB truy cập tới nó qua `adb reverse`.

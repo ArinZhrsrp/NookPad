@@ -268,21 +268,6 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 | [Changelog](CHANGELOG.md) | Release history and unreleased changes |
 | [Release checklist](docs/RELEASING.md) | Maintainer build, signing and publication workflow |
 
-The [UMIDIGI BISON extras](extras/umidigi-bison) contain the reversible, no-root tune-up used on the original development phone.
-
-## Community add-ons
-
-Add-ons are written and maintained by their authors. Nookpad doesn't review or ship them. They run with your own
-rights on the computer and can change Nookpad settings through `PUT /api/settings`, so read what an add-on does
-before you install it.
-
-| Add-on | What it does | What it sends outside the PC |
-|---|---|---|
-| [Nookpad Games Tab](https://github.com/lucasaz/nookpad-games-tab) (Windows) | A Games page with live FPS, cover art and play time, through the push API and a Custom HTML widget | Store / Xbox apps' package names, with the Windows display language and region, to the Microsoft Store catalog (`displaycatalog.mp.microsoft.com`); Steam games' app IDs to the Steam store (`store.steampowered.com`), for the cover address; the phone loads cover images from Microsoft's image servers and from Steam's, whose URL contains the game's Steam app ID |
-| [Nookpad for GNOME](https://github.com/Gabrielmororo180/nookpad-gnome) (Linux, GNOME) | CPU and the Claude session quota in the GNOME top bar; a click opens the panel, with page tabs, right below it. Also works as a desktop widget | Nothing of its own; the panel it opens makes the same requests as on the phone, such as the weather from `api.open-meteo.com` (see [PRIVACY.md](PRIVACY.md)) |
-| [Nookpad Keyboard Addon](https://github.com/Ultraalmir/Keyboard-Addon-for-Nookpad) (Windows) | Global keyboard shortcuts for direct page navigation, plus Next / Previous controls and a tray settings panel | Nothing; it only calls the local agent on `127.0.0.1`|
-| [Nookpad Spellbox](https://github.com/OtosanX/nookpad-spellbox) (Windows) | A companion app and a WoW Forever add-on: spells, action bars, macros, items and pet controls on the panel, through the push API and a Custom HTML widget | Character and action-bar data, launcher labels and pictures you add, to your paired Nookpad panels only; no other server |
-
 ## Security & privacy
 
 The desktop settings server listens on `127.0.0.1:8765`. USB reaches the agent through `adb reverse` on a loopback
