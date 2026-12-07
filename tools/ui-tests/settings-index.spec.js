@@ -9,10 +9,10 @@ const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`)
 test('the index groups every general setting under its area', async ({ page }) => {
   await page.goto('/settings/#s/layout');
   const groups = page.locator('#nav .idx-group');
-  // Layout on top, then the areas under All sections, then the old whole sections
+  // Layout and System on top, then the areas under All sections as menus, then the old whole sections
   await expect(groups).toHaveCount(7);
   await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
+    'Layout', 'System', 'Widgets & data', 'Connections', 'Device', 'AI agents',
   ]);
   // the settings used most sit in Layout, under the editors, and nowhere else
   await expect(page.locator('#nav .idx-group[data-area="layout"] a .nm')).toHaveText([
@@ -148,7 +148,7 @@ test('a locale that has no translation for the new strings keeps the English one
     window.NookpadI18n.applyDom();
     buildIndex();
   });
-  await expect(page.locator('#nav .idx-title').nth(3)).toHaveText('Device');
+  await expect(page.locator('#nav .idx-title').nth(4)).toHaveText('Device');
   await expect(page.locator('#idxFilter')).toHaveAttribute('placeholder', 'Filter settings');
   await expect(page.locator('#nav')).not.toContainText('s.area.');
   await expect(page.locator('#nav')).not.toContainText('s.idx.');
@@ -299,7 +299,8 @@ test('an index row carries no icon box, and the open entry stays in the column',
   expect(box, 'a setting row is a name and a value, not an empty icon box').toBe('none');
   const tall = await page.evaluate(() => { const n = document.getElementById('nav'); return n.scrollHeight > n.clientHeight + 1; });
   expect(tall, 'the index is taller than the window at this size, or this test says nothing').toBe(true);
-  const row = page.locator('#nav a[data-slug]').last();
+  // (the last row shown: the All sections menus start closed)
+  const row = page.locator('#nav a[data-slug]:visible').last();
   const slug = await row.getAttribute('data-slug');
   await row.click();
   await expect(page.locator(`#nav a[data-slug="${slug}"]`)).toHaveClass(/on/);
@@ -425,7 +426,7 @@ test('a save keeps the focused index link and the index scroll', async ({ page }
   await settled(page);
   await page.locator('#general .card[data-slug="mqtt"] input[data-bind="mqtt.host"]').fill('broker.local');
   // a link far from the open one, focused, with the list scrolled to it
-  const link = page.locator('#nav a[data-slug]').last();
+  const link = page.locator('#nav a[data-slug]:visible').last();
   const href = await link.getAttribute('href');
   await link.focus();
   await page.evaluate(() => { const nav = document.getElementById('nav'); nav.scrollTop = nav.scrollHeight; });
@@ -454,4 +455,23 @@ test('the index prints a value only for the paths it allows', async ({ page }) =
   for (const row of rows.filter((r) => r.text && !['On', 'Off', 'Not set'].includes(r.text))) {
     expect(allowed, row.slug + ' prints "' + row.text + '" and its path is not in the list').toContain(row.path);
   }
+});
+
+test('All sections lists each area as a menu: closed at first, opened by a tap or by its setting being open, and a search looks inside', async ({ page }) => {
+  await page.goto('/settings/#s/layout');
+  await page.evaluate(() => localStorage.removeItem('nookpad.idxOpen'));
+  await page.reload();
+  const menu = page.locator('#nav .idx-menu[data-area="data"]');
+  await expect(menu.locator('a[data-slug="ping"]')).toBeHidden();
+  await menu.locator('.idx-head').click();
+  await expect(menu.locator('a[data-slug="ping"]')).toBeVisible();
+  await expect(menu.locator('.idx-head')).toHaveAttribute('aria-expanded', 'true');
+  // the setting the address opens shows inside its menu
+  await page.goto('/settings/#s/connections/mqtt');
+  await expect(page.locator('#nav a[data-slug="mqtt"]')).toBeVisible();
+  await expect(page.locator('#nav a[data-slug="mqtt"]')).toHaveClass(/on/);
+  // a search finds rows in a closed menu
+  await page.locator('#nav .idx-menu[data-area="ai"] .idx-head').evaluate((b) => b.closest('.idx-menu').classList.remove('open'));
+  await page.fill('#idxFilter', 'pi sessions');
+  await expect(page.locator('#nav a[data-slug="pi"]')).toBeVisible();
 });

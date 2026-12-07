@@ -508,7 +508,17 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 .idx-rest { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 .idx-rest > .idx-sub { padding-bottom: 10px; }
 #idxList > .idx-group a:not(.on) { color: var(--text); }
-.idx-rest .idx-group .idx-title { font-weight: 600; opacity: .8; }
+.idx-menu { margin-bottom: 2px; }
+.idx-head { display: flex; align-items: center; gap: 8px; width: 100%; padding: 6px 10px; border: 0; border-radius: 8px; background: none; color: var(--text); font: inherit; font-size: 13px; text-align: start; cursor: pointer; }
+.idx-head:hover { background: var(--panel-2); }
+.idx-head .idx-title { flex: 1; padding: 0; font-size: 13px; letter-spacing: 0; text-transform: none; font-weight: 600; color: var(--text); }
+.idx-n { font-size: 11px; color: var(--muted); }
+.idx-chev { color: var(--muted); font-size: 15px; line-height: 1; transition: transform .18s var(--ease, ease); }
+.idx-menu.open .idx-chev { transform: rotate(90deg); }
+.idx-items { margin: 2px 0 8px 12px; padding-inline-start: 4px; border-inline-start: 1px solid var(--line); }
+.idx-menu:not(.open) .idx-items { display: none; }
+#idxList.filtering .idx-menu .idx-items { display: block; }
+#idxList.filtering .idx-chev { transform: rotate(90deg); }
 .idx-rest a { display: flex; padding: 5px 10px; font-size: 13px; border-radius: 8px; color: var(--text); text-decoration: none; }
 .idx-rest a:hover { background: var(--panel-2); }
 .idx-rest a.on { background: color-mix(in srgb, var(--accent) 13%, var(--panel)); font-weight: 650; }
@@ -5446,6 +5456,13 @@ function indexRow(href, slug, title) {
   return a;
 }
 
+// the All sections menus a reader left open, kept across visits
+function idxOpenAreas() { try { return JSON.parse(localStorage.getItem('nookpad.idxOpen') || '[]'); } catch (_) { return []; } }
+function idxSaveOpen() {
+  const open = [...document.querySelectorAll('#idxList .idx-menu.open')].map((g) => g.dataset.area);
+  try { localStorage.setItem('nookpad.idxOpen', JSON.stringify(open)); } catch (_) {}
+}
+
 // keepView: a save or a language change draws the list again, and a reader in the list keeps their link and its scroll
 function buildIndex({ keepView = false } = {}) {
   const host = $('idxList');
@@ -5464,15 +5481,32 @@ function buildIndex({ keepView = false } = {}) {
   for (const id of LAYOUT_ROWS) top.append(indexRow('#' + id, '', t('s.nav.' + id)));
   for (const slug of PINNED) { const card = cards.find((c) => c.dataset.slug === slug); if (card) top.append(row(card)); }
   host.append(top);
-  // everything else under "All sections", still grouped by area, then the old whole sections
-  const rest = h('div', { class: 'idx-rest' }, h('span', { class: 'idx-sub' }, t('s.idx.more')));
-  for (const area of AREAS) {
-    if (area.id === 'layout') continue;
-    const left = cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug));
-    if (!left.length) continue;
+  // System's settings as their own group under Layout, above All sections
+  const plainGroup = (area) => {
     const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, t(area.key)));
     group.dataset.area = area.id;
-    group.append(...left.map(row));
+    group.append(...cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug)).map(row));
+    return group;
+  };
+  host.append(plainGroup(AREAS.find((a) => a.id === 'system')));
+  // everything else under "All sections": each area a menu that opens to its settings, then the old whole sections
+  const rest = h('div', { class: 'idx-rest' }, h('span', { class: 'idx-sub' }, t('s.idx.more')));
+  const opened = idxOpenAreas();
+  for (const area of AREAS) {
+    if (area.id === 'layout' || area.id === 'system') continue;
+    const left = cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug));
+    if (!left.length) continue;
+    const head = h('button', { type: 'button', class: 'idx-head' }, h('span', { class: 'idx-title' }, t(area.key)),
+      h('span', { class: 'idx-n' }, String(left.length)), h('span', { class: 'idx-chev', 'aria-hidden': 'true' }, '›'));
+    const items = h('div', { class: 'idx-items' }, ...left.map(row));
+    const group = h('div', { class: 'idx-group idx-menu' }, head, items);
+    group.dataset.area = area.id;
+    const setOpen = (on) => { group.classList.toggle('open', on); head.setAttribute('aria-expanded', String(on)); };
+    setOpen(opened.includes(area.id));
+    head.addEventListener('click', () => {
+      setOpen(!group.classList.contains('open'));
+      idxSaveOpen();
+    });
     rest.append(group);
   }
   const other = h('div', { class: 'idx-group' });
@@ -5512,6 +5546,9 @@ function markIndex({ reveal = true } = {}) {
     a.classList.toggle('on', current);
     if (current) { a.setAttribute('aria-current', 'page'); row = a; } else a.removeAttribute('aria-current');
   });
+  // the menu holding the open setting opens too, so the reader sees where they are
+  const menu = row?.closest('.idx-menu');
+  if (menu && !menu.classList.contains('open')) { menu.classList.add('open'); menu.querySelector('.idx-head')?.setAttribute('aria-expanded', 'true'); }
   if (row && reveal) revealIndexRow(row);
   // the profile bar stands above what a profile holds: the pages, or the shortcuts
   const bar = $('profBar');
@@ -5551,6 +5588,7 @@ function filterIndex(query) {
     group.hidden = visible === 0;
     shown += visible;
   });
+  $('idxList')?.classList.toggle('filtering', !!needle); // a search shows its matches inside closed menus too
   const empty = $('idxEmpty');
   if (empty) empty.hidden = shown > 0 || !needle;
 }
