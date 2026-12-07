@@ -2005,7 +2005,9 @@ W.quotamini = {
       const limits = p?.limits || [];
       if (!limits.length) { left.textContent = ''; rows.replaceChildren(h('div', 'qm-empty', D.quotas ? tp('No data') : tp('Waiting…'))); return; }
       const fit = one ? 1 : Math.max(1, Math.floor(rows.clientHeight / 18));
-      left.textContent = limits[0].resetsAt ? '↻ ' + shortDur(limits[0].resetsAt - Date.now()) : '';
+      // the clock time it resets at (with the day when that is not today), not the time left
+      const at = limits[0].resetsAt && new Date(limits[0].resetsAt);
+      left.textContent = at ? '↻ ' + (at.toDateString() === new Date().toDateString() ? '' : at.toLocaleDateString(LOCALE, { weekday: 'short' }) + ' ') + fmtHM(at) : '';
       left.title = fmtReset(limits[0].resetsAt);
       rows.replaceChildren(...limits.slice(0, fit).map((l) => {
         const pace = paceInfo(l), pct = Math.max(0, Math.min(100, l.percent));
