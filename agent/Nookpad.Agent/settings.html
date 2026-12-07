@@ -37,6 +37,17 @@ header .ver { color: var(--muted); font-size: 12px; }
 .btn.primary:disabled { opacity: .45; cursor: default; }
 .btn.danger { color: var(--danger); }
 .btn.sm { padding: 4px 9px; font-size: 12.5px; border-radius: 7px; }
+/* over a wallpaper the settings page wears it too: the picture, blurred and darkened, behind glass cards in the panel's
+   accent colour (body.wp, set by applyDashLook) */
+#wpBack { position: fixed; top: -40px; right: -40px; bottom: -40px; left: -40px; z-index: -1; pointer-events: none;
+  background: center / cover no-repeat; filter: blur(22px) saturate(1.15) brightness(.5); }
+body.wp { background: #141022; --bg: rgba(20, 15, 34, .6); --panel: rgba(34, 28, 56, .58); --panel-2: rgba(255, 255, 255, .07);
+  --line: rgba(255, 255, 255, .14); --text: #f2eef9; --muted: #b3acc8; --accent-ink: #26101c; --shadow: 0 10px 30px rgba(0, 0, 0, .22); color-scheme: dark; }
+body.wp .card { backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+body.wp header { background: rgba(20, 15, 34, .5); }
+body.wp nav a.on { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
+body.wp input[type=range], body.wp input[type=checkbox], body.wp input[type=radio] { accent-color: var(--accent); }
+body.wp input, body.wp select, body.wp textarea { background: rgba(10, 8, 20, .45); border-color: var(--line); }
 .profbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 .profbar select { min-width: 160px; }
 .profbar .hint { flex-basis: 100%; margin: 0; }
@@ -872,7 +883,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
           <div class="field" style="margin:0"><label data-i18n="s.display.accent">Accent colour</label><input type="color" data-bind="display.accent" style="width:56px;height:36px;padding:2px"></div>
           <label class="check" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>
-        <div class="field" style="max-width:640px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
+        <div class="field" id="wallpaperField" style="max-width:640px;margin:6px 0 14px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
           <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
             <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
             <input type="file" id="wallpaperFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">
@@ -4703,8 +4714,9 @@ function renderAppearanceSettings() {
     }
     queuePreview();
   } }, t('s.appearance.showPreview'));
+  // the wallpaper is part of the look: it sits here, above the style editor (moved from the Display card, listeners and all)
   root.replaceChildren(h('h3', {}, t('s.appearance.title')), h('p', { class: 'hint' }, t('s.ap.lead')),
-    editor, h('div', { class: 'row', style: { gap: '10px', marginBottom: '12px' } }, selector, toggle,
+    $('wallpaperField'), editor, h('div', { class: 'row', style: { gap: '10px', marginBottom: '12px' } }, selector, toggle,
       h('select', { class: 'preview-device', hidden: true })), preview);
   syncPreviewDeviceSelectors();
 }
@@ -5008,7 +5020,7 @@ async function loadProfiles() { try { profs = await (await fetch('/api/profiles'
 async function afterProfile(r) {
   if (r.profiles) profs = r.profiles;
   if (!r.ok) { toast(r.error || 'Failed', true); paintProfiles(); return; }
-  await load({ keepView: true }); paintProfiles();
+  await load({ keepView: true }); paintProfiles(); refreshWallpaper(); // each profile has its own picture
 }
 const profDirty = () => JSON.stringify(cfg) !== saved && !confirm('Unsaved changes will be lost. Continue?');
 $('profSel').addEventListener('change', async () => {
@@ -5055,6 +5067,7 @@ async function load({ keepView = false } = {}) {
   changed(); loadInfo(); loadPhones();
   // the Appearance and Control Deck cards are drawn by their editors, so the index is rebuilt once they exist
   buildIndex({ keepView }); route({ keepView });
+  if (document.body.classList.contains('wp')) applyDashLook($('wallpaperPreview').dataset.url); // the accent may have changed
 }
 
 // one save at a time: pressing Save or Ctrl/Cmd+S again while it runs joins the save in flight, and the busy
@@ -5200,6 +5213,16 @@ for (const name of ['codex', 'claude', 'cursor', 'workbuddy', 'pi']) $(`${name}H
 // Uploaded and removed on its own, like a shortcut icon: the agent bumps the settings version, which tells the phones.
 // Each refresh is numbered: an older one that answers late (the first load racing an upload) must not undo a newer one.
 let wallpaperRefresh = 0, wallpaperShown = null;
+/** The settings page in the panel's look: the wallpaper behind it and the panel's accent colour (none: the plain page). */
+function applyDashLook(url) {
+  let back = $('wpBack');
+  if (!back) { back = h('div', { id: 'wpBack', 'aria-hidden': 'true' }); document.body.prepend(back); }
+  back.style.backgroundImage = url ? `url("${url}")` : '';
+  document.body.classList.toggle('wp', !!url);
+  const accent = url && /^#[0-9a-f]{6}$/i.test(cfg?.display?.accent || '') ? cfg.display.accent : '';
+  document.body.style.setProperty('--accent', accent);
+  if (!accent) document.body.style.removeProperty('--accent');
+}
 async function refreshWallpaper() {
   const img = $('wallpaperPreview');
   const mine = ++wallpaperRefresh;
@@ -5214,11 +5237,13 @@ async function refreshWallpaper() {
     img.src = img.dataset.url;
     img.style.display = '';
     $('wallpaperRemove').style.display = '';
+    applyDashLook(img.dataset.url);
     wallpaperShown = 'settings-' + mine; // a new address for each picture, which the agent never caches
   } catch (_) {
     if (mine !== wallpaperRefresh) return;
     img.style.display = 'none';
     $('wallpaperRemove').style.display = 'none';
+    applyDashLook(null);
     wallpaperShown = null;
   }
   queuePreview();
