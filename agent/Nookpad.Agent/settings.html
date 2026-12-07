@@ -597,7 +597,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
         <button type="button" class="btn sm" id="profRename">Rename</button>
         <button type="button" class="btn sm" id="profReset">Reset to default</button>
         <button type="button" class="btn sm danger" id="profDelete">Delete</button>
-        <span class="hint">Each profile has its own pages, look and wallpaper. Shortcuts, rules and accounts are shared. Switch on the phone from the all-pages view.</span>
+        <span class="hint">Each profile has its own pages, shortcuts, look and wallpaper; rules and accounts are shared. Switch on the phone with a Profiles widget.</span>
       </div>
       <div class="pages-layout">
         <div id="pageTabs"></div>
@@ -5486,6 +5486,12 @@ function markIndex({ reveal = true } = {}) {
     if (current) { a.setAttribute('aria-current', 'page'); row = a; } else a.removeAttribute('aria-current');
   });
   if (row && reveal) revealIndexRow(row);
+  // the profile bar stands above what a profile holds: the pages, or the shortcuts
+  const bar = $('profBar');
+  if (bar) {
+    if (open === 'shortcuts') { const deck = $('deck'); if (bar.nextElementSibling !== deck) deck.before(bar); }
+    else { const layout = document.querySelector('#pages .pages-layout'); if (layout && bar.nextElementSibling !== layout) layout.before(bar); }
+  }
 }
 // The list is taller than the window and scrolls in its own column: the row that just opened is brought back into it,
 // so opening a setting near the bottom does not leave the reader looking at the top of a list that no longer says where

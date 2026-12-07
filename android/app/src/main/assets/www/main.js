@@ -24,6 +24,7 @@ import './widgets/prayer-times.js';
 import './widgets/slack.js';
 import './widgets/windows.js';
 import './widgets/browsertabs.js';
+import './widgets/profiles.js';
 
 // Nookpad desk panel. Pages are grids of widgets, designed in the agent's settings page.
 // A phone is 12 × 6. A tablet keeps the 12 columns and adds rows, so the page holds more widgets.
@@ -1852,7 +1853,7 @@ export function handleEvent(e) {
   else if (e.kind === 'reload') location.reload();
 }
 
-export const WIDGET_ICONS = { camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', discord: '💬', 'discord-bar': '🔊', steam: '👥', 'steam-activity': '🔔', slack: '💼', 'monitor-windows': '🪟', 'browser-tabs': '🗂️', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙',
+export const WIDGET_ICONS = { camera: '📹', dictate: '🎙️', spectrum: '📶', 'app-console': '🎛️', discord: '💬', 'discord-bar': '🔊', steam: '👥', 'steam-activity': '🔔', slack: '💼', 'monitor-windows': '🪟', 'browser-tabs': '🗂️', profiles: '👤', rules: '⚡', chargecare: '🔋', nextup: '⏭️', moon: '🌙', wordclock: '🔤', clock: '🕒', weather: '⛅', forecast: '🌦️', media: '🎵', lyrics: '🎤', stat: '📈', gauge: '⏲️', chart: '📊', meters: '💾', gpu: '🎮', quotas: '✳️', sessions: '🤖', 'llama-swap': '🦙',
   github: '🐙', processes: '⚙️', shortcuts: '🎛️', button: '🔘', worldclock: '🌍', calendar: '📅', pomodoro: '🍅', focushistory: '📈', countdown: '⏳', note: '📝', command: '💻',
   push: '📡', mqtt: '🛰️', inbox: '📬', label: '🔤', analog: '🕰️', progress: '📆', stopwatch: '⏱️', timer: '⏲️', alarm: '⏰', counter: '🔢', breathe: '🫁', quote: '💬',
   checklist: '✅', battery: '🔋', topprocs: '🔥', quotaring: '🎯', volume: '🔊', sun: '🌅', air: '🍃', 'prayer-times': '🕌', hackernews: '📰', hadash: '🏡', feeds: '🗞️', photos: '🖼️', exchange: '💱', crypto: '🪙', image: '🖼️', pcswitch: '🖥️', pagebuttons: '🧭', 'plex-queue': '🎛️', 'plex-playlists': '🎶' };
@@ -2665,6 +2666,7 @@ function paintProfiles() {
   const row = $('ovProfiles');
   const items = profileList?.items || [];
   row.hidden = PREVIEW || items.length < 2;
+  emit('profiles');
   row.replaceChildren(h('span', 'ov-prof-lbl', tp('Profile')), ...items.map((p) => {
     const b = h('button', 'ov-pc' + (p.id === profileList.active ? ' on' : ''), p.name);
     b.type = 'button';
@@ -2679,7 +2681,10 @@ async function renderProfiles() {
   try { profileList = await api('/profiles', 'GET', 4000); } catch (_) {}
   paintProfiles();
 }
-async function useProfile(p) {
+/** The profiles and whether a switch is under way, for the Profiles widget; it hears of changes as the "profiles" kind. */
+export const profileState = () => ({ list: profileList, busy: profileBusy });
+export { renderProfiles as refreshProfiles };
+export async function useProfile(p) {
   if (profileBusy || !profileList || p.id === profileList.active) return;
   haptic(); profileBusy = true; paintProfiles();
   try {

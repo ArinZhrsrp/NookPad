@@ -8,9 +8,9 @@ public sealed record ProfileItem(string Id, string Name);
 public sealed record ProfileList(string Active, List<ProfileItem> Items);
 
 /// <summary>
-/// Several setups for one computer ("Work", "Game", ...). A profile holds the panel's pages and its look: the display
-/// settings in <see cref="LookKeys"/> and the wallpaper picture. Everything else (shortcuts, rules, keys, accounts) is
-/// shared by all profiles. config.json stays the live setup that phones read; switching first saves the live pages and
+/// Several setups for one computer ("Work", "Game", ...). A profile holds the panel's pages, its shortcuts and its look:
+/// the display settings in <see cref="LookKeys"/> and the wallpaper picture. Everything else (rules, keys, accounts) is
+/// shared by all profiles; a profile saved before shortcuts were part of one keeps the shortcuts in use when switched to. config.json stays the live setup that phones read; switching first saves the live pages and
 /// look into the profile in use, then puts the other profile's into config.json. Files live in a page-profiles folder beside
 /// config.json: &lt;id&gt;.json, &lt;id&gt;.wallpaper.&lt;ext&gt; and active.txt.
 /// </summary>
@@ -78,7 +78,11 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
         if (live["display"] is JsonObject display)
             foreach (var k in LookKeys)
                 if (display[k] is { } v) look[k] = v.DeepClone();
-        return new JsonObject { ["name"] = name, ["pages"] = live["pages"]?.DeepClone() ?? new JsonArray(), ["look"] = look };
+        return new JsonObject
+        {
+            ["name"] = name, ["pages"] = live["pages"]?.DeepClone() ?? new JsonArray(),
+            ["shortcuts"] = live["shortcuts"]?.DeepClone() ?? new JsonArray(), ["look"] = look,
+        };
     }
 
     // the wallpaper picture: config folder <-> profiles folder
@@ -133,6 +137,7 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
     {
         var live = JsonSerializer.SerializeToNode(config.Get(), ConfigStore.WriteOpts)!.AsObject();
         live["pages"] = p["pages"]?.DeepClone() ?? new JsonArray();
+        if (p["shortcuts"] is JsonArray shortcuts) live["shortcuts"] = shortcuts.DeepClone();
         var display = live["display"] as JsonObject ?? new JsonObject();
         foreach (var k in LookKeys) display.Remove(k);
         if (p["look"] is JsonObject look) foreach (var (k, v) in look) if (LookKeys.Contains(k)) display[k] = v?.DeepClone();
@@ -158,7 +163,7 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
         }
     }
 
-    /// <summary>A new profile, which becomes the one in use: a copy of the current setup, or (blank) the starting pages with the current look.</summary>
+    /// <summary>A new profile, which becomes the one in use: a copy of the current setup, or (blank) the starting pages and shortcuts with the current look.</summary>
     public string? Create(string? name, bool blank)
     {
         lock (_gate)
@@ -173,6 +178,7 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
             if (blank)
             {
                 p["pages"] = new JsonArray(); // an empty page list gets the starting pages (ConfigStore.DefaultPages)
+                p["shortcuts"] = AppPaths.DefaultShortcuts();
                 if (Apply(p) is { } err) return err;
             }
             Write(id, blank ? Snapshot(n) : p); StoreWallpaper(id); SetActive(id);
@@ -207,7 +213,7 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
         }
     }
 
-    /// <summary>The profile in use back to the starting pages and the original look, without a wallpaper.</summary>
+    /// <summary>The profile in use back to the starting pages and shortcuts and the original look, without a wallpaper.</summary>
     public string? Reset()
     {
         lock (_gate)
@@ -216,7 +222,7 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
             var a = ActiveId;
             Sync(); // kept until the reset is saved, so a failed one can put the picture back
             if (LiveWallpaper() is { } live) File.Delete(live);
-            if (Apply(new JsonObject { ["pages"] = new JsonArray(), ["look"] = new JsonObject() }) is { } err) { LoadWallpaper(a); return err; }
+            if (Apply(new JsonObject { ["pages"] = new JsonArray(), ["shortcuts"] = AppPaths.DefaultShortcuts(), ["look"] = new JsonObject() }) is { } err) { LoadWallpaper(a); return err; }
             Sync();
             return null;
         }

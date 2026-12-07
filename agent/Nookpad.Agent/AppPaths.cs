@@ -75,13 +75,24 @@ public static class AppPaths
         Assembly.GetExecutingAssembly().GetCustomAttribute<AssemblyInformationalVersionAttribute>()?.InformationalVersion.Split('+')[0]
         ?? "0.0.0";
 
+    /// <summary>The resource with this system's starting settings.</summary>
+    public static string DefaultConfigResource =>
+        OperatingSystem.IsMacOS() ? "config.default.macos.json" : OperatingSystem.IsLinux() ? "config.default.linux.json" : "config.default.json";
+
+    /// <summary>The starting shortcuts of this system (Terminal, Finder, Lock...), for a new or reset profile.</summary>
+    public static System.Text.Json.Nodes.JsonArray DefaultShortcuts()
+    {
+        using var src = Assembly.GetExecutingAssembly().GetManifestResourceStream(DefaultConfigResource)!;
+        var doc = System.Text.Json.Nodes.JsonNode.Parse(src, documentOptions: new() { CommentHandling = System.Text.Json.JsonCommentHandling.Skip, AllowTrailingCommas = true });
+        return doc?["shortcuts"]?.DeepClone() as System.Text.Json.Nodes.JsonArray ?? [];
+    }
+
     /// <summary>Writes the default settings file on first run.</summary>
     public static void EnsureConfig()
     {
         if (File.Exists(ConfigPath)) return;
         Directory.CreateDirectory(ConfigDir);
-        var name = OperatingSystem.IsMacOS() ? "config.default.macos.json" : OperatingSystem.IsLinux() ? "config.default.linux.json" : "config.default.json";
-        using var src = Assembly.GetExecutingAssembly().GetManifestResourceStream(name)!;
+        using var src = Assembly.GetExecutingAssembly().GetManifestResourceStream(DefaultConfigResource)!;
         using var dst = CreatePrivate(ConfigPath);
         src.CopyTo(dst);
     }

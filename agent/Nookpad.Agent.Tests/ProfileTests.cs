@@ -107,4 +107,45 @@ public sealed class ProfileTests : IDisposable
         Assert.False(File.Exists(Path.Combine(_dir, "wallpaper.jpg")));
         Assert.Equal("default", profiles.List().Active);
     }
+
+    [Fact]
+    public void Each_profile_keeps_its_own_shortcuts_and_a_reset_brings_the_starting_ones()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        var live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["shortcuts"] = new JsonArray(new JsonObject { ["id"] = "slack", ["label"] = "Slack", ["cmd"] = "open" });
+        Assert.Null(cfg.Save(live.ToJsonString()));
+        profiles.List();
+
+        Assert.Null(profiles.Create("Game", blank: false));
+        live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["shortcuts"] = new JsonArray(new JsonObject { ["id"] = "steam", ["label"] = "Steam", ["cmd"] = "open" });
+        Assert.Null(cfg.Save(live.ToJsonString()));
+
+        Assert.Null(profiles.Use("default"));
+        Assert.Equal("slack", Assert.Single(cfg.Get().Shortcuts).Id);
+        Assert.Null(profiles.Use("game"));
+        Assert.Equal("steam", Assert.Single(cfg.Get().Shortcuts).Id);
+
+        Assert.Null(profiles.Reset());
+        Assert.Contains(cfg.Get().Shortcuts, s => s.Id == "lock");
+        Assert.Null(profiles.Use("default"));
+        Assert.Equal("slack", Assert.Single(cfg.Get().Shortcuts).Id);
+    }
+
+    [Fact]
+    public void A_profile_saved_without_shortcuts_keeps_the_ones_in_use()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        profiles.List();
+        File.WriteAllText(Path.Combine(_dir, "page-profiles", "old.json"), """{"name":"Old","pages":[{"id":"o","title":"Old","widgets":[]}],"look":{}}""");
+        var live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["shortcuts"] = new JsonArray(new JsonObject { ["id"] = "slack", ["label"] = "Slack", ["cmd"] = "open" });
+        Assert.Null(cfg.Save(live.ToJsonString()));
+        Assert.Null(profiles.Use("old"));
+        Assert.Equal("Old", cfg.Get().Pages[0].Title);
+        Assert.Equal("slack", Assert.Single(cfg.Get().Shortcuts).Id);
+    }
 }
