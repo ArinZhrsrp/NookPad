@@ -2212,24 +2212,27 @@ export function updateDots() {
 // turns and how many pages there are. Not with reduced motion, nor in the settings page's preview.
 let wheelSpun = false;
 function spinWheel() {
-  const bar = $('dots'), dots = [...bar.querySelectorAll('.dot')], n = dots.length;
+  const bar = $('dots'), n = bar.querySelectorAll('.dot').length;
+  // only the icons turn: no page is marked (no pill or name) until the wheel stops, so nothing flashes on the way round
+  bar.querySelectorAll('.dot.on').forEach((d) => d.classList.remove('on'));
   let step = 0;
   const next = () => {
     step++;
+    if (bar.querySelector('.dot.on')) return; // the page changed meanwhile: that ends the spin
     if (step >= n || !bar.classList.contains('pagebar') || bar.classList.contains('pb-vertical')) { updateDots(); return; }
-    dots.forEach((d, i) => d.classList.toggle('on', i === (curPage + step) % n));
-    centreDot();
-    setTimeout(next, Math.max(70, 900 / n));
+    centreDot((curPage + step) % n);
+    setTimeout(next, Math.max(90, 1100 / n));
   };
   next();
 }
-function centreDot() {
+/** @param {number} [at] the page to put in the middle (the opening spin); the current page when left out */
+function centreDot(at) {
   const bar = $('dots');
   const dots = [...bar.querySelectorAll('.dot')];
   const wheel = bar.classList.contains('pagebar') && !bar.classList.contains('pb-vertical');
   if (!wheel) dots.forEach((d) => { d.style.transform = d.style.opacity = d.style.zIndex = d.style.pointerEvents = ''; delete d.dataset.k; delete d.dataset.hid; });
   if (!bar.classList.contains('pagebar')) { bar.classList.remove('pb-scroll'); return; }
-  const on = bar.querySelector('.dot.on');
+  const on = at != null ? dots[at] : bar.querySelector('.dot.on');
   if (!on) return;
   if (wheel && !wheelSpun && !PREVIEW && dots.length >= 3) {
     wheelSpun = true;
@@ -2239,7 +2242,8 @@ function centreDot() {
     // an endless wheel: every page has a place by its shortest way round from the current one, so the last page sits
     // just before the first; the ones too far out to fit are hidden (and a slide along the bar skips them)
     const n = dots.length, cur = dots.indexOf(on), half = on.offsetWidth / 2, slot = 40;
-    const side = Math.max(1, Math.floor((bar.clientWidth / 2 - half - 8) / slot) + 1);
+    // the far ends stay hidden: the page that wraps round from one end to the other moves out of sight, then fades in
+    const side = Math.max(1, Math.min(Math.floor((bar.clientWidth / 2 - half - 8) / slot) + 1, Math.ceil(n / 2) - 2));
     dots.forEach((d, i) => {
       let k = (((i - cur) % n) + n) % n;
       if (k > n / 2) k -= n;
