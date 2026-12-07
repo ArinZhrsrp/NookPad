@@ -2150,7 +2150,7 @@ export function buildDots() {
   });
   // each dot is a finger-sized button that goes to its page; the dot itself stays the small <i> inside
   const dot = (p, i) => {
-    const b = h('button', 'dot', h('i'), p.icon ? h('span', 'dot-ic', rich(p.icon)) : null, h('span', 'dot-nm', p.title || `${i + 1}`));
+    const b = h('button', 'dot', h('i'), p.icon ? h('span', 'dot-ic', rich(p.icon)) : null, h('span', 'dot-nm', p.title || `${i + 1}`), h('span', 'dot-ct', `${i + 1}/${pages.length}`));
     b.type = 'button';
     b.dataset.i = i;
     b.setAttribute('aria-label', `${i + 1} · ${`${p.icon || ''} ${p.title || ''}`.trim()}`);
@@ -2208,6 +2208,21 @@ export function updateDots() {
 }
 /** The page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. The bottom (or
  *  top) bar is a 3D wheel: each other page turns away and shrinks by how far it is from the current one. */
+// Once each time the panel opens, the wheel turns once round and stops at the current page: it shows that the bar
+// turns and how many pages there are. Not with reduced motion, nor in the settings page's preview.
+let wheelSpun = false;
+function spinWheel() {
+  const bar = $('dots'), dots = [...bar.querySelectorAll('.dot')], n = dots.length;
+  let step = 0;
+  const next = () => {
+    step++;
+    if (step >= n || !bar.classList.contains('pagebar') || bar.classList.contains('pb-vertical')) { updateDots(); return; }
+    dots.forEach((d, i) => d.classList.toggle('on', i === (curPage + step) % n));
+    centreDot();
+    setTimeout(next, Math.max(70, 900 / n));
+  };
+  next();
+}
 function centreDot() {
   const bar = $('dots');
   const dots = [...bar.querySelectorAll('.dot')];
@@ -2216,6 +2231,10 @@ function centreDot() {
   if (!bar.classList.contains('pagebar')) { bar.classList.remove('pb-scroll'); return; }
   const on = bar.querySelector('.dot.on');
   if (!on) return;
+  if (wheel && !wheelSpun && !PREVIEW && dots.length >= 3) {
+    wheelSpun = true;
+    if (!window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) setTimeout(spinWheel, 700);
+  }
   if (wheel) {
     // an endless wheel: every page has a place by its shortest way round from the current one, so the last page sits
     // just before the first; the ones too far out to fit are hidden (and a slide along the bar skips them)

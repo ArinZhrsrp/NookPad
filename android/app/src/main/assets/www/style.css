@@ -232,6 +232,9 @@ body.pagebar-docked.pagebar-right #dots.pagebar.pb-vertical { left: auto; right:
 #dots.pagebar:not(.pb-vertical) .dot.on { padding: 0 16px; }
 #dots.pagebar:not(.pb-vertical) .dot.on .dot-nm { max-width: 140px; font-size: 13.5px; }
 #dots.pagebar:not(.pb-vertical) .dot.aim { opacity: 1 !important; }
+/* where the current page stands among them all ("3/8"), only on the wheel */
+#dots .dot-ct { display: none; }
+#dots.pagebar:not(.pb-vertical) .dot.on .dot-ct { display: inline; font-size: 11px; font-weight: 500; opacity: .6; font-variant-numeric: tabular-nums; }
 #dots.pagebar:not(.pb-vertical) .page-all, #dots.pagebar:not(.pb-vertical) .page-pause { display: none; }
 body.pagebar-docked #dots.pagebar:not(.pb-vertical) {
   left: 50%; right: auto; bottom: 4px; transform: translateX(-50%); height: 44px;
