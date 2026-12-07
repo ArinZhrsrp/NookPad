@@ -579,6 +579,20 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
 </style>
 </head>
 <body>
+<script>
+// the look this browser saw last (rememberDashLook), before anything paints: no flash of the plain page on a reload
+try {
+  const look = JSON.parse(localStorage.getItem('nookpad.dashLook') || 'null');
+  if (look && look.thumb) {
+    const back = document.createElement('div');
+    back.id = 'wpBack'; back.setAttribute('aria-hidden', 'true');
+    back.style.backgroundImage = 'url("' + look.thumb + '")';
+    document.body.prepend(back);
+    document.body.classList.add('wp');
+    if (/^#[0-9a-f]{6}$/i.test(look.accent || '')) document.body.style.setProperty('--accent', look.accent);
+  }
+} catch (_) {}
+</script>
 <header id="hdr">
   <img src="/favicon.ico" alt="" width="28" height="28">
   <h1>Nookpad</h1><span class="ver" id="ver"></span>
@@ -5284,6 +5298,24 @@ function applyDashLook(url) {
   const accent = url && /^#[0-9a-f]{6}$/i.test(cfg?.display?.accent || '') ? cfg.display.accent : '';
   document.body.style.setProperty('--accent', accent);
   if (!accent) document.body.style.removeProperty('--accent');
+  rememberDashLook(url, accent);
+}
+// The look is kept in this browser (a small copy of the picture, blurred anyway, and the accent), so the next load
+// starts in it (the script at the top of <body>) instead of showing the plain page until the settings arrive.
+async function rememberDashLook(url, accent) {
+  try {
+    if (!url) { localStorage.removeItem('nookpad.dashLook'); return; }
+    const old = JSON.parse(localStorage.getItem('nookpad.dashLook') || '{}');
+    let thumb = old.thumb;
+    if (old.src !== url || !thumb) {
+      const bmp = await createImageBitmap(await (await fetch(url)).blob());
+      const c = document.createElement('canvas');
+      c.width = 240; c.height = Math.max(1, Math.round(240 * bmp.height / bmp.width));
+      c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+      thumb = c.toDataURL('image/jpeg', 0.7);
+    }
+    localStorage.setItem('nookpad.dashLook', JSON.stringify({ src: url, thumb, accent: accent || (old.src === url ? old.accent : '') }));
+  } catch (_) {}
 }
 async function refreshWallpaper() {
   const img = $('wallpaperPreview');
@@ -5393,6 +5425,8 @@ const AREAS = [
 const LAYOUT_ROWS = ['pages', 'shortcuts', 'rules'];
 // settings listed in the top group, under the editors, so the ones used most are found first
 const PINNED = ['weather', 'calendars', 'discord', 'steam', 'obs', 'night', 'battery', 'kiosk', 'bridge', 'quotas'];
+// settings listed last, under Advanced, out of their area's group
+const LAST = ['updates'];
 // Kept reachable from the index: these are not areas, and their links are what old bookmarks and the tests use.
 const LEGACY_ROWS = ['webhooks', 'general', 'advanced'];
 
@@ -5485,7 +5519,7 @@ function buildIndex({ keepView = false } = {}) {
   const plainGroup = (area) => {
     const group = h('div', { class: 'idx-group' }, h('span', { class: 'idx-title' }, t(area.key)));
     group.dataset.area = area.id;
-    group.append(...cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug)).map(row));
+    group.append(...cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug) && !LAST.includes(c.dataset.slug)).map(row));
     return group;
   };
   host.append(plainGroup(AREAS.find((a) => a.id === 'system')));
@@ -5494,7 +5528,7 @@ function buildIndex({ keepView = false } = {}) {
   const opened = idxOpenAreas();
   for (const area of AREAS) {
     if (area.id === 'layout' || area.id === 'system') continue;
-    const left = cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug));
+    const left = cards.filter((c) => c.dataset.area === area.id && !PINNED.includes(c.dataset.slug) && !LAST.includes(c.dataset.slug));
     if (!left.length) continue;
     const head = h('button', { type: 'button', class: 'idx-head' }, h('span', { class: 'idx-title' }, t(area.key)),
       h('span', { class: 'idx-n' }, String(left.length)), h('span', { class: 'idx-chev', 'aria-hidden': 'true' }, '›'));
@@ -5511,6 +5545,7 @@ function buildIndex({ keepView = false } = {}) {
   }
   const other = h('div', { class: 'idx-group' });
   for (const id of LEGACY_ROWS) other.append(indexRow('#' + id, '', t('s.nav.' + id)));
+  for (const slug of LAST) { const card = cards.find((c) => c.dataset.slug === slug); if (card) other.append(row(card)); }
   rest.append(other);
   host.append(rest);
   refreshIndexStatus();

@@ -475,3 +475,25 @@ test('All sections lists each area as a menu: closed at first, opened by a tap o
   await page.fill('#idxFilter', 'pi sessions');
   await expect(page.locator('#nav a[data-slug="pi"]')).toBeVisible();
 });
+
+test('Updates sits last, under Advanced, and not in System', async ({ page }) => {
+  await page.goto('/settings/#s/layout');
+  await expect(page.locator('#idxList > .idx-group[data-area="system"] a[data-slug="updates"]')).toHaveCount(0);
+  await expect(page.locator('#nav .idx-rest > .idx-group:last-child a .nm')).toHaveText(['Webhooks', 'General', 'Advanced', 'Updates']);
+});
+
+test('a reload starts in the look this browser saw last, before the settings arrive', async ({ page }) => {
+  await page.goto('/settings/#s/layout');
+  await page.evaluate(() => localStorage.setItem('nookpad.dashLook', JSON.stringify({ src: 'x', accent: '#ff00aa',
+    thumb: 'data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///ywAAAAAAQABAAACAUwAOw==' })));
+  // what the page wears first, before any script of its own has heard from the agent (this demo has no picture, so the
+  // look ends once that is known, as it should)
+  await page.addInitScript(() => {
+    new MutationObserver(() => {
+      const b = document.body;
+      if (b && !window.__first && b.classList.contains('wp')) window.__first = { back: !!document.getElementById('wpBack'), accent: b.style.getPropertyValue('--accent') };
+    }).observe(document, { subtree: true, childList: true, attributes: true });
+  });
+  await page.reload();
+  expect(await page.evaluate(() => window.__first)).toEqual({ back: true, accent: '#ff00aa' });
+});
