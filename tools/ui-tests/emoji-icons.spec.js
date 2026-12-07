@@ -17,3 +17,10 @@ test('rich() swaps a lone mapped emoji and leaves emoji sequences as typed', asy
   expect(out.sun).toEqual({ icons: 1, text: '' }); // the emoji form is still an icon
   expect(out.unknown).toEqual({ icons: 0, text: '\u{1F984} x' });
 });
+
+test('every emoji the settings page offers for a key has its icon there, the same set the phone draws', async ({ page }) => {
+  await page.goto('/settings/#shortcuts');
+  const missing = await page.evaluate(() => EMOJIS.map((e) => [e, EMOJI_ICON[e.replace(/️/g, '')]])
+    .filter(([, name]) => !name || !ICONS[name]).map(([e, name]) => `${e}→${name}`));
+  expect(missing).toEqual([]);
+});
