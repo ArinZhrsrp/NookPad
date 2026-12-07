@@ -686,7 +686,13 @@ export function phonePlace() {
     try {
       const r = JSON.parse(bridge.phoneLocation(!phoneSpotAsked) || 'null');
       phoneSpotAsked = true;
-      if (r && Number.isFinite(r.lat) && Number.isFinite(r.lon)) phoneSpot = { lat: r.lat, lon: r.lon, city: typeof r.city === 'string' ? r.city : '' };
+      if (r && Number.isFinite(r.lat) && Number.isFinite(r.lon)) {
+        const was = phoneSpot;
+        phoneSpot = { lat: r.lat, lon: r.lon, city: typeof r.city === 'string' ? r.city : '' };
+        // a new town name (it comes a moment after the place) or a move: the weather lines are drawn again, after this call
+        if (!was || was.city !== phoneSpot.city || Math.round(was.lat * 100) !== Math.round(phoneSpot.lat * 100) || Math.round(was.lon * 100) !== Math.round(phoneSpot.lon * 100))
+          setTimeout(() => { loadWeather(); emit('weather'); }, 0);
+      }
     } catch (_) {}
   }
   return phoneSpot;

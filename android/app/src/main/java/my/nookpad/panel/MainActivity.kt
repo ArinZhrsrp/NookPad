@@ -847,9 +847,12 @@ class MainActivity : Activity(), SensorEventListener {
                 @Suppress("DEPRECATION")
                 android.location.Geocoder(this).getFromLocation(lat, lon, 1)?.firstOrNull()?.let { it.locality ?: it.subAdminArea ?: it.adminArea }
             } catch (_: Exception) { null }
+            val changed = name != null && name != placeNameValue
             placeNameValue = name ?: placeNameValue
             placeNameKey = key
             synchronized(this) { placeNameBusy = false }
+            // the panel reads the place again now, so the town shows at once rather than at its next minute
+            if (changed) runOnUiThread { if (!destroyed && hasWeb) web.evaluateJavascript("window.onPhoneLocation && window.onPhoneLocation()", null) }
         }.start()
         return placeNameValue
     }
