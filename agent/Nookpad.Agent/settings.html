@@ -48,6 +48,15 @@ body.wp header { background: rgba(20, 15, 34, .5); }
 body.wp nav a.on { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 body.wp input[type=range], body.wp input[type=checkbox], body.wp input[type=radio] { accent-color: var(--accent); }
 body.wp input, body.wp select, body.wp textarea { background-color: rgba(10, 8, 20, .45); border-color: var(--line); }
+/* the wallpaper picker: the picture on the left, the buttons and the two numbers in two even rows beside it */
+.wp-pick { display: flex; align-items: stretch; gap: 14px; margin: 4px 0 8px; }
+.wp-pick img { width: 136px; height: 80px; flex: none; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+.wp-side { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; min-width: 0; }
+.wp-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.wp-row .btn { min-height: 36px; height: 36px; }
+.wp-num { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--muted); }
+.wp-num + .wp-num { margin-left: 8px; }
+.wp-num input { width: 72px; height: 36px; padding: 0 10px; }
 .profbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 .profbar select { min-width: 160px; }
 .profbar .hint { flex-basis: 100%; margin: 0; }
@@ -892,13 +901,19 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
           <label class="check" style="margin-bottom:8px"><input type="checkbox" data-bind="display.artTint"> <span data-i18n="s.display.artTint">Tint the background with the album art</span></label>
         </div>
         <div class="field" id="wallpaperField" style="max-width:640px;margin:6px 0 14px"><label data-i18n="s.display.wallpaper">Wallpaper</label>
-          <div class="row" style="align-items:center;gap:8px;flex-wrap:wrap">
-            <img id="wallpaperPreview" alt="" style="width:96px;height:54px;object-fit:cover;border-radius:6px;border:1px solid var(--line);display:none">
+          <div class="wp-pick">
+            <img id="wallpaperPreview" alt="" style="display:none">
             <input type="file" id="wallpaperFile" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" style="display:none">
-            <button class="btn sm" type="button" id="wallpaperUpload" data-i18n="s.display.wallpaperUpload">Choose a picture…</button>
-            <button class="btn sm" type="button" id="wallpaperRemove" data-i18n="s.k.remove" style="display:none">Remove</button>
-            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperDim">Darken (%)</label><input type="number" min="0" max="90" data-bind="display.wallpaper.dim" data-type="int"></div>
-            <div class="field" style="margin:0;width:110px"><label data-i18n="s.display.wallpaperBlur">Blur (px)</label><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></div>
+            <div class="wp-side">
+              <div class="wp-row">
+                <button class="btn" type="button" id="wallpaperUpload" data-i18n="s.display.wallpaperUpload">Choose a picture…</button>
+                <button class="btn" type="button" id="wallpaperRemove" data-i18n="s.k.remove" style="display:none">Remove</button>
+              </div>
+              <div class="wp-row">
+                <label class="wp-num"><span data-i18n="s.display.wallpaperDim">Darken (%)</span><input type="number" min="0" max="90" data-bind="display.wallpaper.dim" data-type="int"></label>
+                <label class="wp-num"><span data-i18n="s.display.wallpaperBlur">Blur (px)</span><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></label>
+              </div>
+            </div>
           </div>
           <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
         <div class="field" style="max-width:420px"><label data-i18n="s.display.orientation">Orientation</label>
