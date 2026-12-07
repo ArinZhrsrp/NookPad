@@ -219,7 +219,7 @@ test('widget renders schedule, location label, optional Sunrise, 12h format, mis
   const w = page.locator('.w-prayer-times');
   await expect(w.locator('.w-title .w-sub')).toHaveText('Cairo');
   await expect(w.locator('.pt-row')).toHaveCount(5);
-  await expect(w.locator('.pt-cd')).toHaveText(/^\d{2}:\d{2}:\d{2}$/);
+  await expect(w.locator('.pt-cd')).toHaveText(/^\d{1,2}:\d{2}( ?[AP]M)?$/i);
   await expect(w.locator('.pt-note')).toBeHidden();
   await expect(w.locator('.pt-est')).toBeHidden();
 

@@ -398,7 +398,8 @@ W['prayer-times'] = {
         }
 
         nextName.textContent = prayerLabel(info.key);
-        nextCd.textContent = formatCountdown(info.time.getTime() - now.getTime());
+        // the time of the next prayer, not a countdown to it
+        nextCd.textContent = fmtHM(info.time);
 
         // Highlight only when the upcoming prayer is one of today's listed rows (after Isha,
         // the countdown targets tomorrow's Fajr, so today's Fajr is not highlighted).
