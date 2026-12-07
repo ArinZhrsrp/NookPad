@@ -1,4 +1,4 @@
-import { cfg, en, fmtHM, h, tp } from '../main.js';
+import { bridge, cfg, en, fmtHM, h, tp } from '../main.js';
 import { W } from '../registry.js';
 
 // ---------------------------------------------------------------- prayer times
@@ -9,7 +9,8 @@ import { W } from '../registry.js';
  * Standard calculation methods.
  * `fajr` / `isha` are solar depression angles in degrees below the horizon.
  * `ishaMin` is a fixed interval in minutes after Maghrib (used by Umm al-Qura; `ishaRamadanMin` during Ramadan).
- * `offsets` are fixed minute adjustments applied to the computed times (used by Diyanet).
+ * `offsets` are fixed minute adjustments applied to the computed times (used by Diyanet and JAKIM).
+ * `floor` cuts each time to the minute instead of rounding it (JAKIM drops the seconds).
  */
 export const PRAYER_METHODS = {
   mwl: { name: 'Muslim World League', fajr: 18.0, isha: 17.0 },
@@ -18,6 +19,10 @@ export const PRAYER_METHODS = {
   makkah: { name: 'Umm al-Qura', fajr: 18.5, ishaMin: 90, ishaRamadanMin: 120 },
   diyanet: { name: 'Diyanet', fajr: 18.0, isha: 17.0, offsets: { sunrise: -7, dhuhr: 5, asr: 4, maghrib: 7 } },
   karachi: { name: 'Karachi', fajr: 18.0, isha: 18.0 },
+  // JAKIM (Malaysia, as e-Solat publishes it): Subuh and Isyak at 18°, each time moved by its ihtiyat (a safety margin;
+  // the fractions fit e-Solat's own tables) and cut to the minute rather than rounded. Matched against e-Solat for KL,
+  // Penang, Johor Bahru and Kota Kinabalu to the minute on most days, a minute off at most.
+  jakim: { name: 'JAKIM (Malaysia)', fajr: 18.0, isha: 18.0, floor: true, offsets: { fajr: 3.3, sunrise: -0.25, dhuhr: 3.3, asr: 1.85, maghrib: 2.05, isha: 2.03 } },
 };
 
 let ramadanFmt;
@@ -210,9 +215,10 @@ export function computePrayerTimes(date, lat, lon, options) {
   const offset = tzHours - lon / 15;
   // The panel's own zone (the default): built from the UTC instant, since on a DST change day a prayer can fall on
   // the other side of the change from noon, whose offset was used above. A given tzHours is a fixed offset.
+  const toMin = method.floor ? Math.floor : Math.round;
   const toDate = explicitTz
-    ? (hr, minAdj) => new Date(y, m - 1, d, 0, Math.round((hr + offset) * 60) + (minAdj || 0), 0)
-    : (hr, minAdj) => new Date(Date.UTC(y, m - 1, d, 0, Math.round((hr - lon / 15) * 60) + (minAdj || 0), 0));
+    ? (hr, minAdj) => new Date(y, m - 1, d, 0, toMin((hr + offset) * 60 + (minAdj || 0)), 0)
+    : (hr, minAdj) => new Date(Date.UTC(y, m - 1, d, 0, toMin((hr - lon / 15) * 60 + (minAdj || 0)), 0));
 
   return {
     fajr: toDate(times.fajr, adj.fajr),
@@ -300,6 +306,35 @@ function prayerLabel(key) {
   }
 }
 
+/**
+ * Whether a place is in Malaysia: the peninsula (without Singapore) and Sabah and Sarawak (without Brunei, and with
+ * the land border to Kalimantan followed roughly). Near enough for choosing JAKIM's method; the border towns either
+ * side use methods within a minute or two of it.
+ */
+export function inMalaysia(lat, lon) {
+  if (lat >= 1.25 && lat <= 6.75 && lon >= 99.6 && lon <= 104.5) return !(lat < 1.48 && lon > 103.6 && lon < 104.1);
+  if (lat < 0.85 || lat > 7.4 || lon < 109.6 || lon > 119.3) return false;
+  if (lat > 4.0 && lat < 5.05 && lon > 114.05 && lon < 115.37) return false; // Brunei
+  const border = lon < 112 ? 0.85 : lon < 114.5 ? 1.0 + (lon - 112) * 0.5 : lon < 115.6 ? 3.0 : 4.15;
+  return lat > border;
+}
+
+// The phone's own place, when the app can give it (asked for once, then at most once a minute); null leaves the
+// widget on the place set on the computer.
+let phoneSpot = null, phoneSpotAt = 0, phoneSpotAsked = false;
+function phonePlace() {
+  if (!bridge?.phoneLocation) return null;
+  if (Date.now() - phoneSpotAt > 60_000) {
+    phoneSpotAt = Date.now();
+    try {
+      const r = JSON.parse(bridge.phoneLocation(!phoneSpotAsked) || 'null');
+      phoneSpotAsked = true;
+      if (r && Number.isFinite(r.lat) && Number.isFinite(r.lon)) phoneSpot = { lat: r.lat, lon: r.lon };
+    } catch (_) {}
+  }
+  return phoneSpot;
+}
+
 W['prayer-times'] = {
   needs: ['tick'],
   create(box, { o }) {
@@ -332,7 +367,10 @@ W['prayer-times'] = {
 
     return {
       update() {
-        const loc = resolveLocation(opts, cfg.weather);
+        // the phone's place wins when the app has it; in Malaysia it also brings JAKIM's method
+        const spot = phonePlace();
+        const malaysia = !!spot && inMalaysia(spot.lat, spot.lon);
+        const loc = spot ? { coords: spot, label: tp('Phone location') + (malaysia ? ' · JAKIM' : ''), invalid: false } : resolveLocation(opts, cfg.weather);
         locEl.textContent = loc.label;
         if (!loc.coords) {
           nextRow.hidden = true;
@@ -350,7 +388,7 @@ W['prayer-times'] = {
 
         const now = new Date();
         const calcOpts = {
-          method: opts.method || 'mwl',
+          method: malaysia ? 'jakim' : opts.method || 'mwl',
           asr: opts.asr || 'standard',
           highLat: opts.highLat || 'angle',
         };

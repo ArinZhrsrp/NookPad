@@ -73,6 +73,8 @@ class MainActivity : Activity(), SensorEventListener {
     // owner (GitHub's user and organization names) / repository
     private val gitHubRepo = Regex("[A-Za-z0-9](?:[A-Za-z0-9-]{0,38})/[A-Za-z0-9._-]{1,100}")
     private val panelPreferences by lazy { getSharedPreferences("panel-ui", MODE_PRIVATE) }
+    @Volatile private var freshLocation: android.location.Location? = null
+    @Volatile private var locationAskedAt = 0L
 
     private fun pairingContext(): Context {
         val tag = panelPreferences.getString("language", null) ?: return this
@@ -1187,6 +1189,40 @@ class MainActivity : Activity(), SensorEventListener {
         }
 
         /**
+         * The phone's last known place, for the Prayer times widget: {"lat","lon","at"} or "null". Coarse (network)
+         * location is enough. With [ask], the permission is requested once; when refused, it is never asked again and
+         * the widget keeps the location set on the computer. A fresh fix is asked for in the background at most every
+         * 30 minutes, so the next call has it.
+         */
+        @JavascriptInterface
+        fun phoneLocation(key: String, ask: Boolean): String {
+            if (!ok(key)) return "null"
+            // before Android 6 a permission is granted at install, and there is no checkSelfPermission
+            val granted = Build.VERSION.SDK_INT < 23 || checkSelfPermission(android.Manifest.permission.ACCESS_COARSE_LOCATION) == PackageManager.PERMISSION_GRANTED
+            if (!granted) {
+                if (ask && !panelPreferences.getBoolean("locationAsked", false)) {
+                    panelPreferences.edit().putBoolean("locationAsked", true).apply()
+                    if (Build.VERSION.SDK_INT >= 23) runOnUiThread { requestPermissions(arrayOf(android.Manifest.permission.ACCESS_COARSE_LOCATION), LOCATION_REQUEST) }
+                }
+                return "null"
+            }
+            val lm = getSystemService(Context.LOCATION_SERVICE) as? android.location.LocationManager ?: return "null"
+            val best = try {
+                (lm.getProviders(true).mapNotNull { lm.getLastKnownLocation(it) } + listOfNotNull(freshLocation)).maxByOrNull { it.time }
+            } catch (_: SecurityException) { null }
+            if (Build.VERSION.SDK_INT >= 30 && SystemClock.elapsedRealtime() - locationAskedAt > 30 * 60_000L) {
+                locationAskedAt = SystemClock.elapsedRealtime()
+                val provider = listOf(android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.PASSIVE_PROVIDER)
+                    .firstOrNull { runCatching { lm.isProviderEnabled(it) }.getOrDefault(false) }
+                if (provider != null) runOnUiThread {
+                    try { lm.getCurrentLocation(provider, null, mainExecutor) { loc -> if (loc != null) freshLocation = loc } } catch (_: SecurityException) {}
+                }
+            }
+            best ?: return "null"
+            return JSONObject().put("lat", best.latitude).put("lon", best.longitude).put("at", best.time).toString()
+        }
+
+        /**
          * Opens the next alarm in the app that set it (its AlarmClockInfo.showIntent: the Clock app, Sleep as
          * Android…), else the Clock app's alarm list; with [create] the Clock app's screen for a new alarm. The alarm
          * itself stays that app's, so it rings even while the panel is closed or the computer is off.
@@ -1314,6 +1350,7 @@ class MainActivity : Activity(), SensorEventListener {
     }
 
     companion object {
+        private const val LOCATION_REQUEST = 7301
         private const val ASSET_HOST = "appassets.androidplatform.net"
         private const val PANEL_ORIGIN = "http://$ASSET_HOST"
         private const val STORAGE_MOVED = "storage-moved-to-http"

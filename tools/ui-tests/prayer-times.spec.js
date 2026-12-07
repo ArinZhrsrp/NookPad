@@ -281,3 +281,20 @@ test.describe('after Isha and polar day', () => {
     await expect(w.locator('.pt-v').first()).toHaveText(/^~/);
   });
 });
+
+test('JAKIM (Malaysia) matches e-Solat for Kuala Lumpur, and Malaysia is told apart from Singapore and Brunei', async ({ page }) => {
+  await page.goto('/panel/');
+  const r = await page.evaluate(async () => {
+    const { computePrayerTimes, inMalaysia } = await import('./widgets/prayer-times.js');
+    const t = computePrayerTimes(new Date(2026, 11, 7), 3.139, 101.687, { method: 'jakim', tzHours: 8 });
+    const hm = (d) => String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0');
+    return {
+      times: ['fajr', 'sunrise', 'dhuhr', 'asr', 'maghrib', 'isha'].map((k) => hm(t[k])),
+      where: [inMalaysia(3.139, 101.687), inMalaysia(5.98, 116.07), inMalaysia(1.55, 110.34), inMalaysia(1.35, 103.82), inMalaysia(4.89, 114.94), inMalaysia(-6.2, 106.8)],
+    };
+  });
+  // e-Solat, zone WLY01, 7 December 2026
+  expect(r.times).toEqual(['05:54', '07:05', '13:07', '16:30', '19:05', '20:19']);
+  // KL, Kota Kinabalu, Kuching in; Singapore, Bandar Seri Begawan, Jakarta out
+  expect(r.where).toEqual([true, true, true, false, false, false]);
+});
