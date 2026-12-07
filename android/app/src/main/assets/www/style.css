@@ -179,8 +179,11 @@ body.controls-top #dots.pagebar:not(.pb-vertical) { bottom: auto; top: 6px; }
   max-width: none; max-height: calc(100vh - 12px);
 }
 body.pagebar-right #dots.pagebar.pb-vertical { left: auto; right: 6px; }
-#dots.pagebar.pb-vertical .dot { flex-direction: column; justify-content: center; width: 64px; height: auto; min-height: 40px; padding: 6px 4px; gap: 3px; flex: 0 1 auto; }
-#dots.pagebar.pb-vertical .dot-nm { max-width: 58px; font-size: 10.5px; }
+/* flex-shrink 0: shrunk to min-height the name was cut off below the icon; with too many pages the bar scrolls instead */
+#dots.pagebar.pb-vertical .dot { flex-direction: column; justify-content: center; width: 64px; height: auto; min-height: 40px; padding: 4px; gap: 2px; flex: 0 0 auto; }
+#dots.pagebar.pb-vertical .dot-nm { max-width: 58px; font-size: 10.5px; line-height: 1.25; }
+#dots.pagebar.pb-vertical { gap: 2px; }
+#dots.pagebar.pb-vertical .page-all, #dots.pagebar.pb-vertical .page-pause { min-height: 30px; flex: 0 0 auto; }
 /* always shown: the bar gets its own strip of the screen and the pages the rest */
 body.pagebar-docked { --pb-h: 52px; --pb-w: 76px; }
 body.pagebar-docked:not(.pagebar-left):not(.pagebar-right) #pager,
@@ -200,6 +203,9 @@ body.pagebar-docked #dots.pagebar.pb-vertical {
   border-radius: 0; left: 0; border-width: 0 1px 0 0;
 }
 body.pagebar-docked.pagebar-right #dots.pagebar.pb-vertical { left: auto; right: 0; border-width: 0 0 0 1px; }
+/* over a wallpaper the bar is a tinted strip of glass, so the picture runs to the edge (no live blur: see appearance.css) */
+body.has-wallpaper #dots.pagebar { background: rgba(20, 20, 46, .42); border-color: rgba(255, 255, 255, .18); }
+body.has-wallpaper #dots.pagebar .dot { text-shadow: 0 1px 3px rgba(10, 10, 30, .55); }
 .page-all {
   position: relative; display: inline-flex; align-items: center; justify-content: center;
   border: none; background: transparent; color: rgba(255, 255, 255, 0.5);
