@@ -9,16 +9,16 @@ const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`)
 test('the index groups every general setting under its area', async ({ page }) => {
   await page.goto('/settings/#s/layout');
   const groups = page.locator('#nav .idx-group');
-  // Layout and System on top, then the areas under All sections as menus, then the old whole sections
-  await expect(groups).toHaveCount(7);
+  // the settings used most in four groups on top, then the areas under All sections as menus, then the old whole sections
+  await expect(groups).toHaveCount(9);
   await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout', 'System', 'Widgets & data', 'Connections', 'Device', 'AI agents',
+    'Layout', 'Widgets', 'Apps', 'Phone', 'Widgets & data', 'Connections', 'Device', 'AI agents',
   ]);
-  // the settings used most sit in Layout, under the editors, and nowhere else
-  await expect(page.locator('#nav .idx-group[data-area="layout"] a .nm')).toHaveText([
-    'Pages', 'Shortcuts', 'Rules', 'Weather', 'Calendars', 'Discord', 'Steam', 'OBS Studio', 'Night mode', 'Battery care',
-    'Kiosk', 'Phone bridge', 'AI quotas & CodexBar',
-  ]);
+  const top = (id) => page.locator(`#nav .idx-group[data-area="${id}"] a .nm`);
+  await expect(top('layout')).toHaveText(['Pages', 'Shortcuts', 'Rules', 'Appearance', 'Control Deck']);
+  await expect(top('widgets')).toHaveText(['Weather', 'Calendars', 'AI quotas & CodexBar']);
+  await expect(top('apps')).toHaveText(['Discord', 'Steam', 'OBS Studio']);
+  await expect(top('phone')).toHaveText(['Phone connection', 'Phones', 'Wi-Fi & Tailscale', 'Night mode', 'Battery care', 'Kiosk', 'Phone bridge']);
   await expect(page.locator('#nav a[data-slug="night"]')).toHaveCount(1);
   await expect(generalCards(page)).toHaveCount(36);
   // One row per card in the DOM, and each row sits in the area its card declares.
@@ -148,7 +148,7 @@ test('a locale that has no translation for the new strings keeps the English one
     window.NookpadI18n.applyDom();
     buildIndex();
   });
-  await expect(page.locator('#nav .idx-title').nth(4)).toHaveText('Device');
+  await expect(page.locator('#nav .idx-title').nth(6)).toHaveText('Device');
   await expect(page.locator('#idxFilter')).toHaveAttribute('placeholder', 'Filter settings');
   await expect(page.locator('#nav')).not.toContainText('s.area.');
   await expect(page.locator('#nav')).not.toContainText('s.idx.');
