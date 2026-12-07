@@ -74,53 +74,133 @@ answer Claude Code's and OpenCode's questions, or reply to Claude Code when a tu
 
 ## Quick start
 
-You need an **Android 5+ phone** (Android 6 or later recommended) and a supported computer. USB uses a data cable and USB debugging; Wi-Fi pairing
-works without either. Release agents include .NET, so you do not need to install the runtime.
+New to Nookpad? Follow these steps once, in order. It takes about ten minutes.
 
-### 1. Install the desktop agent
+### What you need
 
-**Windows 10/11 x64 or Windows 11 ARM64** — paste into a normal PowerShell window:
+- An **Android phone or tablet**, Android 5 or newer (6 or newer works best). An old phone is perfect.
+- A **computer** with Windows 10/11, macOS or Linux.
+- One of these, to connect the two:
+  - a **USB data cable** (recommended: the phone also charges, wakes up and opens the panel when plugged in), or
+  - the **same Wi-Fi network** for both (or both on [Tailscale](https://tailscale.com)). No cable or developer options needed.
+
+You don't need a Nookpad account, a cloud service or root on the phone. The release includes .NET, so there is
+nothing else to install first.
+
+### Step 1: Install Nookpad on the computer
+
+Open a terminal and paste one line.
+
+**Windows 10/11:** open PowerShell (not as administrator) and run:
 
 ```powershell
 irm https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.ps1 | iex
 ```
 
-**Linux or macOS** — run as your own user:
+**macOS or Linux:** open Terminal and run:
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/ersinkoc/phonebox/main/setup.sh | bash
 ```
 
-Setup downloads the latest release, checks its SHA-256 checksum, offers missing dependencies and start-at-login,
-and opens the settings at <http://127.0.0.1:8765>. It can also install the Android app over USB.
-Run setup again to update or repair the installation while keeping settings and pairings.
+Setup downloads the latest release, checks it, offers anything that is missing (such as adb for USB), asks whether
+Nookpad should start when you log in, and opens the settings page in your browser. Run the same line again later
+to update or repair; your settings and paired phones stay.
 
-> **Windows signing:** release agents are still unsigned: SignPath Foundation accepted Nookpad and test signing works, and releases are signed once its release certificate is issued.
-> SmartScreen or antivirus software may warn or block them. See the [code signing policy](#code-signing-policy)
-> and [installation warnings](docs/SETUP.md#quick-start). USB debugging should be authorized only on computers you trust.
+Read the scripts first if you like: [Windows](setup.ps1) · [macOS/Linux](setup.sh).
 
-Read the scripts before running them: [Windows](setup.ps1) · [Linux/macOS](setup.sh).
-The [installation guide](docs/SETUP.md) covers options, dependencies, install paths, troubleshooting and uninstalling.
+> **First launch warnings.** Windows SmartScreen or antivirus may warn because release agents are not signed yet
+> (see the [code signing policy](#code-signing-policy)). On macOS, if it is blocked, allow it in *System Settings ›
+> Privacy & Security › Open Anyway*.
 
-### 2. Connect the phone
+Nookpad now runs in the background: in the **tray** on Windows, in the **menu bar** on macOS (a phone icon).
 
-| USB | Wi-Fi only |
+### Step 2: Open the settings page
+
+Open **<http://127.0.0.1:8765>** in your browser, or use the tray icon (Windows) or the menu bar icon ›
+**Open Settings** (macOS). This page is where you set everything up; the phone only shows the result.
+
+<p align="center"><img src="docs/screenshots/start-pages.png" width="860" alt="The Nookpad settings page: the list of settings on the left, the pages of the panel and the phone preview on the right"></p>
+
+The list on the left has the settings used most at the top (Layout, Widgets, Apps, Phone) and everything else under
+**All sections**. Nothing changes on the phone until you click **Save** at the top right.
+
+### Step 3: Put the app on the phone and connect it
+
+Pick **one** of the two ways.
+
+#### Way A: USB cable (recommended)
+
+1. On the phone, open *Settings › About phone* and tap **Build number** seven times. It says you are now a developer.
+   (Xiaomi, Redmi, POCO: tap *MIUI version* or *OS version*.)
+2. Open *Settings › Developer options* and turn on **USB debugging**.
+   (Xiaomi, Redmi, POCO: also turn on *Install via USB* and *USB debugging (Security settings)*, then restart the phone.)
+3. Plug the phone into the computer with a **data** cable (some cables only charge).
+4. The phone asks **Allow USB debugging?** Tick *Always allow from this computer* and tap **Allow**.
+5. Setup installs the app on the phone by itself. If it didn't, open the settings page, go to **Phone › Phone
+   connection** and click **Install the phone app**.
+
+The phone now opens the panel every time you plug it in.
+
+#### Way B: Wi-Fi only (no cable)
+
+1. On the settings page, open **Phone › Wi-Fi & Tailscale** and turn on **Let the phone connect without the USB cable**.
+2. Click **Save**, then **Restart to apply** at the top of the page.
+3. Click **Pair a phone over Wi-Fi**.
+
+   <p align="center"><img src="docs/screenshots/start-wifi.png" width="760" alt="Settings › Phone › Wi-Fi &amp; Tailscale, with the switch turned on and the Pair a phone over Wi-Fi button"></p>
+
+4. A window shows two QR codes. On the phone:
+   - Scan the **left** code with the camera to download the app, and install it (Android asks once to allow
+     installing apps from your browser). Skip this if the app is already installed.
+   - Scan the **right** code, open the link and choose **Nookpad**.
+5. The phone shows a short code. Check it matches the code on the computer, then confirm.
+
+   <p align="center"><img src="docs/screenshots/start-pair.png" width="760" alt="The pairing window: a QR code to install the app, a QR code to pair, and the check code"></p>
+
+The pairing code works once and for five minutes; click **Pair a phone over Wi-Fi** again for a new one. The phone and
+the computer must be on the same network. The first time, the computer's firewall may ask whether Nookpad may accept
+connections: allow it.
+
+> **Tip:** use both. Turn on Wi-Fi as in Way B and plug the phone in once: it then uses the cable when plugged in and
+> Wi-Fi when not.
+
+### Step 4: Check that it works
+
+- The settings page shows **Phone connected** in green at the top left.
+- The phone shows the panel full screen: a clock, the weather, music and your computer's stats.
+
+<p align="center"><img src="docs/screenshots/home.png" width="760" alt="The Home page on the phone: clock, weather, Now Playing and computer stats"></p>
+
+On the phone, **swipe** left and right (or use the **volume keys**) to change page. Tap the current page dot, or
+long-press an empty spot, to see all pages at once.
+
+### Step 5: Make it yours
+
+- **Pages:** under **Layout › Pages**, pick a page on the left. Use *Replace with template…* for a ready-made page, or
+  drag widgets on the phone preview to move and resize them. Turn on **Live preview** to see real data before you save.
+- **Shortcuts:** under **Layout › Shortcuts**, click a key to change what it does: open an app, open a website, press
+  a key combination (like a screenshot), type text, or run several steps in a row. Drag keys to reorder them. Add a
+  *Shortcut grid* widget to a page to show them on the phone.
+
+  <p align="center"><img src="docs/screenshots/start-shortcuts.png" width="760" alt="Layout › Shortcuts: a grid of keys such as Terminal, VS Code, Browser, Files, Spotify and Mute"></p>
+
+- **Profiles:** at the top of Pages and Shortcuts, **New profile** makes another setup (for example *Work* and
+  *Game*), each with its own pages, shortcuts, look and wallpaper. Add a *Profiles* widget to switch from the phone.
+- **Look:** under **Layout › Appearance**, choose a theme, colours and a wallpaper.
+- Click **Save**. The phone updates right away.
+
+### If something doesn't work
+
+| Problem | Try this |
 |---|---|
-| Enable **Developer options → USB debugging**, connect a data cable and accept the phone's authorization prompt. Let setup install the app, or use **Install the phone app** under **Settings → General → Phone connection** (shown when the phone doesn't have it). | Install the APK from the [latest release](https://github.com/ersinkoc/phonebox/releases/latest). Wi-Fi is off by default: open the settings page (tray icon, or `http://127.0.0.1:8765`), turn on **General → Wi-Fi & Tailscale → Let the phone connect without the USB cable**, click **Save**, then **Restart to apply** at the top. Choose **Pair a phone over Wi-Fi**, scan the pairing QR code and confirm the matching check code. |
-| Wakes and opens the panel on connection; supports app updates over adb. | No adb or developer options needed; install app updates manually unless you later configure USB. |
+| The phone doesn't connect over USB | Use a data cable, accept *Allow USB debugging?* on the phone, and check **Phone › Phone connection**. |
+| The phone doesn't connect over Wi-Fi | Both on the same network? Allow Nookpad in the computer's firewall. Pair again for a fresh code. |
+| A shortcut that presses keys does nothing (macOS) | Allow **NookpadAgent** in *System Settings › Privacy & Security › Accessibility*. |
+| The settings page doesn't open | Nookpad isn't running: start it from the Start menu / Applications, or run setup again. |
 
-The phone app is not in any app store; it comes only from this repository's releases. It runs on Android 5.0 and
-newer. An experimental iOS companion (SwiftUI, built from source with Xcode) is documented in
-[ios/Nookpad](ios/Nookpad/README.md); it has no releases and does not implement the Android-only panel features.
-
-For automatic USB/Wi-Fi fallback, enable Wi-Fi and connect the phone over USB once.
-[Connection details and Tailscale setup →](docs/SETUP.md#wi-fi--tailscale)
-
-### 3. Make it yours
-
-Open <http://127.0.0.1:8765> (or double-click the Windows tray icon). Under **Pages**, choose a template, drag and
-resize widgets, then **Save**. Use **Live preview** to see unsaved edits with live data.
-Swipe, tap the page dots or use the phone's volume keys to move between pages.
+More help: the [installation guide](docs/SETUP.md) (options, dependencies, uninstalling, FAQ) and the
+[user guide](docs/GUIDE.md) (every widget and setting).
 
 <details>
 <summary><b>Other installation methods</b></summary>
