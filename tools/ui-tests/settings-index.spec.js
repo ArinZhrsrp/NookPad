@@ -9,15 +9,20 @@ const card = (page, slug) => page.locator(`#general .card[data-slug="${slug}"]`)
 test('the index groups every general setting under its area', async ({ page }) => {
   await page.goto('/settings/#s/layout');
   const groups = page.locator('#nav .idx-group');
-  await expect(groups).toHaveCount(5);
-  // System's settings share the top group, Layout, with its editors
+  // Layout on top, then the areas under All sections, then the old whole sections
+  await expect(groups).toHaveCount(7);
   await expect(page.locator('#nav .idx-title')).toHaveText([
-    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents',
+    'Layout', 'Widgets & data', 'Connections', 'Device', 'AI agents', 'System',
   ]);
-  await expect(page.locator('#nav .idx-group[data-area="layout"] a[data-slug]').first()).toHaveAttribute('href', /^#s\/system\//);
+  // the settings used most sit in Layout, under the editors, and nowhere else
+  await expect(page.locator('#nav .idx-group[data-area="layout"] a .nm')).toHaveText([
+    'Pages', 'Shortcuts', 'Rules', 'Weather', 'Calendars', 'Discord', 'Steam', 'OBS Studio', 'Night mode', 'Battery care',
+    'Kiosk', 'Phone bridge', 'AI quotas & CodexBar',
+  ]);
+  await expect(page.locator('#nav a[data-slug="night"]')).toHaveCount(1);
   await expect(generalCards(page)).toHaveCount(36);
   // One row per card in the DOM, and each row sits in the area its card declares.
-  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(9);
+  await expect(page.locator('#nav .idx-group[data-area="device"] a[data-slug]')).toHaveCount(5);
   await expect(page.locator('#nav a[data-slug="night"]')).toBeVisible();
 });
 
