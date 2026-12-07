@@ -491,6 +491,12 @@ nav a.on::before { color: var(--accent); }
 /* the column starts under the sticky header and ends at the window's bottom edge; --hdr-h is the header's measured
    height, so a taller header on a touch screen pushes the list down instead of covering it */
 #nav { position: sticky; top: var(--hdr-h, 61px); align-self: start; max-height: calc(100vh - var(--hdr-h, 61px) - 24px); overflow-y: auto; overscroll-behavior: contain; }
+/* only the content moves when the page scrolls: the column already sits where it sticks (no 24 px jump up on the
+   first scroll), and the window does not bounce, which dragged the header and the column along with it */
+@media (min-width: 801px) {
+  #nav { top: calc(var(--hdr-h, 61px) + 24px); max-height: calc(100vh - var(--hdr-h, 61px) - 48px); }
+}
+html, body { overscroll-behavior-y: none; }
 .idx-filter { position: relative; margin-bottom: 12px; }
 .idx-filter input { width: 100%; background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 7px 10px; padding-inline-start: 30px; font-size: 13px; }
 .idx-filter input:focus { border-color: var(--accent); }

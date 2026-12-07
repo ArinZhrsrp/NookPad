@@ -337,7 +337,8 @@ test('the column follows the header when the header grows', async ({ page }) => 
   await page.goto('/settings/#s/layout'); // the list's own scroll is not part of this: the column is at its top
   await expect.poll(() => page.evaluate(() => document.getElementById('hdr').offsetHeight)).toBeGreaterThan(61);
   const header = await page.evaluate(() => document.getElementById('hdr').offsetHeight);
-  await expect(page.locator('#nav'), 'the column starts under the header, whatever its height').toHaveCSS('top', `${header}px`);
+  // (24 px below it: where the column rests before any scroll, so it does not jump when the page scrolls)
+  await expect(page.locator('#nav'), 'the column starts under the header, whatever its height').toHaveCSS('top', `${header + 24}px`);
   await expect.poll(() => page.evaluate(() => Math.round(document.querySelector('.idx-filter input').getBoundingClientRect().top)))
     .toBeGreaterThanOrEqual(await page.evaluate(() => Math.round(document.getElementById('hdr').getBoundingClientRect().bottom) - 1));
 });
@@ -496,4 +497,16 @@ test('a reload starts in the look this browser saw last, before the settings arr
   });
   await page.reload();
   expect(await page.evaluate(() => window.__first)).toEqual({ back: true, accent: '#ff00aa' });
+});
+
+test('scrolling the settings moves only the content: the column and the header stay put', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 700 });
+  await page.goto('/settings/#pages');
+  const where = () => page.evaluate(() => [document.getElementById('nav').getBoundingClientRect().top, document.getElementById('hdr').getBoundingClientRect().top].map(Math.round));
+  const before = await where();
+  await page.mouse.move(800, 400);
+  await page.mouse.wheel(0, 600);
+  await expect.poll(() => page.evaluate(() => scrollY)).toBeGreaterThan(0);
+  expect(await where()).toEqual(before);
+  expect(await page.evaluate(() => getComputedStyle(document.documentElement).overscrollBehaviorY)).toBe('none');
 });
