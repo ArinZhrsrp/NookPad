@@ -2206,17 +2206,33 @@ export function updateDots() {
   $('dots').querySelectorAll('.dot').forEach((d, i) => d.classList.toggle('on', i === curPage));
   centreDot();
 }
-/** The page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. */
+/** The page bar is a carousel: the current page's button is kept in the middle of a bar that scrolls. The bottom (or
+ *  top) bar is a 3D wheel: each other page turns away and shrinks by how far it is from the current one. */
 function centreDot() {
   const bar = $('dots');
+  const dots = [...bar.querySelectorAll('.dot')];
+  const wheel = bar.classList.contains('pagebar') && !bar.classList.contains('pb-vertical');
+  if (!wheel) { dots.forEach((d) => { d.style.transform = d.style.opacity = d.style.zIndex = ''; }); bar.style.paddingLeft = bar.style.paddingRight = ''; }
   if (!bar.classList.contains('pagebar')) { bar.classList.remove('pb-scroll'); return; }
-  const v = bar.classList.contains('pb-vertical');
-  const over = v ? bar.scrollHeight > bar.clientHeight + 1 : bar.scrollWidth > bar.clientWidth + 1;
-  bar.classList.toggle('pb-scroll', over);
   const on = bar.querySelector('.dot.on');
-  if (!on || !over) return;
-  if (v) bar.scrollTo({ top: on.offsetTop - (bar.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
-  else bar.scrollTo({ left: on.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2, behavior: 'smooth' });
+  if (!on) return;
+  if (wheel) {
+    const cur = dots.indexOf(on);
+    dots.forEach((d, i) => {
+      const k = i - cur, a = Math.abs(k);
+      d.style.transform = k ? `perspective(300px) rotateY(${Math.sign(k) * Math.min(62, 30 + 14 * (a - 1))}deg) scale(${Math.max(0.55, 0.9 - 0.12 * a)})` : '';
+      d.style.opacity = k ? String(Math.max(0.2, 0.85 - 0.17 * a)) : '';
+      d.style.zIndex = String(20 - a);
+    });
+    // room on both sides, so the first and the last page can come to the middle too
+    const pad = Math.max(0, (bar.clientWidth - on.offsetWidth) / 2);
+    bar.style.paddingLeft = bar.style.paddingRight = pad + 'px';
+    bar.scrollTo({ left: on.offsetLeft - pad, behavior: 'smooth' });
+    return;
+  }
+  const over = bar.scrollHeight > bar.clientHeight + 1;
+  bar.classList.toggle('pb-scroll', over);
+  if (over) bar.scrollTo({ top: on.offsetTop - (bar.clientHeight - on.offsetHeight) / 2, behavior: 'smooth' });
 }
 
 export let snapTimer = 0;
