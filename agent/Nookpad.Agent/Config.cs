@@ -251,6 +251,8 @@ public sealed class WallpaperConfig
     public int Dim { get; set; } = 45;
     /// <summary>Blur in pixels (0–20); a little blur keeps a busy picture from competing with the widgets.</summary>
     public int Blur { get; set; }
+    /// <summary>How solid the Settings page's popups are over the wallpaper, in percent (50–100).</summary>
+    public int Popup { get; set; } = 96;
 }
 
 public sealed class DisplayConfig
@@ -1082,6 +1084,7 @@ public sealed partial class ConfigStore(string path)
         c.Display.Wallpaper ??= new();
         c.Display.Wallpaper.Dim = Math.Clamp(c.Display.Wallpaper.Dim, 0, 90);
         c.Display.Wallpaper.Blur = Math.Clamp(c.Display.Wallpaper.Blur, 0, 20);
+        c.Display.Wallpaper.Popup = Math.Clamp(c.Display.Wallpaper.Popup, 50, 100);
         c.Display.UnreachableNightDelayMin = Math.Clamp(c.Display.UnreachableNightDelayMin, 1, 30);
         // a language the panel does not have falls back to following the phone / browser. Matched case-insensitively
         // so "PT-br" still resolves, but stored in its canonical casing: i18n.js looks pt-BR up by exact code.

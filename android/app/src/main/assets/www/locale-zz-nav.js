@@ -95,7 +95,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Scan the second QR code to open Nookpad in Safari, then tap Share › Add to Home Screen.",
       "s.install.i.s5": "Open Nookpad from the Home Screen and type the six-digit code shown in the dialog.",
       "s.install.i.native": "There is also a native iPhone and iPad app, built with Xcode on a Mac:",
-      "s.install.i.off": "Turn on Wi-Fi & Tailscale below, click Save, then Restart to apply at the top."
+      "s.install.i.off": "Turn on Wi-Fi & Tailscale below, click Save, then Restart to apply at the top.",
+      "s.display.wallpaperPopup": "Popup opacity"
     }
   },
   "tr": {
@@ -186,7 +187,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Nookpad'i Safari'de açmak için ikinci QR kodunu tarayın, ardından Paylaş › Ana Ekrana Ekle'ye dokunun.",
       "s.install.i.s5": "Nookpad'i Ana Ekran'dan açın ve iletişim kutusunda gösterilen altı haneli kodu yazın.",
       "s.install.i.native": "Bir Mac'te Xcode ile derlenen yerel bir iPhone ve iPad uygulaması da var:",
-      "s.install.i.off": "Aşağıdan Wi-Fi & Tailscale’i açın, Kaydet’e, ardından üstteki Uygulamak için yeniden başlat’a tıklayın."
+      "s.install.i.off": "Aşağıdan Wi-Fi & Tailscale’i açın, Kaydet’e, ardından üstteki Uygulamak için yeniden başlat’a tıklayın.",
+      "s.display.wallpaperPopup": "Açılır pencere opaklığı"
     },
     "catalog": {
       "AI usage (small)": "Yapay zekâ kullanımı (küçük)",
@@ -319,7 +321,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Scanne den zweiten QR-Code, um Nookpad in Safari zu öffnen, und tippe dann auf Teilen › Zum Home-Bildschirm.",
       "s.install.i.s5": "Öffne Nookpad vom Home-Bildschirm aus und gib den sechsstelligen Code aus dem Dialog ein.",
       "s.install.i.native": "Es gibt auch eine native App für iPhone und iPad, gebaut mit Xcode auf einem Mac:",
-      "s.install.i.off": "Schalte unten WLAN & Tailscale ein, klicke auf Speichern und dann oben auf Neu starten."
+      "s.install.i.off": "Schalte unten WLAN & Tailscale ein, klicke auf Speichern und dann oben auf Neu starten.",
+      "s.display.wallpaperPopup": "Deckkraft der Pop-ups"
     },
     "catalog": {
       "AI usage (small)": "KI-Nutzung (klein)",
@@ -452,7 +455,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Scannez le second code QR pour ouvrir Nookpad dans Safari, puis touchez Partager › Sur l’écran d’accueil.",
       "s.install.i.s5": "Ouvrez Nookpad depuis l’écran d’accueil et tapez le code à six chiffres affiché dans la fenêtre.",
       "s.install.i.native": "Il existe aussi une app native pour iPhone et iPad, compilée avec Xcode sur un Mac :",
-      "s.install.i.off": "Activez Wi-Fi & Tailscale ci-dessous, cliquez sur Enregistrer, puis sur Redémarrer pour appliquer en haut."
+      "s.install.i.off": "Activez Wi-Fi & Tailscale ci-dessous, cliquez sur Enregistrer, puis sur Redémarrer pour appliquer en haut.",
+      "s.display.wallpaperPopup": "Opacité des fenêtres"
     },
     "catalog": {
       "AI usage (small)": "Utilisation IA (petit)",
@@ -585,7 +589,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Escanea el segundo código QR para abrir Nookpad en Safari y luego toca Compartir › Añadir a pantalla de inicio.",
       "s.install.i.s5": "Abre Nookpad desde la pantalla de inicio y escribe el código de seis dígitos que aparece en el cuadro de diálogo.",
       "s.install.i.native": "También hay una app nativa para iPhone y iPad, compilada con Xcode en un Mac:",
-      "s.install.i.off": "Activa Wi-Fi & Tailscale abajo, haz clic en Guardar y luego en Reiniciar para aplicar, arriba."
+      "s.install.i.off": "Activa Wi-Fi & Tailscale abajo, haz clic en Guardar y luego en Reiniciar para aplicar, arriba.",
+      "s.display.wallpaperPopup": "Opacidad de las ventanas emergentes"
     },
     "catalog": {
       "AI usage (small)": "Uso de IA (pequeño)",
@@ -718,7 +723,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Inquadra il secondo codice QR per aprire Nookpad in Safari, poi tocca Condividi › Aggiungi alla schermata Home.",
       "s.install.i.s5": "Apri Nookpad dalla schermata Home e digita il codice a sei cifre mostrato nella finestra.",
       "s.install.i.native": "Esiste anche un’app nativa per iPhone e iPad, compilata con Xcode su un Mac:",
-      "s.install.i.off": "Attiva Wi-Fi & Tailscale qui sotto, fai clic su Salva, poi su Riavvia per applicare in alto."
+      "s.install.i.off": "Attiva Wi-Fi & Tailscale qui sotto, fai clic su Salva, poi su Riavvia per applicare in alto.",
+      "s.display.wallpaperPopup": "Opacità dei popup"
     },
     "catalog": {
       "AI usage (small)": "Utilizzo IA (piccolo)",
@@ -851,7 +857,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Leia o segundo código QR para abrir o Nookpad no Safari e depois toque em Partilhar › Adicionar ao ecrã principal.",
       "s.install.i.s5": "Abra o Nookpad a partir do ecrã principal e escreva o código de seis dígitos mostrado na janela.",
       "s.install.i.native": "Também existe uma app nativa para iPhone e iPad, compilada com o Xcode num Mac:",
-      "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Guardar e depois em Reiniciar para aplicar, no topo."
+      "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Guardar e depois em Reiniciar para aplicar, no topo.",
+      "s.display.wallpaperPopup": "Opacidade das janelas"
     },
     "catalog": {
       "AI usage (small)": "Utilização de IA (pequeno)",
@@ -984,7 +991,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Escaneie o segundo QR code para abrir o Nookpad no Safari e depois toque em Compartilhar › Adicionar à Tela de Início.",
       "s.install.i.s5": "Abra o Nookpad pela Tela de Início e digite o código de seis dígitos mostrado na janela.",
       "s.install.i.native": "Também existe um app nativo para iPhone e iPad, compilado com o Xcode em um Mac:",
-      "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Salvar e depois em Reiniciar para aplicar, no topo."
+      "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Salvar e depois em Reiniciar para aplicar, no topo.",
+      "s.display.wallpaperPopup": "Opacidade dos pop-ups"
     },
     "catalog": {
       "AI usage (small)": "Uso de IA (pequeno)",
@@ -1117,7 +1125,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Scanează al doilea cod QR ca să deschizi Nookpad în Safari, apoi atinge Partajați › Adăugați pe ecranul principal.",
       "s.install.i.s5": "Deschide Nookpad de pe ecranul principal și tastează codul din șase cifre afișat în dialog.",
       "s.install.i.native": "Există și o aplicație nativă pentru iPhone și iPad, compilată cu Xcode pe un Mac:",
-      "s.install.i.off": "Activează Wi-Fi și Tailscale mai jos, apasă Salvează, apoi Repornește pentru a aplica, sus."
+      "s.install.i.off": "Activează Wi-Fi și Tailscale mai jos, apasă Salvează, apoi Repornește pentru a aplica, sus.",
+      "s.display.wallpaperPopup": "Opacitatea ferestrelor"
     },
     "catalog": {
       "AI usage (small)": "Utilizare AI (mic)",
@@ -1250,7 +1259,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Scan de tweede QR-code om Nookpad in Safari te openen en tik dan op Deel › Zet op beginscherm.",
       "s.install.i.s5": "Open Nookpad vanaf het beginscherm en typ de zescijferige code uit het venster.",
       "s.install.i.native": "Er is ook een native app voor iPhone en iPad, gebouwd met Xcode op een Mac:",
-      "s.install.i.off": "Zet hieronder Wi-Fi & Tailscale aan, klik op Opslaan en daarna bovenaan op Herstarten om toe te passen."
+      "s.install.i.off": "Zet hieronder Wi-Fi & Tailscale aan, klik op Opslaan en daarna bovenaan op Herstarten om toe te passen.",
+      "s.display.wallpaperPopup": "Dekking van pop-ups"
     },
     "catalog": {
       "AI usage (small)": "AI-gebruik (klein)",
@@ -1383,7 +1393,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Zeskanuj drugi kod QR, aby otworzyć Nookpad w Safari, a potem dotknij Udostępnij › Do ekranu początkowego.",
       "s.install.i.s5": "Otwórz Nookpad z ekranu początkowego i wpisz sześciocyfrowy kod widoczny w oknie.",
       "s.install.i.native": "Jest też natywna aplikacja na iPhone’a i iPada, budowana w Xcode na Macu:",
-      "s.install.i.off": "Włącz Wi-Fi & Tailscale poniżej, kliknij Zapisz, a potem u góry Uruchom ponownie, aby zastosować."
+      "s.install.i.off": "Włącz Wi-Fi & Tailscale poniżej, kliknij Zapisz, a potem u góry Uruchom ponownie, aby zastosować.",
+      "s.display.wallpaperPopup": "Krycie okienek"
     },
     "catalog": {
       "AI usage (small)": "Użycie AI (małe)",
@@ -1516,7 +1527,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Отсканируйте второй QR-код, чтобы открыть Nookpad в Safari, затем нажмите «Поделиться» › «На экран «Домой»».",
       "s.install.i.s5": "Откройте Nookpad с экрана «Домой» и введите шестизначный код, показанный в окне.",
       "s.install.i.native": "Есть и нативное приложение для iPhone и iPad, которое собирается в Xcode на Mac:",
-      "s.install.i.off": "Включите «Wi-Fi и Tailscale» ниже, нажмите «Сохранить», затем вверху «Перезапустить»."
+      "s.install.i.off": "Включите «Wi-Fi и Tailscale» ниже, нажмите «Сохранить», затем вверху «Перезапустить».",
+      "s.display.wallpaperPopup": "Непрозрачность окон"
     },
     "catalog": {
       "AI usage (small)": "Использование ИИ (мини)",
@@ -1649,7 +1661,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Σάρωσε τον δεύτερο κωδικό QR για να ανοίξεις το Nookpad στο Safari, μετά πάτα Κοινοποίηση › Προσθήκη στην οθόνη Αφετηρίας.",
       "s.install.i.s5": "Άνοιξε το Nookpad από την οθόνη Αφετηρίας και πληκτρολόγησε τον εξαψήφιο κωδικό που εμφανίζεται στο παράθυρο.",
       "s.install.i.native": "Υπάρχει επίσης εγγενής εφαρμογή για iPhone και iPad, που φτιάχνεται με το Xcode σε Mac:",
-      "s.install.i.off": "Ενεργοποιήστε το Wi-Fi & Tailscale παρακάτω, πατήστε Αποθήκευση και μετά Επανεκκίνηση για εφαρμογή, επάνω."
+      "s.install.i.off": "Ενεργοποιήστε το Wi-Fi & Tailscale παρακάτω, πατήστε Αποθήκευση και μετά Επανεκκίνηση για εφαρμογή, επάνω.",
+      "s.display.wallpaperPopup": "Αδιαφάνεια αναδυόμενων"
     },
     "catalog": {
       "AI usage (small)": "Χρήση AI (μικρό)",
@@ -1782,7 +1795,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Quét mã QR thứ hai để mở Nookpad trong Safari, rồi chạm Chia sẻ › Thêm vào MH chính.",
       "s.install.i.s5": "Mở Nookpad từ Màn hình chính và nhập mã sáu chữ số hiện trong hộp thoại.",
       "s.install.i.native": "Ngoài ra còn có ứng dụng iPhone và iPad gốc, được build bằng Xcode trên Mac:",
-      "s.install.i.off": "Bật Wi-Fi & Tailscale ở dưới, bấm Lưu, rồi bấm Khởi động lại để áp dụng ở phía trên."
+      "s.install.i.off": "Bật Wi-Fi & Tailscale ở dưới, bấm Lưu, rồi bấm Khởi động lại để áp dụng ở phía trên.",
+      "s.display.wallpaperPopup": "Độ mờ đục cửa sổ bật lên"
     },
     "catalog": {
       "AI usage (small)": "Mức dùng AI (nhỏ)",
@@ -1915,7 +1929,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "扫描第二个QR 码在 Safari 中打开 Nookpad，然后点按“共享” › “添加到主屏幕”。",
       "s.install.i.s5": "从主屏幕打开 Nookpad，输入对话框中显示的六位数代码。",
       "s.install.i.native": "另外还有原生 iPhone 和 iPad 应用，在 Mac 上用 Xcode 构建：",
-      "s.install.i.off": "请先在下方打开“Wi-Fi & Tailscale”，点击“保存”，再点击顶部的“重启以应用”。"
+      "s.install.i.off": "请先在下方打开“Wi-Fi & Tailscale”，点击“保存”，再点击顶部的“重启以应用”。",
+      "s.display.wallpaperPopup": "弹窗不透明度"
     },
     "catalog": {
       "AI usage (small)": "AI 用量（小）",
@@ -2049,7 +2064,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "2 つ目の QR コードを読み取って Safari で Nookpad を開き、「共有」›「ホーム画面に追加」をタップします。",
       "s.install.i.s5": "ホーム画面から Nookpad を開き、ダイアログに表示された 6 桁のコードを入力します。",
       "s.install.i.native": "Mac の Xcode でビルドする iPhone・iPad 用のネイティブアプリもあります：",
-      "s.install.i.off": "下で「Wi-Fi & Tailscale」をオンにして「保存」をクリックし、上部の「再起動して適用」をクリックしてください。"
+      "s.install.i.off": "下で「Wi-Fi & Tailscale」をオンにして「保存」をクリックし、上部の「再起動して適用」をクリックしてください。",
+      "s.display.wallpaperPopup": "ポップアップの不透明度"
     },
     "catalog": {
       "AI usage (small)": "AI 使用量（小）",
@@ -2183,7 +2199,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "두 번째 QR 코드를 스캔해 Safari에서 Nookpad를 연 다음 공유 › 홈 화면에 추가를 탭하세요.",
       "s.install.i.s5": "홈 화면에서 Nookpad를 열고 대화상자에 표시된 6자리 코드를 입력하세요.",
       "s.install.i.native": "Mac에서 Xcode로 빌드하는 iPhone 및 iPad용 네이티브 앱도 있습니다:",
-      "s.install.i.off": "아래에서 Wi-Fi & Tailscale을 켜고 저장을 클릭한 다음, 상단의 다시 시작하여 적용을 클릭하세요."
+      "s.install.i.off": "아래에서 Wi-Fi & Tailscale을 켜고 저장을 클릭한 다음, 상단의 다시 시작하여 적용을 클릭하세요.",
+      "s.display.wallpaperPopup": "팝업 불투명도"
     },
     "catalog": {
       "AI usage (small)": "AI 사용량(작게)",
@@ -2317,7 +2334,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Pindai kode QR kedua untuk membuka Nookpad di Safari, lalu ketuk Bagikan › Tambah ke Layar Utama.",
       "s.install.i.s5": "Buka Nookpad dari Layar Utama dan ketik kode enam digit yang ditampilkan di dialog.",
       "s.install.i.native": "Ada juga aplikasi iPhone dan iPad native, yang di-build dengan Xcode di Mac:",
-      "s.install.i.off": "Nyalakan Wi-Fi & Tailscale di bawah, klik Simpan, lalu Mulai ulang untuk menerapkan di bagian atas."
+      "s.install.i.off": "Nyalakan Wi-Fi & Tailscale di bawah, klik Simpan, lalu Mulai ulang untuk menerapkan di bagian atas.",
+      "s.display.wallpaperPopup": "Opasitas pop-up"
     },
     "catalog": {
       "AI usage (small)": "Penggunaan AI (kecil)",
@@ -2451,7 +2469,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "สแกนQR โค้ดที่สองเพื่อเปิด Nookpad ใน Safari แล้วแตะ แชร์ › เพิ่มไปยังหน้าจอโฮม",
       "s.install.i.s5": "เปิด Nookpad จากหน้าจอโฮม แล้วพิมพ์รหัสหกหลักที่แสดงในกล่องโต้ตอบ",
       "s.install.i.native": "นอกจากนี้ยังมีแอป iPhone และ iPad แบบเนทีฟ ที่บิลด์ด้วย Xcode บน Mac:",
-      "s.install.i.off": "เปิด Wi-Fi & Tailscale ด้านล่าง คลิกบันทึก แล้วคลิกรีสตาร์ทเพื่อใช้งานที่ด้านบน"
+      "s.install.i.off": "เปิด Wi-Fi & Tailscale ด้านล่าง คลิกบันทึก แล้วคลิกรีสตาร์ทเพื่อใช้งานที่ด้านบน",
+      "s.display.wallpaperPopup": "ความทึบของป๊อปอัป"
     },
     "catalog": {
       "AI usage (small)": "การใช้ AI (เล็ก)",
@@ -2585,7 +2604,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Відскануйте другий QR-код, щоб відкрити Nookpad у Safari, потім торкніться «Поділитися» › «На початковий екран».",
       "s.install.i.s5": "Відкрийте Nookpad з початкового екрана і введіть шестизначний код, показаний у вікні.",
       "s.install.i.native": "Є також нативний застосунок для iPhone і iPad, який збирається в Xcode на Mac:",
-      "s.install.i.off": "Увімкніть «Wi-Fi & Tailscale» нижче, натисніть «Зберегти», а потім угорі «Перезапустити»."
+      "s.install.i.off": "Увімкніть «Wi-Fi & Tailscale» нижче, натисніть «Зберегти», а потім угорі «Перезапустити».",
+      "s.display.wallpaperPopup": "Непрозорість вікон"
     },
     "catalog": {
       "AI usage (small)": "Використання ШІ (міні)",
@@ -2719,7 +2739,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Safari में Nookpad खोलने के लिए दूसरा QR कोड स्कैन करें, फिर शेयर करें › होम स्क्रीन में जोड़ें पर टैप करें।",
       "s.install.i.s5": "होम स्क्रीन से Nookpad खोलें और डायलॉग में दिखाया गया छह अंकों का कोड टाइप करें।",
       "s.install.i.native": "Mac पर Xcode से बनाया जाने वाला एक नेटिव iPhone और iPad ऐप भी है:",
-      "s.install.i.off": "नीचे Wi-Fi & Tailscale चालू करें, सहेजें पर क्लिक करें, फिर सबसे ऊपर लागू करने के लिए रीस्टार्ट करें पर क्लिक करें।"
+      "s.install.i.off": "नीचे Wi-Fi & Tailscale चालू करें, सहेजें पर क्लिक करें, फिर सबसे ऊपर लागू करने के लिए रीस्टार्ट करें पर क्लिक करें।",
+      "s.display.wallpaperPopup": "पॉपअप अपारदर्शिता"
     },
     "catalog": {
       "AI usage (small)": "AI उपयोग (छोटा)",
@@ -2852,7 +2873,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "Naskenujte druhý QR kód, abyste otevřeli Nookpad v Safari, a pak klepněte na Sdílet › Přidat na plochu.",
       "s.install.i.s5": "Otevřete Nookpad z plochy a napište šestimístný kód zobrazený v dialogu.",
       "s.install.i.native": "Existuje také nativní aplikace pro iPhone a iPad, sestavovaná v Xcode na Macu:",
-      "s.install.i.off": "Zapněte níže Wi-Fi & Tailscale, klikněte na Uložit a pak nahoře na Restartovat pro použití."
+      "s.install.i.off": "Zapněte níže Wi-Fi & Tailscale, klikněte na Uložit a pak nahoře na Restartovat pro použití.",
+      "s.display.wallpaperPopup": "Krytí vyskakovacích oken"
     },
     "catalog": {
       "AI usage (small)": "Využití AI (malé)",
@@ -2986,7 +3008,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "امسح رمز QR الثاني لفتح Nookpad في Safari، ثم اضغط «مشاركة» › «إضافة إلى الشاشة الرئيسية».",
       "s.install.i.s5": "افتح Nookpad من الشاشة الرئيسية واكتب الرمز المكوّن من ستة أرقام الظاهر في مربع الحوار.",
       "s.install.i.native": "يوجد أيضًا تطبيق أصلي لـ iPhone وiPad، يُبنى باستخدام Xcode على Mac:",
-      "s.install.i.off": "شغّل Wi-Fi & Tailscale أدناه، وانقر حفظ، ثم إعادة التشغيل للتطبيق في الأعلى."
+      "s.install.i.off": "شغّل Wi-Fi & Tailscale أدناه، وانقر حفظ، ثم إعادة التشغيل للتطبيق في الأعلى.",
+      "s.display.wallpaperPopup": "عتامة النوافذ المنبثقة"
     },
     "catalog": {
       "AI usage (small)": "استخدام الذكاء الاصطناعي (صغير)",
@@ -3119,7 +3142,8 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s4": "掃描第二個 QR 碼在 Safari 中開啟 Nookpad，然後點一下「分享」›「加入主畫面」。",
       "s.install.i.s5": "從主畫面開啟 Nookpad，輸入對話框中顯示的六位數代碼。",
       "s.install.i.native": "另外還有原生 iPhone 和 iPad App，在 Mac 上用 Xcode 建置：",
-      "s.install.i.off": "請先在下方開啟「Wi-Fi & Tailscale」，按一下「儲存」，再按一下頂端的「重新啟動以套用」。"
+      "s.install.i.off": "請先在下方開啟「Wi-Fi & Tailscale」，按一下「儲存」，再按一下頂端的「重新啟動以套用」。",
+      "s.display.wallpaperPopup": "彈出視窗不透明度"
     },
     "catalog": {
       "AI usage (small)": "AI 用量（小）",

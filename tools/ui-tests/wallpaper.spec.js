@@ -66,3 +66,17 @@ test('the settings live preview shows the wallpaper with the darkening being edi
   await page.locator('[data-bind="display.wallpaper.dim"]').dispatchEvent('input');
   await expect.poll(() => frame.locator('#wallpaper').evaluate((el) => el.style.getPropertyValue('--wp-dim'))).toBe('0.2');
 });
+
+test('Popup opacity sets how solid the Settings popups are over the wallpaper, and is saved', async ({ page }) => {
+  await page.goto('/settings/#general');
+  const slider = page.locator('#wallpaperPopup');
+  await expect(slider).toHaveValue('96');
+  await expect(page.locator('#wallpaperPopupValue')).toHaveText('96%');
+  await page.evaluate(() => applyDashLook('/panel/icon.png'));
+  await slider.fill('70');
+  await expect(page.locator('#wallpaperPopupValue')).toHaveText('70%');
+  await page.evaluate(() => { $('modalBody').replaceChildren(h('p', {}, 'x')); $('modal').hidden = false; });
+  await expect.poll(() => page.locator('.modal-box').evaluate((el) => getComputedStyle(el).backgroundColor)).toBe('rgba(30, 24, 50, 0.7)');
+  expect(await page.evaluate(() => cfg.display.wallpaper.popup)).toBe(70);
+  await expect(page.locator('#save')).toBeEnabled();
+});

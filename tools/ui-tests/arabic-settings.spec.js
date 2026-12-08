@@ -89,7 +89,7 @@ test('General keeps the pairing prerequisite and uses physical slider direction'
   await expect(page.locator('#nbv')).toHaveText('1%');
   await night.press('ArrowRight');
   await expect(page.locator('#nbv')).toHaveText('2%');
-  const appearance = page.locator('#appearanceSettings input[type="range"]').first();
+  const appearance = page.locator('#appearanceSettings input[type="range"]:not(#wallpaperPopup)').first();
   await expect(appearance).toHaveCSS('direction', 'ltr');
   await appearance.focus();
   await appearance.press('End');

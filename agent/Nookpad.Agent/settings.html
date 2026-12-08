@@ -46,7 +46,7 @@ body.wp { background: #141022; --bg: rgba(20, 15, 34, .6); --panel: rgba(34, 28,
 body.wp .card { backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
 /* a popup is read on its own, not with the page behind it: nearly solid, over a darker page */
 body.wp .modal { background: rgba(8, 6, 16, .6); }
-body.wp .modal-box { background: rgba(30, 24, 50, .96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+body.wp .modal-box { background: rgba(30, 24, 50, var(--wp-popup, .96)); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 body.wp header { background: rgba(20, 15, 34, .5); }
 body.wp nav a.on { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 body.wp input[type=range], body.wp input[type=checkbox], body.wp input[type=radio] { accent-color: var(--accent); }
@@ -60,6 +60,8 @@ body.wp input, body.wp select, body.wp textarea { background-color: rgba(10, 8, 
 .wp-num { display: inline-flex; align-items: center; gap: 8px; margin: 0; font-size: 13px; color: var(--muted); }
 .wp-num + .wp-num { margin-left: 8px; }
 .wp-num input { width: 72px; height: 36px; padding: 0 10px; }
+.wp-popup input[type=range] { width: 160px; padding: 0; }
+.wp-popup #wallpaperPopupValue { min-width: 3.5ch; }
 .profbar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 14px; }
 .profbar select { min-width: 160px; }
 .profbar .hint { flex-basis: 100%; margin: 0; }
@@ -984,6 +986,7 @@ try {
                 <label class="wp-num"><span data-i18n="s.display.wallpaperDim">Darken (%)</span><input type="number" min="0" max="90" data-bind="display.wallpaper.dim" data-type="int"></label>
                 <label class="wp-num"><span data-i18n="s.display.wallpaperBlur">Blur (px)</span><input type="number" min="0" max="20" data-bind="display.wallpaper.blur" data-type="int"></label>
               </div>
+              <label class="wp-num wp-popup"><span data-i18n="s.display.wallpaperPopup">Popup opacity</span><input type="range" min="50" max="100" step="1" id="wallpaperPopup" data-bind="display.wallpaper.popup" data-type="int"><span id="wallpaperPopupValue"></span></label>
             </div>
           </div>
           <span class="hint" data-i18n="s.display.wallpaperHint">A JPEG, PNG or WEBP picture (up to 4 MB) behind every page. It is saved at once; Darken and Blur are saved with the other settings.</span></div>
@@ -5158,6 +5161,7 @@ function bindForm() {
       setPath(cfg, p, val);
       if (p === 'libreHardwareMonitorPort') renderLhmSetup();
       $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
+      if (p === 'display.wallpaper.popup') renderPopupOpacity();
       if (p === 'charge.method') renderCharge();
       if (p === 'lan.enabled') renderLanStatus();
       if (p === 'bridge.notifications') renderBridge();
@@ -5175,6 +5179,13 @@ function bindForm() {
   renderClaudeAnswers();
   renderPhotoSource();
   $('nbv').textContent = Math.round(cfg.night.brightness * 100) + '%';
+  renderPopupOpacity();
+}
+// how solid the popups (dialogs) are over a wallpaper, 50-100 %; the plain page's popups are always solid
+function renderPopupOpacity() {
+  const pct = Math.min(100, Math.max(50, Math.round(+cfg.display?.wallpaper?.popup || 96)));
+  document.body.style.setProperty('--wp-popup', String(pct / 100));
+  $('wallpaperPopupValue').textContent = pct + '%';
 }
 
 function bindCodexBar() {
@@ -5336,7 +5347,7 @@ function fillDefaults() {
   cfg.libreHardwareMonitorPort ??= 8085;
   cfg.nvidiaSmi ??= true;
   cfg.batteries ??= { corsair: false };
-  cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: true, repo: 'ArinZhrsrp/NookPad' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, replyOnStop: false, watchWsl: false }; cfg.claude.extraCredentialDirs ??= []; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
+  cfg.pages = fitPages(cfg.pages); cfg.shortcuts ??= []; cfg.rules ??= []; cfg.display ??= {}; cfg.display.wallpaper ??= { dim: 45, blur: 0 }; cfg.display.wallpaper.popup ??= 96; cfg.night = { enabled: true, start: '00:30', end: '07:30', brightness: 0.02, ...cfg.night }; cfg.weather ??= {}; cfg.weather.unit ??= 'celsius'; cfg.weather.model ??= ''; cfg.photos ??= { source: 'folder', folder: '', subfolders: true, immichUrl: '', immichKey: '', immichAlbum: '', immichAlbumName: '' }; cfg.lan ??= { enabled: false, port: 8766 }; cfg.updates ??= { auto: true, repo: 'ArinZhrsrp/NookPad' }; cfg.claude ??= { phoneApprovals: true, timeoutSec: 90, onlyWhenAway: false, shareSessionTitles: false, shareConversation: false, replyOnStop: false, watchWsl: false }; cfg.claude.extraCredentialDirs ??= []; cfg.opencode ??= { phoneApprovals: false, timeoutSec: 90, onlyWhenAway: false, alwaysCountdownSec: 10, watchWsl: false, shareSessionTitles: false, sessions: false };
   cfg.codexBar ??= { providers: ['claude', 'codex', 'antigravity', 'grok'], rotate: true, pageSize: 2, rotateInterval: 8 };
   for (const [k, v] of Object.entries({ language: 'auto', hour12: false, idleReturnSec: 90, switchCountdownSec: 3, touchGraceSec: 20, minDwellSec: 15, holdMaxMin: 30, keepAwake: true, openOnConnect: true,
     showSeconds: true, weekStart: 'monday', vibrate: true, finishToast: true, finishSound: false, approvalSound: false, finishSoundVolume: 70, volumeKeys: true, artTint: true, nightWhenUnreachable: false, unreachableNightDelayMin: 5, proximityWake: true, orientation: 'landscape', tabletRows: false, theme: 'default', accent: '#2dd4bf' })) cfg.display[k] ??= v;
