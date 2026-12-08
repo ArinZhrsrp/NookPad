@@ -3062,7 +3062,43 @@ window.onAndroidBack = () => {
   else if (curPage !== homeIndex()) goPage(homeIndex(), true);
   else openOverview();
 };
-window.addEventListener('resize', () => { buildLayout(); goPage(curPage, true); fitPageBar(); });
+window.addEventListener('resize', () => { buildLayout(); goPage(curPage, true); fitPageBar(); renderRotateHint(); });
+
+// The web app on an iPhone or iPad cannot hold the screen sideways (Safari has no orientation lock, unlike the Android
+// app): while the panel is set to landscape and the device stands upright, a note asks to turn it, with a way to keep it
+// upright on this device instead.
+export function renderRotateHint() {
+  if (!WEB_APP) return;
+  const d = cfg.display || {};
+  const landscape = !['portrait', 'auto'].includes(d.orientation);
+  let keepUpright = false;
+  try { keepUpright = localStorage.getItem('nookpad.webUpright') === '1'; } catch (_) {}
+  let el = document.getElementById('rotateHint');
+  if (!(landscape && isPortrait() && !keepUpright)) { if (el) el.hidden = true; return; }
+  if (!el) {
+    el = document.createElement('div');
+    el.id = 'rotateHint';
+    el.setAttribute('role', 'dialog');
+    el.setAttribute('aria-modal', 'true');
+    document.body.append(el);
+  }
+  const btn = document.createElement('button');
+  btn.className = 'rotate-hint-btn';
+  btn.textContent = t('panel.rotate.upright');
+  btn.onclick = () => { try { localStorage.setItem('nookpad.webUpright', '1'); } catch (_) {} el.hidden = true; };
+  const card = document.createElement('div');
+  card.className = 'rotate-hint-card';
+  const ic = document.createElement('div');
+  ic.className = 'rotate-hint-icon';
+  ic.setAttribute('aria-hidden', 'true');
+  const title = document.createElement('h2');
+  title.textContent = t('panel.rotate.title');
+  const body = document.createElement('p');
+  body.textContent = t('panel.rotate.body');
+  card.append(ic, title, body, btn);
+  el.replaceChildren(card);
+  el.hidden = false;
+}
 
 let lastMoveTouch = 0;
 function noteMove() {
@@ -3410,6 +3446,7 @@ export function applyDisplay() {
   artTint = d.artTint !== false;
   if (before !== DEFAULT_AMBIENT || !artTint) setAmbient(artTint ? currentArtColor : null);
   applyWallpaper(d.wallpaper);
+  renderRotateHint();
   if (langChanged) { buildLayout(); renderApproval(); }
   renderRulesBtn();
   if (PREVIEW || !bridge) return;

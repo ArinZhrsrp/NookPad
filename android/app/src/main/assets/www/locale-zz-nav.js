@@ -96,7 +96,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Open Nookpad from the Home Screen and type the six-digit code shown in the dialog.",
       "s.install.i.native": "There is also a native iPhone and iPad app, built with Xcode on a Mac:",
       "s.install.i.off": "Turn on Wi-Fi & Tailscale below, click Save, then Restart to apply at the top.",
-      "s.display.wallpaperPopup": "Popup opacity"
+      "s.display.wallpaperPopup": "Popup opacity",
+      "panel.rotate.title": "Turn your phone sideways",
+      "panel.rotate.body": "Nookpad is laid out for landscape. If the screen doesn't turn, switch off Portrait Orientation Lock in Control Center.",
+      "panel.rotate.upright": "Use it upright"
     }
   },
   "tr": {
@@ -188,7 +191,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Nookpad'i Ana Ekran'dan açın ve iletişim kutusunda gösterilen altı haneli kodu yazın.",
       "s.install.i.native": "Bir Mac'te Xcode ile derlenen yerel bir iPhone ve iPad uygulaması da var:",
       "s.install.i.off": "Aşağıdan Wi-Fi & Tailscale’i açın, Kaydet’e, ardından üstteki Uygulamak için yeniden başlat’a tıklayın.",
-      "s.display.wallpaperPopup": "Açılır pencere opaklığı"
+      "s.display.wallpaperPopup": "Açılır pencere opaklığı",
+      "panel.rotate.title": "Telefonu yan çevirin",
+      "panel.rotate.body": "Nookpad yatay kullanım için düzenlendi. Ekran dönmüyorsa Denetim Merkezi'nde Dikey Yön Kilidi'ni kapatın.",
+      "panel.rotate.upright": "Dikey kullan"
     },
     "catalog": {
       "AI usage (small)": "Yapay zekâ kullanımı (küçük)",
@@ -322,7 +328,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Öffne Nookpad vom Home-Bildschirm aus und gib den sechsstelligen Code aus dem Dialog ein.",
       "s.install.i.native": "Es gibt auch eine native App für iPhone und iPad, gebaut mit Xcode auf einem Mac:",
       "s.install.i.off": "Schalte unten WLAN & Tailscale ein, klicke auf Speichern und dann oben auf Neu starten.",
-      "s.display.wallpaperPopup": "Deckkraft der Pop-ups"
+      "s.display.wallpaperPopup": "Deckkraft der Pop-ups",
+      "panel.rotate.title": "Drehe dein Telefon ins Querformat",
+      "panel.rotate.body": "Nookpad ist fürs Querformat angelegt. Dreht sich der Bildschirm nicht, schalte im Kontrollzentrum die Ausrichtungssperre aus.",
+      "panel.rotate.upright": "Hochkant verwenden"
     },
     "catalog": {
       "AI usage (small)": "KI-Nutzung (klein)",
@@ -456,7 +465,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Ouvrez Nookpad depuis l’écran d’accueil et tapez le code à six chiffres affiché dans la fenêtre.",
       "s.install.i.native": "Il existe aussi une app native pour iPhone et iPad, compilée avec Xcode sur un Mac :",
       "s.install.i.off": "Activez Wi-Fi & Tailscale ci-dessous, cliquez sur Enregistrer, puis sur Redémarrer pour appliquer en haut.",
-      "s.display.wallpaperPopup": "Opacité des fenêtres"
+      "s.display.wallpaperPopup": "Opacité des fenêtres",
+      "panel.rotate.title": "Tournez votre téléphone",
+      "panel.rotate.body": "Nookpad est conçu pour le format paysage. Si l'écran ne pivote pas, désactivez le verrouillage de l'orientation dans le Centre de contrôle.",
+      "panel.rotate.upright": "Garder à la verticale"
     },
     "catalog": {
       "AI usage (small)": "Utilisation IA (petit)",
@@ -590,7 +602,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Abre Nookpad desde la pantalla de inicio y escribe el código de seis dígitos que aparece en el cuadro de diálogo.",
       "s.install.i.native": "También hay una app nativa para iPhone y iPad, compilada con Xcode en un Mac:",
       "s.install.i.off": "Activa Wi-Fi & Tailscale abajo, haz clic en Guardar y luego en Reiniciar para aplicar, arriba.",
-      "s.display.wallpaperPopup": "Opacidad de las ventanas emergentes"
+      "s.display.wallpaperPopup": "Opacidad de las ventanas emergentes",
+      "panel.rotate.title": "Gira el teléfono",
+      "panel.rotate.body": "Nookpad está pensado para horizontal. Si la pantalla no gira, desactiva el bloqueo de orientación vertical en el Centro de control.",
+      "panel.rotate.upright": "Usar en vertical"
     },
     "catalog": {
       "AI usage (small)": "Uso de IA (pequeño)",
@@ -724,7 +739,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Apri Nookpad dalla schermata Home e digita il codice a sei cifre mostrato nella finestra.",
       "s.install.i.native": "Esiste anche un’app nativa per iPhone e iPad, compilata con Xcode su un Mac:",
       "s.install.i.off": "Attiva Wi-Fi & Tailscale qui sotto, fai clic su Salva, poi su Riavvia per applicare in alto.",
-      "s.display.wallpaperPopup": "Opacità dei popup"
+      "s.display.wallpaperPopup": "Opacità dei popup",
+      "panel.rotate.title": "Ruota il telefono",
+      "panel.rotate.body": "Nookpad è pensato per l'orientamento orizzontale. Se lo schermo non ruota, disattiva il blocco orientamento verticale nel Centro di Controllo.",
+      "panel.rotate.upright": "Usa in verticale"
     },
     "catalog": {
       "AI usage (small)": "Utilizzo IA (piccolo)",
@@ -858,7 +876,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Abra o Nookpad a partir do ecrã principal e escreva o código de seis dígitos mostrado na janela.",
       "s.install.i.native": "Também existe uma app nativa para iPhone e iPad, compilada com o Xcode num Mac:",
       "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Guardar e depois em Reiniciar para aplicar, no topo.",
-      "s.display.wallpaperPopup": "Opacidade das janelas"
+      "s.display.wallpaperPopup": "Opacidade das janelas",
+      "panel.rotate.title": "Rode o telemóvel",
+      "panel.rotate.body": "O Nookpad foi pensado para a horizontal. Se o ecrã não rodar, desative o bloqueio de orientação vertical na Central de controlo.",
+      "panel.rotate.upright": "Usar na vertical"
     },
     "catalog": {
       "AI usage (small)": "Utilização de IA (pequeno)",
@@ -992,7 +1013,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Abra o Nookpad pela Tela de Início e digite o código de seis dígitos mostrado na janela.",
       "s.install.i.native": "Também existe um app nativo para iPhone e iPad, compilado com o Xcode em um Mac:",
       "s.install.i.off": "Ative Wi-Fi & Tailscale abaixo, clique em Salvar e depois em Reiniciar para aplicar, no topo.",
-      "s.display.wallpaperPopup": "Opacidade dos pop-ups"
+      "s.display.wallpaperPopup": "Opacidade dos pop-ups",
+      "panel.rotate.title": "Gire o celular",
+      "panel.rotate.body": "O Nookpad foi pensado para a horizontal. Se a tela não girar, desative o bloqueio de orientação retrato na Central de Controle.",
+      "panel.rotate.upright": "Usar na vertical"
     },
     "catalog": {
       "AI usage (small)": "Uso de IA (pequeno)",
@@ -1126,7 +1150,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Deschide Nookpad de pe ecranul principal și tastează codul din șase cifre afișat în dialog.",
       "s.install.i.native": "Există și o aplicație nativă pentru iPhone și iPad, compilată cu Xcode pe un Mac:",
       "s.install.i.off": "Activează Wi-Fi și Tailscale mai jos, apasă Salvează, apoi Repornește pentru a aplica, sus.",
-      "s.display.wallpaperPopup": "Opacitatea ferestrelor"
+      "s.display.wallpaperPopup": "Opacitatea ferestrelor",
+      "panel.rotate.title": "Rotește telefonul",
+      "panel.rotate.body": "Nookpad este gândit pentru orientarea peisaj. Dacă ecranul nu se rotește, dezactivează blocarea orientării portret din Centrul de control.",
+      "panel.rotate.upright": "Folosește vertical"
     },
     "catalog": {
       "AI usage (small)": "Utilizare AI (mic)",
@@ -1260,7 +1287,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Open Nookpad vanaf het beginscherm en typ de zescijferige code uit het venster.",
       "s.install.i.native": "Er is ook een native app voor iPhone en iPad, gebouwd met Xcode op een Mac:",
       "s.install.i.off": "Zet hieronder Wi-Fi & Tailscale aan, klik op Opslaan en daarna bovenaan op Herstarten om toe te passen.",
-      "s.display.wallpaperPopup": "Dekking van pop-ups"
+      "s.display.wallpaperPopup": "Dekking van pop-ups",
+      "panel.rotate.title": "Draai je telefoon op zijn kant",
+      "panel.rotate.body": "Nookpad is ingedeeld voor liggend gebruik. Draait het scherm niet, zet dan de staande-weergavevergrendeling uit in het bedieningspaneel.",
+      "panel.rotate.upright": "Staand gebruiken"
     },
     "catalog": {
       "AI usage (small)": "AI-gebruik (klein)",
@@ -1394,7 +1424,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Otwórz Nookpad z ekranu początkowego i wpisz sześciocyfrowy kod widoczny w oknie.",
       "s.install.i.native": "Jest też natywna aplikacja na iPhone’a i iPada, budowana w Xcode na Macu:",
       "s.install.i.off": "Włącz Wi-Fi & Tailscale poniżej, kliknij Zapisz, a potem u góry Uruchom ponownie, aby zastosować.",
-      "s.display.wallpaperPopup": "Krycie okienek"
+      "s.display.wallpaperPopup": "Krycie okienek",
+      "panel.rotate.title": "Obróć telefon poziomo",
+      "panel.rotate.body": "Nookpad jest ułożony poziomo. Jeśli ekran się nie obraca, wyłącz blokadę orientacji pionowej w Centrum sterowania.",
+      "panel.rotate.upright": "Używaj pionowo"
     },
     "catalog": {
       "AI usage (small)": "Użycie AI (małe)",
@@ -1528,7 +1561,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Откройте Nookpad с экрана «Домой» и введите шестизначный код, показанный в окне.",
       "s.install.i.native": "Есть и нативное приложение для iPhone и iPad, которое собирается в Xcode на Mac:",
       "s.install.i.off": "Включите «Wi-Fi и Tailscale» ниже, нажмите «Сохранить», затем вверху «Перезапустить».",
-      "s.display.wallpaperPopup": "Непрозрачность окон"
+      "s.display.wallpaperPopup": "Непрозрачность окон",
+      "panel.rotate.title": "Поверните телефон горизонтально",
+      "panel.rotate.body": "Nookpad рассчитан на горизонтальный экран. Если экран не поворачивается, выключите блокировку книжной ориентации в Пункте управления.",
+      "panel.rotate.upright": "Оставить вертикально"
     },
     "catalog": {
       "AI usage (small)": "Использование ИИ (мини)",
@@ -1662,7 +1698,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Άνοιξε το Nookpad από την οθόνη Αφετηρίας και πληκτρολόγησε τον εξαψήφιο κωδικό που εμφανίζεται στο παράθυρο.",
       "s.install.i.native": "Υπάρχει επίσης εγγενής εφαρμογή για iPhone και iPad, που φτιάχνεται με το Xcode σε Mac:",
       "s.install.i.off": "Ενεργοποιήστε το Wi-Fi & Tailscale παρακάτω, πατήστε Αποθήκευση και μετά Επανεκκίνηση για εφαρμογή, επάνω.",
-      "s.display.wallpaperPopup": "Αδιαφάνεια αναδυόμενων"
+      "s.display.wallpaperPopup": "Αδιαφάνεια αναδυόμενων",
+      "panel.rotate.title": "Γυρίστε το τηλέφωνο οριζόντια",
+      "panel.rotate.body": "Το Nookpad είναι σχεδιασμένο για οριζόντια προβολή. Αν η οθόνη δεν περιστρέφεται, απενεργοποιήστε το κλείδωμα κατακόρυφου προσανατολισμού στο Κέντρο ελέγχου.",
+      "panel.rotate.upright": "Χρήση κατακόρυφα"
     },
     "catalog": {
       "AI usage (small)": "Χρήση AI (μικρό)",
@@ -1796,7 +1835,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Mở Nookpad từ Màn hình chính và nhập mã sáu chữ số hiện trong hộp thoại.",
       "s.install.i.native": "Ngoài ra còn có ứng dụng iPhone và iPad gốc, được build bằng Xcode trên Mac:",
       "s.install.i.off": "Bật Wi-Fi & Tailscale ở dưới, bấm Lưu, rồi bấm Khởi động lại để áp dụng ở phía trên.",
-      "s.display.wallpaperPopup": "Độ mờ đục cửa sổ bật lên"
+      "s.display.wallpaperPopup": "Độ mờ đục cửa sổ bật lên",
+      "panel.rotate.title": "Xoay ngang điện thoại",
+      "panel.rotate.body": "Nookpad được bố trí cho màn hình ngang. Nếu màn hình không xoay, hãy tắt Khóa hướng dọc trong Trung tâm điều khiển.",
+      "panel.rotate.upright": "Dùng màn hình dọc"
     },
     "catalog": {
       "AI usage (small)": "Mức dùng AI (nhỏ)",
@@ -1930,7 +1972,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "从主屏幕打开 Nookpad，输入对话框中显示的六位数代码。",
       "s.install.i.native": "另外还有原生 iPhone 和 iPad 应用，在 Mac 上用 Xcode 构建：",
       "s.install.i.off": "请先在下方打开“Wi-Fi & Tailscale”，点击“保存”，再点击顶部的“重启以应用”。",
-      "s.display.wallpaperPopup": "弹窗不透明度"
+      "s.display.wallpaperPopup": "弹窗不透明度",
+      "panel.rotate.title": "请将手机横过来",
+      "panel.rotate.body": "Nookpad 按横屏布局。如果屏幕不旋转，请在控制中心关闭竖排方向锁定。",
+      "panel.rotate.upright": "竖屏使用"
     },
     "catalog": {
       "AI usage (small)": "AI 用量（小）",
@@ -2065,7 +2110,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "ホーム画面から Nookpad を開き、ダイアログに表示された 6 桁のコードを入力します。",
       "s.install.i.native": "Mac の Xcode でビルドする iPhone・iPad 用のネイティブアプリもあります：",
       "s.install.i.off": "下で「Wi-Fi & Tailscale」をオンにして「保存」をクリックし、上部の「再起動して適用」をクリックしてください。",
-      "s.display.wallpaperPopup": "ポップアップの不透明度"
+      "s.display.wallpaperPopup": "ポップアップの不透明度",
+      "panel.rotate.title": "スマートフォンを横向きにしてください",
+      "panel.rotate.body": "Nookpad は横向き用のレイアウトです。画面が回転しない場合は、コントロールセンターで画面縦向きのロックをオフにしてください。",
+      "panel.rotate.upright": "縦向きで使う"
     },
     "catalog": {
       "AI usage (small)": "AI 使用量（小）",
@@ -2200,7 +2248,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "홈 화면에서 Nookpad를 열고 대화상자에 표시된 6자리 코드를 입력하세요.",
       "s.install.i.native": "Mac에서 Xcode로 빌드하는 iPhone 및 iPad용 네이티브 앱도 있습니다:",
       "s.install.i.off": "아래에서 Wi-Fi & Tailscale을 켜고 저장을 클릭한 다음, 상단의 다시 시작하여 적용을 클릭하세요.",
-      "s.display.wallpaperPopup": "팝업 불투명도"
+      "s.display.wallpaperPopup": "팝업 불투명도",
+      "panel.rotate.title": "휴대폰을 가로로 돌려 주세요",
+      "panel.rotate.body": "Nookpad는 가로 화면에 맞춰져 있습니다. 화면이 돌아가지 않으면 제어 센터에서 세로 화면 방향 고정을 끄세요.",
+      "panel.rotate.upright": "세로로 사용"
     },
     "catalog": {
       "AI usage (small)": "AI 사용량(작게)",
@@ -2335,7 +2386,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Buka Nookpad dari Layar Utama dan ketik kode enam digit yang ditampilkan di dialog.",
       "s.install.i.native": "Ada juga aplikasi iPhone dan iPad native, yang di-build dengan Xcode di Mac:",
       "s.install.i.off": "Nyalakan Wi-Fi & Tailscale di bawah, klik Simpan, lalu Mulai ulang untuk menerapkan di bagian atas.",
-      "s.display.wallpaperPopup": "Opasitas pop-up"
+      "s.display.wallpaperPopup": "Opasitas pop-up",
+      "panel.rotate.title": "Putar ponsel ke samping",
+      "panel.rotate.body": "Nookpad dirancang untuk mode lanskap. Jika layar tidak berputar, matikan Kunci Orientasi Potret di Pusat Kontrol.",
+      "panel.rotate.upright": "Gunakan tegak"
     },
     "catalog": {
       "AI usage (small)": "Penggunaan AI (kecil)",
@@ -2470,7 +2524,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "เปิด Nookpad จากหน้าจอโฮม แล้วพิมพ์รหัสหกหลักที่แสดงในกล่องโต้ตอบ",
       "s.install.i.native": "นอกจากนี้ยังมีแอป iPhone และ iPad แบบเนทีฟ ที่บิลด์ด้วย Xcode บน Mac:",
       "s.install.i.off": "เปิด Wi-Fi & Tailscale ด้านล่าง คลิกบันทึก แล้วคลิกรีสตาร์ทเพื่อใช้งานที่ด้านบน",
-      "s.display.wallpaperPopup": "ความทึบของป๊อปอัป"
+      "s.display.wallpaperPopup": "ความทึบของป๊อปอัป",
+      "panel.rotate.title": "หมุนโทรศัพท์เป็นแนวนอน",
+      "panel.rotate.body": "Nookpad จัดวางสำหรับแนวนอน หากหน้าจอไม่หมุน ให้ปิดการล็อคการวางแนวตั้งในศูนย์ควบคุม",
+      "panel.rotate.upright": "ใช้แนวตั้ง"
     },
     "catalog": {
       "AI usage (small)": "การใช้ AI (เล็ก)",
@@ -2605,7 +2662,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Відкрийте Nookpad з початкового екрана і введіть шестизначний код, показаний у вікні.",
       "s.install.i.native": "Є також нативний застосунок для iPhone і iPad, який збирається в Xcode на Mac:",
       "s.install.i.off": "Увімкніть «Wi-Fi & Tailscale» нижче, натисніть «Зберегти», а потім угорі «Перезапустити».",
-      "s.display.wallpaperPopup": "Непрозорість вікон"
+      "s.display.wallpaperPopup": "Непрозорість вікон",
+      "panel.rotate.title": "Поверніть телефон горизонтально",
+      "panel.rotate.body": "Nookpad розрахований на горизонтальний екран. Якщо екран не повертається, вимкніть блокування книжкової орієнтації в Пункті керування.",
+      "panel.rotate.upright": "Залишити вертикально"
     },
     "catalog": {
       "AI usage (small)": "Використання ШІ (міні)",
@@ -2740,7 +2800,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "होम स्क्रीन से Nookpad खोलें और डायलॉग में दिखाया गया छह अंकों का कोड टाइप करें।",
       "s.install.i.native": "Mac पर Xcode से बनाया जाने वाला एक नेटिव iPhone और iPad ऐप भी है:",
       "s.install.i.off": "नीचे Wi-Fi & Tailscale चालू करें, सहेजें पर क्लिक करें, फिर सबसे ऊपर लागू करने के लिए रीस्टार्ट करें पर क्लिक करें।",
-      "s.display.wallpaperPopup": "पॉपअप अपारदर्शिता"
+      "s.display.wallpaperPopup": "पॉपअप अपारदर्शिता",
+      "panel.rotate.title": "फ़ोन को आड़ा घुमाएँ",
+      "panel.rotate.body": "Nookpad लैंडस्केप के लिए बना है। अगर स्क्रीन नहीं घूमती, तो कंट्रोल सेंटर में पोर्ट्रेट ओरिएंटेशन लॉक बंद करें।",
+      "panel.rotate.upright": "सीधा इस्तेमाल करें"
     },
     "catalog": {
       "AI usage (small)": "AI उपयोग (छोटा)",
@@ -2874,7 +2937,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "Otevřete Nookpad z plochy a napište šestimístný kód zobrazený v dialogu.",
       "s.install.i.native": "Existuje také nativní aplikace pro iPhone a iPad, sestavovaná v Xcode na Macu:",
       "s.install.i.off": "Zapněte níže Wi-Fi & Tailscale, klikněte na Uložit a pak nahoře na Restartovat pro použití.",
-      "s.display.wallpaperPopup": "Krytí vyskakovacích oken"
+      "s.display.wallpaperPopup": "Krytí vyskakovacích oken",
+      "panel.rotate.title": "Otočte telefon na šířku",
+      "panel.rotate.body": "Nookpad je rozvržený na šířku. Pokud se obrazovka neotáčí, vypněte v Ovládacím centru zámek orientace na výšku.",
+      "panel.rotate.upright": "Používat na výšku"
     },
     "catalog": {
       "AI usage (small)": "Využití AI (malé)",
@@ -3009,7 +3075,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "افتح Nookpad من الشاشة الرئيسية واكتب الرمز المكوّن من ستة أرقام الظاهر في مربع الحوار.",
       "s.install.i.native": "يوجد أيضًا تطبيق أصلي لـ iPhone وiPad، يُبنى باستخدام Xcode على Mac:",
       "s.install.i.off": "شغّل Wi-Fi & Tailscale أدناه، وانقر حفظ، ثم إعادة التشغيل للتطبيق في الأعلى.",
-      "s.display.wallpaperPopup": "عتامة النوافذ المنبثقة"
+      "s.display.wallpaperPopup": "عتامة النوافذ المنبثقة",
+      "panel.rotate.title": "أدر هاتفك أفقيًا",
+      "panel.rotate.body": "تم تصميم Nookpad للوضع الأفقي. إذا لم تدُر الشاشة، أوقف قفل الاتجاه الرأسي من مركز التحكم.",
+      "panel.rotate.upright": "استخدمه عموديًا"
     },
     "catalog": {
       "AI usage (small)": "استخدام الذكاء الاصطناعي (صغير)",
@@ -3143,7 +3212,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "s.install.i.s5": "從主畫面開啟 Nookpad，輸入對話框中顯示的六位數代碼。",
       "s.install.i.native": "另外還有原生 iPhone 和 iPad App，在 Mac 上用 Xcode 建置：",
       "s.install.i.off": "請先在下方開啟「Wi-Fi & Tailscale」，按一下「儲存」，再按一下頂端的「重新啟動以套用」。",
-      "s.display.wallpaperPopup": "彈出視窗不透明度"
+      "s.display.wallpaperPopup": "彈出視窗不透明度",
+      "panel.rotate.title": "請將手機橫過來",
+      "panel.rotate.body": "Nookpad 以橫向版面設計。如果螢幕沒有旋轉，請在控制中心關閉直向鎖定。",
+      "panel.rotate.upright": "直向使用"
     },
     "catalog": {
       "AI usage (small)": "AI 用量（小）",

@@ -4,6 +4,10 @@
 
 ## 0.10.8 — 2026-12-08
 
+- iPhone and iPad web app: Safari cannot hold the screen sideways, so while the panel is set to landscape (the
+  default) and the phone stands upright, a note asks to turn it (and to switch off Portrait Orientation Lock if it does
+  not turn), with **Use it upright** to keep it upright on that device. The black band iOS 26 leaves under a Home Screen
+  web app is filled, and the wallpaper reaches the bottom edge.
 - **Backups of the settings and profiles**: `backups/<date>-<time>/`, next to `config.json`, gets a copy of
   `config.json` and `page-profiles/*.json` each time the agent starts (also right after an update) and before a save,
   at most every 10 minutes; the newest 40 are kept. See the guide for how to go back to one.
