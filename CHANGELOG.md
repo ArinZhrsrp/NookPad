@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.10.9 — 2026-12-08
+
 - **The panel is landscape only** on phones and tablets: the Android app, the iPhone and iPad app and the web app open
   sideways and stay there, whatever the Orientation setting said before; the setting is gone from Settings. The iPhone
   and iPad web app opens in a landscape frame that turns with the phone, so it is landscape even upright and with

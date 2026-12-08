@@ -38,8 +38,7 @@ The widget needs Android 7 or later on the phone. On Android 5 and 6 it says so 
 5. **The widget, and a sign-in on the phone once:** add the **Home Assistant dashboard** widget to a page and pick
    the dashboard in its settings. The phone shows Home Assistant's sign-in page in the widget; sign in there once, and
    Home Assistant keeps the phone signed in. Best with a Home Assistant user of its own for the panel, without
-   administrator rights (Home Assistant: **Settings › People › Add person**, allow it to sign in). Typing is easier
-   in portrait: switch **Settings › Screen › Orientation** for the sign-in and back afterwards.
+   administrator rights (Home Assistant: **Settings › People › Add person**, allow it to sign in).
 
 ## The widget's settings
 
