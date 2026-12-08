@@ -44,6 +44,9 @@ header .ver { color: var(--muted); font-size: 12px; }
 body.wp { background: #141022; --bg: rgba(20, 15, 34, .6); --panel: rgba(34, 28, 56, .58); --panel-2: rgba(255, 255, 255, .07);
   --line: rgba(255, 255, 255, .14); --text: #f2eef9; --muted: #b3acc8; --accent-ink: #26101c; --shadow: 0 10px 30px rgba(0, 0, 0, .22); color-scheme: dark; }
 body.wp .card { backdrop-filter: blur(16px) saturate(1.2); -webkit-backdrop-filter: blur(16px) saturate(1.2); }
+/* a popup is read on its own, not with the page behind it: nearly solid, over a darker page */
+body.wp .modal { background: rgba(8, 6, 16, .6); }
+body.wp .modal-box { background: rgba(30, 24, 50, .96); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
 body.wp header { background: rgba(20, 15, 34, .5); }
 body.wp nav a.on { background: color-mix(in srgb, var(--accent) 18%, transparent); border-color: color-mix(in srgb, var(--accent) 45%, transparent); }
 body.wp input[type=range], body.wp input[type=checkbox], body.wp input[type=radio] { accent-color: var(--accent); }
@@ -5227,9 +5230,13 @@ function renderLanStatus() {
   renderWebAppButton();
 }
 
+let pageAgentVersion = ''; // the agent that served this page; after an update the page is still the old one
 async function loadInfo() {
   try {
     const i = await (await fetch('/api/info')).json();
+    pageAgentVersion ||= i.version;
+    // updated (from Update now, or automatically in the background): load the new page, once nothing is left unsaved
+    if (i.version !== pageAgentVersion && $('save').disabled) { location.reload(); return; }
     $('ver').textContent = 'v' + i.version;
     const pill = $('phone');
     pill.className = 'pill' + (i.connected ? ' on' : '');
