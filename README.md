@@ -154,6 +154,11 @@ The phone now opens the panel every time you plug it in.
 4. A window shows two QR codes. On the phone:
    - Scan the **left** code with the camera to download the app, and install it (Android asks once to allow
      installing apps from your browser). Skip this if the app is already installed.
+
+     > **"App blocked" by Google Play Protect, with no *Install anyway*?** Google blocks apps downloaded in a browser
+     > when they can read notifications (Nookpad's Phone Bridge can). Install it over USB instead: turn on USB
+     > debugging (Way A, steps 1 to 4), then click **Install the phone app** under **Phone › Phone connection**. Or turn
+     > off *Play Store › your profile › Play Protect › ⚙️ › Scan apps with Play Protect*, install, and turn it back on.
    - Scan the **right** code, open the link and choose **Nookpad**.
 5. The phone shows a short code. Check it matches the code on the computer, then confirm.
 
@@ -223,6 +228,7 @@ long-press an empty spot, to see all pages at once.
 | Problem | Try this |
 |---|---|
 | The phone doesn't connect over USB | Use a data cable, accept *Allow USB debugging?* on the phone, and check **Phone › Phone connection**. |
+| Installing the app says *App blocked* (Google Play Protect) | Install it over USB: turn on USB debugging (Way A), then **Phone › Phone connection › Install the phone app**. Or turn off *Scan apps with Play Protect* in the Play Store while you install. |
 | The phone doesn't connect over Wi-Fi | Both on the same network? Allow Nookpad in the computer's firewall. Pair again for a fresh code. |
 | A shortcut that presses keys does nothing (macOS) | Allow **NookpadAgent** in *System Settings › Privacy & Security › Accessibility*. |
 | The settings page doesn't open | Nookpad isn't running: start it from the Start menu / Applications, or run setup again. |
