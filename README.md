@@ -192,7 +192,8 @@ and the computer must be on the same Wi-Fi network (or both on [Tailscale](https
    fingerprint under the profile's certificate details.
 4. **Add it to the Home Screen.** Scan the **second** QR code: Nookpad opens in Safari. Tap **Share › Add to Home
    Screen**, then open **Nookpad** from the Home Screen.
-5. **Enter the code** shown on the computer and tap **Pair**. The panel opens full screen.
+5. **Enter the code** shown on the computer and tap **Pair**. The panel opens full screen, always in landscape: hold
+   the phone sideways (no need to switch Portrait Orientation Lock off).
 
 The code works once and for five minutes; click **New code** for another. The iPhone then shows up under
 **Phone › Phones**, where you can give it its own pages and home page, or **Remove** it. Things only the Android app
@@ -262,7 +263,7 @@ More help: the [installation guide](docs/SETUP.md) (options, dependencies, unins
 ## Pages & templates
 
 Start with Home, System, AI quotas, Sessions, Music, Planner, Automation or a Control Deck template, then adapt the
-12 × 6 grid to your phone. Portrait and landscape layouts are supported. Smart Stack puts up to 12 widgets in one slot.
+12 × 6 grid to your phone. The panel is laid out in landscape. Smart Stack puts up to 12 widgets in one slot.
 
 | Home | AI sessions |
 |---|---|

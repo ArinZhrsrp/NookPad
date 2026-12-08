@@ -388,6 +388,15 @@ public sealed class WebAppGateTests : IAsyncLifetime
             Assert.Contains("\"app\":\"\"", await res.Content.ReadAsStringAsync());
         using (var page = await Send(HttpMethod.Get, "/", key))
         {
+            // the Home Screen page is the landscape frame around the panel
+            var html = await page.Content.ReadAsStringAsync();
+            Assert.Contains("<iframe id=\"panel\" src=\"/index.html\"", html);
+            Assert.Contains("apple-mobile-web-app-capable", html);
+            Assert.Contains("rel=\"manifest\"", html);
+            Assert.Contains(WebClients.CookieName + "=", page.Headers.GetValues("Set-Cookie").Single());
+        }
+        using (var page = await Send(HttpMethod.Get, "/index.html", key))
+        {
             var html = await page.Content.ReadAsStringAsync();
             Assert.Contains("class=\"web-app\"", html);
             Assert.Contains("apple-mobile-web-app-capable", html);

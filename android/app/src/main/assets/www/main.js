@@ -187,7 +187,7 @@ export async function api(path, method = 'GET', timeout = 2500) {
       // the app's bridge waits as long as this call does (X-Nookpad-Timeout), not its own 4 s (#720)
       const r = await fetch(API + path, { method, signal: ctl.signal, cache: 'no-store', headers: { ...PANEL_HEADERS, 'X-Nookpad-Timeout': String(timeout) } });
       // the browser's key was removed in Settings › Phones: back to the code screen
-      if (r.status === 401 && WEB_APP) location.replace('/');
+      if (r.status === 401 && WEB_APP) (window.top || window).location.replace('/'); // out of the landscape frame, to pairing
       if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
       const ct = r.headers.get('content-type') || '';
       // Awaited on purpose: the timer is cleared in finally, so returning the promise unawaited let a response that

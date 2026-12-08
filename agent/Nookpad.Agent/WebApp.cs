@@ -69,7 +69,9 @@ internal sealed class WebApp(int port, WebClients clients, WebCa ca, ConfigStore
             else
             {
                 SetCookie(res, req.Cookies[WebClients.CookieName]!); // a web app in daily use keeps its key
-                await Panel(res);
+                // "/" is the landscape frame (webapp-shell.html), which shows the panel from /index.html
+                if (path == "/") await Shell(res);
+                else await Panel(res);
             }
             return true;
         }
@@ -178,6 +180,21 @@ internal sealed class WebApp(int port, WebClients clients, WebCa ca, ConfigStore
         res.ContentType = "text/html; charset=utf-8";
         await res.WriteAsync(PanelHtml(await r.ReadToEndAsync()));
     }
+
+    /// <summary>
+    /// The page the Home Screen opens: the panel is landscape only and Safari cannot hold the screen sideways, so it
+    /// shows the panel in a landscape frame that it turns a quarter while the device stands upright.
+    /// </summary>
+    private static async Task Shell(HttpResponse res)
+    {
+        using var s = AppPaths.Resource("webapp-shell.html");
+        if (s is null) { await Panel(res); return; }
+        using var r = new StreamReader(s);
+        res.ContentType = "text/html; charset=utf-8";
+        await res.WriteAsync(ShellHtml(await r.ReadToEndAsync()));
+    }
+
+    internal static string ShellHtml(string shell) => shell.Replace("</head>", HeadTags + "</head>");
 
     internal static string PanelHtml(string index) => index
         .Replace("<html lang=\"en\">", "<html lang=\"en\" class=\"web-app\">")

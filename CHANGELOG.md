@@ -3,8 +3,9 @@
 ## Unreleased
 
 - **The panel is landscape only** on phones and tablets: the Android app, the iPhone and iPad app and the web app open
-  sideways and stay there, whatever the Orientation setting said before; the setting is gone from Settings. Upright,
-  the web app asks to turn the phone and no longer offers **Use it upright**.
+  sideways and stay there, whatever the Orientation setting said before; the setting is gone from Settings. The iPhone
+  and iPad web app opens in a landscape frame that turns with the phone, so it is landscape even upright and with
+  Portrait Orientation Lock on, with no need to switch rotation on or off.
 
 ## 0.10.8 — 2026-12-08
 
