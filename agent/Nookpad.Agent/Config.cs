@@ -1024,6 +1024,7 @@ public sealed partial class ConfigStore(string path)
         {
             var before = File.GetLastWriteTimeUtc(path);
             if (expectedVersion is { } expected && before.Ticks != expected) return Conflict;
+            ConfigBackups.Snapshot(path, DateTimeOffset.UtcNow); // what is about to be replaced, at most every 10 minutes
             var directory = System.IO.Path.GetDirectoryName(path);
             if (!string.IsNullOrEmpty(directory)) Directory.CreateDirectory(directory);
             var tmp = path + ".tmp";

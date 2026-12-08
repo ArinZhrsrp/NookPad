@@ -424,6 +424,12 @@ Use UTF-8 when editing this file externally. Saved page and shortcut icons use J
 ANSI-based editors; the settings editor displays the actual symbols. On startup, known double-encoded forms of
 the four affected default icons are repaired, with the original file kept in `config.json.bak`.
 
+**Backups.** Next to the settings, `backups/<date>-<time>/` holds copies of `config.json` and of the profiles
+(`page-profiles/*.json`, not the wallpaper pictures): one each time the agent starts (so also right after an update),
+and one before a save, at most every 10 minutes. The newest 40 are kept. To go back, quit Nookpad, copy `config.json`
+(and, for profiles, the files in `page-profiles`) from a backup over the ones next to it, and start Nookpad again. The
+copies hold the same keys as `config.json` and are readable by your user account only.
+
 ## Power standby
 
 By default the phone keeps its screen on while the panel runs. **Settings › General › Display › Power standby** lets a

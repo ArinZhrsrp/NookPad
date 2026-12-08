@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Backups of the settings and profiles**: `backups/<date>-<time>/`, next to `config.json`, gets a copy of
+  `config.json` and `page-profiles/*.json` each time the agent starts (also right after an update) and before a save,
+  at most every 10 minutes; the newest 40 are kept. See the guide for how to go back to one.
 - **Reset pages** and **Reset shortcuts** (the profile bar) first keep what they replace, in
   `page-profiles/<profile>.pages-before-reset.bak` or `.shortcuts-before-reset.bak`, and the agent log says so: a reset
   pressed by mistake can be undone by hand.
