@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 0.10.7 — 2026-12-08
+
 - Two Android apps, so a browser download is no longer blocked: Google Play Protect blocks, with no *Install anyway*,
   a downloaded app that can read notifications. `Nookpad-<version>.apk` is now the **standard** app, without the
   notification listener (and without the Contacts permission only it used); `Nookpad-full-<version>.apk` is the **full**
