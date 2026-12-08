@@ -113,20 +113,18 @@ html.web-app #ptitle, html.web-app #offline { top: max(8px, env(safe-area-inset-
    indicator: a root taller by the top inset fills the screen again, and the wallpaper reaches past the bottom anyway */
 html.web-app { min-height: calc(100% + env(safe-area-inset-top)); background: #06080b; }
 html.web-app #wallpaper { bottom: calc(-2 * var(--wp-blur, 0px) - env(safe-area-inset-bottom) - 120px); }
-/* turn the iPhone sideways (renderRotateHint): over everything, until it turns or the user keeps it upright */
+/* turn the iPhone sideways (renderRotateHint): over everything, until it turns */
 #rotateHint { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
   padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
   background: rgba(4, 6, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 #rotateHint[hidden] { display: none; }
 .rotate-hint-card { max-width: 320px; text-align: center; color: #eef2f6; }
 .rotate-hint-card h2 { font-size: 22px; margin: 18px 0 8px; font-weight: 600; }
-.rotate-hint-card p { font-size: 15px; line-height: 1.45; color: rgba(238, 242, 246, .72); margin: 0 0 22px; }
+.rotate-hint-card p { font-size: 15px; line-height: 1.45; color: rgba(238, 242, 246, .72); margin: 0; }
 .rotate-hint-icon { width: 46px; height: 76px; margin: 0 auto; border: 3px solid rgba(255, 255, 255, .85); border-radius: 10px;
   animation: pb-rotate-hint 2.4s ease-in-out infinite; }
 @keyframes pb-rotate-hint { 0%, 20% { transform: rotate(0deg); } 50%, 80% { transform: rotate(-90deg); } 100% { transform: rotate(0deg); } }
 @media (prefers-reduced-motion: reduce) { .rotate-hint-icon { animation: none; transform: rotate(-90deg); } }
-.rotate-hint-btn { min-height: 44px; padding: 0 20px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .25);
-  color: #eef2f6; font-size: 15px; }
 .grid {
   height: 100%;
   display: grid;

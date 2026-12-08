@@ -180,13 +180,13 @@ for each attached USB device when the pool has room, and favors the last working
   the Android stream, and features that rely on the stream (some spectrums, push events) update less often.
 - **Android-only bridge features are absent, not emulated:** light/proximity sensors, screen brightness,
   the phone's own battery, dictation, haptics, notification buzz, volume-key page flipping, screen pinning,
-  home-screen role, forced orientation, Wake-on-LAN, the trackpad and switching computers. The panel loads and
+  home-screen role, Wake-on-LAN, the trackpad and switching computers. The panel loads and
   works without `window.Android`; those widgets show their unavailable state.
 - **On iOS 15 widgets don't scale fully.** Safari 15 has no container queries or container units (they came in
   Safari 16), so, as on an Android WebView older than Chrome 105, small widgets keep details they would hide and
   some sizes don't follow the widget. The panel itself runs: keep its code free of syntax Safari 15 rejects, such
   as regex lookbehind (`(?<=`, `(?<!`, Safari 16.4), which stops `main.js` from loading at all.
-- The panel does not force landscape on iPhone; every orientation is allowed and the panel lays itself out.
+- The app is landscape only, on iPhone and iPad (`UISupportedInterfaceOrientations` in `project.yml`).
 - The app is a foreground panel. iOS suspends it in the background; polling resumes when it is frontmost.
 - Nookpad does not register the `nookpad://` URL scheme on iOS, so a pairing link opened from another app does
   not launch it. Pair by scanning the QR code or pasting the link inside the app.

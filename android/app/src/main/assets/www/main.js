@@ -3064,17 +3064,12 @@ window.onAndroidBack = () => {
 };
 window.addEventListener('resize', () => { buildLayout(); goPage(curPage, true); fitPageBar(); renderRotateHint(); });
 
-// The web app on an iPhone or iPad cannot hold the screen sideways (Safari has no orientation lock, unlike the Android
-// app): while the panel is set to landscape and the device stands upright, a note asks to turn it, with a way to keep it
-// upright on this device instead.
+// The panel is landscape only. The web app on an iPhone or iPad cannot hold the screen sideways (Safari has no
+// orientation lock, unlike the Android and iOS apps), so while the device stands upright a note asks to turn it.
 export function renderRotateHint() {
   if (!WEB_APP) return;
-  const d = cfg.display || {};
-  const landscape = !['portrait', 'auto'].includes(d.orientation);
-  let keepUpright = false;
-  try { keepUpright = localStorage.getItem('nookpad.webUpright') === '1'; } catch (_) {}
   let el = document.getElementById('rotateHint');
-  if (!(landscape && isPortrait() && !keepUpright)) { if (el) el.hidden = true; return; }
+  if (!isPortrait()) { if (el) el.hidden = true; return; }
   if (!el) {
     el = document.createElement('div');
     el.id = 'rotateHint';
@@ -3082,10 +3077,6 @@ export function renderRotateHint() {
     el.setAttribute('aria-modal', 'true');
     document.body.append(el);
   }
-  const btn = document.createElement('button');
-  btn.className = 'rotate-hint-btn';
-  btn.textContent = t('panel.rotate.upright');
-  btn.onclick = () => { try { localStorage.setItem('nookpad.webUpright', '1'); } catch (_) {} el.hidden = true; };
   const card = document.createElement('div');
   card.className = 'rotate-hint-card';
   const ic = document.createElement('div');
@@ -3095,7 +3086,7 @@ export function renderRotateHint() {
   title.textContent = t('panel.rotate.title');
   const body = document.createElement('p');
   body.textContent = t('panel.rotate.body');
-  card.append(ic, title, body, btn);
+  card.append(ic, title, body);
   el.replaceChildren(card);
   el.hidden = false;
 }
@@ -3453,7 +3444,7 @@ export function applyDisplay() {
   try { bridge.setLanguage?.(I18n?.getPref() || 'auto'); } catch (_) {}
   try { bridge.setVolumeKeys && bridge.setVolumeKeys(d.volumeKeys !== false); } catch (_) {}
   try { bridge.setPinned && bridge.setPinned(d.pin === true); } catch (_) {}
-  try { bridge.setOrientation && bridge.setOrientation(['portrait', 'auto'].includes(d.orientation) ? d.orientation : 'landscape'); } catch (_) {}
+  try { bridge.setOrientation && bridge.setOrientation('landscape'); } catch (_) {}
   try { bridge.setHomeScreen && bridge.setHomeScreen(d.homeScreen === true); } catch (_) {}
   // standby is opt-in: an absent or older agent leaves the stock behaviour alone
   try { bridge.setStandby && bridge.setStandby(d.standby || 'off', +(d.standbyGraceSec ?? 30)); } catch (_) {}

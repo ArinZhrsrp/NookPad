@@ -1461,16 +1461,12 @@ class MainActivity : Activity(), SensorEventListener {
         @JavascriptInterface
         fun wakePc(key: String, id: String): Boolean = ok(key) && link.wake(id)
 
-        /** "landscape" (default), "portrait" or "auto" (follow the phone). */
+        /** The panel is landscape only: any mode (older panels still send "portrait" or "auto") keeps it sideways. */
         @JavascriptInterface
-        fun setOrientation(key: String, mode: String) {
+        fun setOrientation(key: String, @Suppress("UNUSED_PARAMETER") mode: String) {
             if (!ok(key)) return
             runOnUiThread {
-                val want = when (mode) {
-                    "portrait" -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT
-                    "auto" -> ActivityInfo.SCREEN_ORIENTATION_FULL_SENSOR
-                    else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
-                }
+                val want = ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
                 if (requestedOrientation != want) requestedOrientation = want
             }
         }

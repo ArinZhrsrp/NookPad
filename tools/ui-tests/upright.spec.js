@@ -465,7 +465,7 @@ test('the overview keeps the landscape map and omits widgets left off landscape'
   await expect(marks).toHaveCSS('grid-area', '1 / 1 / span 2 / span 5');
 });
 
-test('the Android bridge still receives each saved orientation preference', async ({ page }) => {
+test('the Android bridge is always asked for landscape, whatever orientation was saved', async ({ page }) => {
   await page.addInitScript(() => {
     window.Android = { setOrientation: (_key, value) => { window.requestedOrientation = value; } };
   });
@@ -484,7 +484,7 @@ test('the Android bridge still receives each saved orientation preference', asyn
     }, mode);
     await page.setViewportSize({ width, height });
     await page.goto('/panel/');
-    await expect.poll(() => page.evaluate(() => window.requestedOrientation)).toBe(mode);
+    await expect.poll(() => page.evaluate(() => window.requestedOrientation)).toBe('landscape');
     await expect(page.locator('.w-note')).toHaveText(visible);
   }
 });

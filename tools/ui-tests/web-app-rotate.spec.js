@@ -1,5 +1,5 @@
-// The panel as a Home Screen web app on an iPhone: Safari cannot hold the screen sideways, so while the panel is set
-// to landscape and the phone stands upright, a note asks to turn it, and "Use it upright" keeps it upright for good.
+// The panel as a Home Screen web app on an iPhone: the panel is landscape only and Safari cannot hold the screen
+// sideways, so while the phone stands upright a note asks to turn it, with no way to keep it upright.
 const { test, expect } = require('@playwright/test');
 
 async function open(page, display, size) {
@@ -30,19 +30,16 @@ test('an upright iPhone is asked to turn sideways, and the note goes when it tur
   await expect(hint).toBeVisible();
 });
 
-test('Use it upright keeps the panel upright, also after a reload', async ({ page }) => {
-  await open(page, {}, { width: 390, height: 844 });
-  await page.getByRole('button', { name: 'Use it upright' }).click();
-  await expect(page.locator('#rotateHint')).toBeHidden();
-  await page.reload();
-  await page.waitForTimeout(300);
-  await expect(page.locator('#rotateHint')).toBeHidden();
+test('an old portrait or automatic setting still asks to turn, and there is no way to keep it upright', async ({ page }) => {
+  for (const orientation of ['portrait', 'auto']) {
+    await open(page, { orientation }, { width: 390, height: 844 });
+    const hint = page.locator('#rotateHint');
+    await expect(hint).toBeVisible();
+    await expect(hint.getByRole('button')).toHaveCount(0);
+  }
 });
 
-test('no note when the panel is set to portrait or automatic, or outside the web app', async ({ page, browser }) => {
-  await open(page, { orientation: 'auto' }, { width: 390, height: 844 });
-  await page.waitForTimeout(300);
-  await expect(page.locator('#rotateHint')).toBeHidden();
+test('no note outside the web app', async ({ browser }) => {
   const other = await browser.newPage();
   await other.setViewportSize({ width: 390, height: 844 });
   await other.goto('/panel/');
