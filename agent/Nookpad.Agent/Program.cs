@@ -590,7 +590,13 @@ app.MapPost("/api/profiles/use", (string id, ILogger<Program> log) =>
 });
 app.MapPost("/api/profiles/create", (string name, bool? blank) => { string? err; lock (IconCommit) err = profiles.Create(name, blank == true); return ProfileAnswer(err); });
 app.MapPost("/api/profiles/duplicate", (string id) => { string? err; lock (IconCommit) err = profiles.Duplicate(id); return ProfileAnswer(err); });
-app.MapPost("/api/profiles/reset", (string? part) => { string? err; lock (IconCommit) err = profiles.Reset(part); return ProfileAnswer(err); });
+app.MapPost("/api/profiles/reset", (string? part, ILogger<Program> log) =>
+{
+    string? err; lock (IconCommit) err = profiles.Reset(part);
+    if (err is null) log.LogInformation("profile {Id}: {Part} reset to the starting ones; the old ones are kept in {Backup}", profiles.Active, part, profiles.BackupFile(profiles.Active, part!));
+    else log.LogWarning("profile reset {Part}: {Error}", part, err);
+    return ProfileAnswer(err);
+});
 app.MapPost("/api/profiles/rename", (string id, string name) => ProfileAnswer(profiles.Rename(id, name)));
 app.MapPost("/api/profiles/delete", (string id) => { string? err; lock (IconCommit) err = profiles.Delete(id); return ProfileAnswer(err); });
 

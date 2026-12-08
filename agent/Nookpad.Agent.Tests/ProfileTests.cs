@@ -123,6 +123,27 @@ public sealed class ProfileTests : IDisposable
     }
 
     [Fact]
+    public void Reset_keeps_what_it_replaced_in_a_backup_that_is_not_a_profile()
+    {
+        var cfg = Store("Work", "#111111");
+        var profiles = new ProfileStore(cfg, _dir);
+        var live = JsonNode.Parse(File.ReadAllText(ConfigPath))!.AsObject();
+        live["shortcuts"] = new JsonArray(new JsonObject { ["id"] = "postman", ["label"] = "Postman", ["cmd"] = "open", ["args"] = "-a Postman" });
+        Assert.Null(cfg.Save(live.ToJsonString()));
+        profiles.List();
+
+        Assert.Null(profiles.Reset("shortcuts"));
+        var backup = profiles.BackupFile(profiles.Active, "shortcuts")!;
+        var kept = JsonNode.Parse(File.ReadAllText(backup))!.AsArray();
+        Assert.Equal("-a Postman", Assert.Single(kept)!["args"]!.GetValue<string>());
+
+        Assert.Null(profiles.Reset("pages"));
+        var pages = JsonNode.Parse(File.ReadAllText(profiles.BackupFile(profiles.Active, "pages")!))!.AsArray();
+        Assert.Equal("Work", pages[0]!["title"]!.GetValue<string>());
+        Assert.Single(profiles.List().Items); // the backups are not listed as profiles
+    }
+
+    [Fact]
     public void Each_profile_keeps_its_own_shortcuts_and_a_reset_brings_the_starting_ones()
     {
         var cfg = Store("Work", "#111111");

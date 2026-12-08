@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Reset pages** and **Reset shortcuts** (the profile bar) first keep what they replace, in
+  `page-profiles/<profile>.pages-before-reset.bak` or `.shortcuts-before-reset.bak`, and the agent log says so: a reset
+  pressed by mistake can be undone by hand.
+
 ## 0.10.8 — 2026-12-08
 
 - **Settings › Appearance › Wallpaper › Popup opacity** (50–100 %, default 96): how solid the Settings popups are over

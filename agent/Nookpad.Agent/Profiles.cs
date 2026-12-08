@@ -224,6 +224,14 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
             Ensure();
             if (part is not ("pages" or "shortcuts")) return "Nothing to reset";
             var live = JsonSerializer.SerializeToNode(config.Get(), ConfigStore.WriteOpts)!.AsObject();
+            // what is replaced is kept first, next to the profile (not .json, so it is never listed as a profile):
+            // a reset pressed by mistake can be undone by hand
+            if (BackupFile(ActiveId, part) is { } backup)
+            {
+                Directory.CreateDirectory(_dir);
+                AppPaths.WriteAllTextPrivate(backup + ".tmp", (live[part]?.DeepClone() ?? new JsonArray()).ToJsonString(ConfigStore.WriteOpts));
+                File.Move(backup + ".tmp", backup, overwrite: true);
+            }
             // an empty page list gets the starting pages (ConfigStore.DefaultPages)
             live[part] = part == "pages" ? new JsonArray() : AppPaths.DefaultShortcuts();
             if (config.Save(live.ToJsonString(ConfigStore.WriteOpts)) is { } err) return err;
@@ -231,6 +239,12 @@ public sealed class ProfileStore(ConfigStore config, string configDir)
             return null;
         }
     }
+
+    /// <summary>Where <see cref="Reset"/> keeps the pages or shortcuts it replaced: page-profiles/&lt;id&gt;.&lt;part&gt;-before-reset.bak.</summary>
+    public string? BackupFile(string id, string part) => Safe.IsMatch(id) ? Path.Combine(_dir, $"{id}.{part}-before-reset.bak") : null;
+
+    /// <summary>The id of the profile in use, or "" before the first one exists.</summary>
+    public string Active { get { lock (_gate) return ActiveId; } }
 
     public string? Rename(string id, string? name)
     {
