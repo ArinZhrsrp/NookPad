@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+## 0.10.8 — 2026-12-08
+
+- **Settings › Appearance › Wallpaper › Popup opacity** (50–100 %, default 96): how solid the Settings popups are over
+  the wallpaper. Popups over a wallpaper are now nearly solid by default, over a darker page.
+- Settings reloads by itself after Nookpad updates (Update now, or automatically), once nothing is left unsaved, so the
+  new version's page shows without a manual reload.
+- The pairing page an Android pairing QR code opens tells an iPhone or iPad to use the iPhone steps in
+  **Settings › Phone › Install the app** instead.
+
 ## 0.10.7 — 2026-12-08
 
 - Two Android apps, so a browser download is no longer blocked: Google Play Protect blocks, with no *Install anyway*,
