@@ -810,3 +810,30 @@ test('a gauge keeps its ring while the value does not change, and redraws it whe
   });
   expect(r).toEqual({ same: true, redrawn: true, rings: 1, offset: '66.0' });
 });
+
+test('an iPhone that scans the Android pairing QR code is sent to the iPhone steps, and the code leaves the address bar', async ({ browser, baseURL }) => {
+  const fp = 'ab'.repeat(32);
+  const link = `/pair/#v=1&pc=Desk%20PC&fp=${fp}&port=8766&h=192.168.1.10&c=${'A'.repeat(22)}`;
+  for (const ua of [
+    'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 Version/18.0 Mobile/15E148 Safari/604.1',
+    'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15', // iPadOS
+  ]) {
+    const ctx = await browser.newContext({ baseURL, userAgent: ua, hasTouch: true, isMobile: ua.includes('iPhone') });
+    const page = await ctx.newPage();
+    if (!ua.includes('iPhone')) await page.addInitScript(() => Object.defineProperty(navigator, 'maxTouchPoints', { get: () => 5 }));
+    await page.goto(link);
+    await expect(page.locator('#ios')).toBeVisible();
+    await expect(page.locator('#ios')).toContainText('Install the app');
+    await expect(page.locator('#ok')).toBeHidden();
+    await expect(page.locator('#noApp')).toBeHidden();
+    expect(new URL(page.url()).hash).toBe('');
+    await ctx.close();
+  }
+  // a Mac without touch still gets the pairing card
+  const mac = await browser.newContext({ baseURL, userAgent: 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 Version/18.0 Safari/605.1.15' });
+  const page = await mac.newPage();
+  await page.goto(link);
+  await expect(page.locator('#ok')).toBeVisible();
+  await expect(page.locator('#ios')).toBeHidden();
+  await mac.close();
+});

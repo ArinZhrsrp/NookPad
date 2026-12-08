@@ -40,6 +40,15 @@ code { font-size: 13px; }
     <p class="muted" style="margin-top:10px">The pairing code works once, for 5 minutes. If it expired, start pairing again on the computer.</p>
   </div>
 
+  <div class="card" id="ios" hidden>
+    <h2 class="warn">This QR code is for the Android app</h2>
+    <p class="muted">On an iPhone or iPad, Nookpad runs in Safari instead, with nothing to install from a store. On the
+      computer, open Nookpad's Settings › Phone › <b>Install the app</b>, and press the button under <b>iPhone / iPad</b>.
+      It shows different QR codes: one for a profile and one that opens the panel in Safari, to add to the Home Screen.</p>
+    <p class="muted" style="margin-top:10px">No such button? The computer has a Nookpad older than 0.10.7: update it
+      first (Check now under Updates in its Settings, or run the setup command again).</p>
+  </div>
+
   <div class="card" id="bad" hidden>
     <h2 class="warn">This pairing link is incomplete</h2>
     <p class="muted">Scan the QR code again from Nookpad on the computer: Settings › General › Wi-Fi &amp; Tailscale › Pair a phone over Wi-Fi.</p>
@@ -59,7 +68,7 @@ code { font-size: 13px; }
       expired.</p>
   </div>
 
-  <div class="card">
+  <div class="card" id="noApp">
     <h2>No Nookpad app yet?</h2>
     <p class="muted">Install it first (Android 5.0 or later), then scan the QR code again.</p>
     <a class="btn secondary" href="https://github.com/ArinZhrsrp/NookPad/releases/latest">Download the app</a>
@@ -75,6 +84,13 @@ code { font-size: 13px; }
   const cannotOpen = new URLSearchParams(location.search).get('cannot-open') === '1';
   // Keep the one-time code and fallback flag out of the address bar and browser history.
   history.replaceState(null, '', location.pathname);
+  // iPhone and iPad (iPadOS says Macintosh, but has touch): the app this QR code opens is Android-only
+  const ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || (/Macintosh/.test(navigator.userAgent) && navigator.maxTouchPoints > 1);
+  if (ios) {
+    document.getElementById('ios').hidden = false;
+    document.getElementById('noApp').hidden = true;
+    return;
+  }
   if (cannotOpen) {
     document.getElementById('cannotOpen').hidden = false;
     return;
