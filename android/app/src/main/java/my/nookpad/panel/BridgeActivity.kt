@@ -53,39 +53,44 @@ class BridgeActivity : Activity() {
             val clip = statusState()
             status.text = clip.first
             paint(statusDot, clip.second)
-            val accessText = when {
-                !notificationAccessAllowed() -> R.string.bridge_access_missing
-                // allowed, switch on, but Android has not bound the listener (Samsung's battery management can unbind it)
-                BridgePrefs.notificationsEnabled(this@BridgeActivity) && !PhoneNotificationListener.connected -> R.string.bridge_access_idle
-                else -> R.string.bridge_access_granted
-            }
-            access.text = getString(accessText)
-            paint(accessDot, when (accessText) { R.string.bridge_access_granted -> good; R.string.bridge_access_idle -> wait; else -> bad })
-            // the restricted-settings hint is only for a person who cannot switch the access on
-            val needHelp = accessText == R.string.bridge_access_missing
-            restrictedHelp.visibility = if (needHelp) View.VISIBLE else View.GONE
-            appInfoButton.visibility = if (needHelp) View.VISIBLE else View.GONE
-            // the phone's music uses the same listener: off, or the access state in the words of the notification card
-            val mediaOn = BridgePrefs.phoneMediaEnabled(this@BridgeActivity)
-            // access missing first; then whether Android has bound the listener (which the media monitor needs, whatever the notification switch says)
-            val mediaText = when {
-                !mediaOn -> R.string.bridge_state_off
-                !notificationAccessAllowed() -> R.string.bridge_access_missing
-                !PhoneNotificationListener.connected -> R.string.bridge_access_idle
-                else -> R.string.bridge_access_granted
-            }
-            mediaStatus.text = getString(mediaText)
-            paint(mediaDot, when (mediaText) { R.string.bridge_access_granted -> good; R.string.bridge_access_idle -> wait; R.string.bridge_state_off -> grey; else -> bad })
-            val outcome = BridgePrefs.notificationOutcome
-            last.text = getString(when (outcome) {
-                NotificationOutcome.NONE -> R.string.bridge_last_none
-                NotificationOutcome.OK -> R.string.bridge_last_ok
-                NotificationOutcome.MAC_OFF -> R.string.bridge_last_off
-                NotificationOutcome.UNREACHABLE -> R.string.bridge_last_failed
-            })
-            paint(lastDot, when (outcome) { NotificationOutcome.OK -> good; NotificationOutcome.NONE -> grey; NotificationOutcome.MAC_OFF -> bad; NotificationOutcome.UNREACHABLE -> wait })
+            if (BuildConfig.PHONE_BRIDGE_NOTIFICATIONS) refreshNotifications()
             handler.postDelayed(this, 1000)
         }
+    }
+
+    /** The notification and music cards' lines: the full edition only (the standard one has no listener, nor these cards). */
+    private fun refreshNotifications() {
+        val accessText = when {
+            !notificationAccessAllowed() -> R.string.bridge_access_missing
+            // allowed, switch on, but Android has not bound the listener (Samsung's battery management can unbind it)
+            BridgePrefs.notificationsEnabled(this@BridgeActivity) && !PhoneNotificationListener.connected -> R.string.bridge_access_idle
+            else -> R.string.bridge_access_granted
+        }
+        access.text = getString(accessText)
+        paint(accessDot, when (accessText) { R.string.bridge_access_granted -> good; R.string.bridge_access_idle -> wait; else -> bad })
+        // the restricted-settings hint is only for a person who cannot switch the access on
+        val needHelp = accessText == R.string.bridge_access_missing
+        restrictedHelp.visibility = if (needHelp) View.VISIBLE else View.GONE
+        appInfoButton.visibility = if (needHelp) View.VISIBLE else View.GONE
+        // the phone's music uses the same listener: off, or the access state in the words of the notification card
+        val mediaOn = BridgePrefs.phoneMediaEnabled(this@BridgeActivity)
+        // access missing first; then whether Android has bound the listener (which the media monitor needs, whatever the notification switch says)
+        val mediaText = when {
+            !mediaOn -> R.string.bridge_state_off
+            !notificationAccessAllowed() -> R.string.bridge_access_missing
+            !PhoneNotificationListener.connected -> R.string.bridge_access_idle
+            else -> R.string.bridge_access_granted
+        }
+        mediaStatus.text = getString(mediaText)
+        paint(mediaDot, when (mediaText) { R.string.bridge_access_granted -> good; R.string.bridge_access_idle -> wait; R.string.bridge_state_off -> grey; else -> bad })
+        val outcome = BridgePrefs.notificationOutcome
+        last.text = getString(when (outcome) {
+            NotificationOutcome.NONE -> R.string.bridge_last_none
+            NotificationOutcome.OK -> R.string.bridge_last_ok
+            NotificationOutcome.MAC_OFF -> R.string.bridge_last_off
+            NotificationOutcome.UNREACHABLE -> R.string.bridge_last_failed
+        })
+        paint(lastDot, when (outcome) { NotificationOutcome.OK -> good; NotificationOutcome.NONE -> grey; NotificationOutcome.MAC_OFF -> bad; NotificationOutcome.UNREACHABLE -> wait })
     }
 
     private fun paint(dot: View, color: Int) { dot.background = theme.dot(color) }
@@ -180,38 +185,46 @@ class BridgeActivity : Activity() {
             label(getString(R.string.bridge_clipboard_help), 13f, mutedColor),
         ), 16)
 
-        // ---- notifications on the Mac
-        restrictedHelp = label(getString(R.string.bridge_restricted_help), 13f, mutedColor)
-        appInfoButton = secondaryButton(getString(R.string.bridge_app_info_button)) {
-            startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+        if (BuildConfig.PHONE_BRIDGE_NOTIFICATIONS) {
+            // ---- notifications on the Mac
+            restrictedHelp = label(getString(R.string.bridge_restricted_help), 13f, mutedColor)
+            appInfoButton = secondaryButton(getString(R.string.bridge_app_info_button)) {
+                startActivity(Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:$packageName")))
+            }
+            add(card(
+                switchRow(getString(R.string.bridge_notifications_switch), BridgePrefs.notificationsEnabled(this)) { on ->
+                    BridgePrefs.setNotificationsEnabled(this, on)
+                    BridgeEntryPoints.update(this) // the listener shows in the system's Notification access list only now
+                },
+                label(getString(R.string.bridge_notifications_help), 13f, mutedColor),
+                statusRow({ accessDot = it }, { access = it }),
+                primaryButton(getString(R.string.bridge_access_button)) { openNotificationAccess() },
+                restrictedHelp,
+                appInfoButton,
+                statusRow({ lastDot = it }, { last = it }),
+            ), 12)
+            // ---- the apps whose notifications are sent, right here
+            val apps = BridgeAppsCard(this, theme)
+            add(apps.view, 12)
+            apps.load()
+            // ---- the phone's own music in the panel's Now playing widget (it never leaves the phone)
+            add(card(
+                switchRow(getString(R.string.bridge_media_switch), BridgePrefs.phoneMediaEnabled(this)) { on ->
+                    BridgePrefs.setPhoneMediaEnabled(this, on)
+                    BridgeEntryPoints.update(this) // the listener shows in the system's Notification access list only now
+                    ClipboardService.sync(this)    // and the clean-up of a phone whose last switch was just turned off
+                },
+                label(getString(R.string.bridge_media_help), 13f, mutedColor),
+                statusRow({ mediaDot = it }, { mediaStatus = it }),
+                primaryButton(getString(R.string.bridge_access_button)) { openNotificationAccess() },
+            ), 12)
+        } else {
+            // the standard edition (the download) has no listener: say what the full app adds and how to get it, not switches that cannot work
+            add(card(
+                label(getString(R.string.bridge_full_title), 17f, textColor, bold = true),
+                label(getString(R.string.bridge_full_needed), 13f, mutedColor),
+            ), 12)
         }
-        add(card(
-            switchRow(getString(R.string.bridge_notifications_switch), BridgePrefs.notificationsEnabled(this)) { on ->
-                BridgePrefs.setNotificationsEnabled(this, on)
-                BridgeEntryPoints.update(this) // the listener shows in the system's Notification access list only now
-            },
-            label(getString(R.string.bridge_notifications_help), 13f, mutedColor),
-            statusRow({ accessDot = it }, { access = it }),
-            primaryButton(getString(R.string.bridge_access_button)) { openNotificationAccess() },
-            restrictedHelp,
-            appInfoButton,
-            statusRow({ lastDot = it }, { last = it }),
-        ), 12)
-        // ---- the apps whose notifications are sent, right here
-        val apps = BridgeAppsCard(this, theme)
-        add(apps.view, 12)
-        apps.load()
-        // ---- the phone's own music in the panel's Now playing widget (it never leaves the phone)
-        add(card(
-            switchRow(getString(R.string.bridge_media_switch), BridgePrefs.phoneMediaEnabled(this)) { on ->
-                BridgePrefs.setPhoneMediaEnabled(this, on)
-                BridgeEntryPoints.update(this) // the listener shows in the system's Notification access list only now
-                ClipboardService.sync(this)    // and the clean-up of a phone whose last switch was just turned off
-            },
-            label(getString(R.string.bridge_media_help), 13f, mutedColor),
-            statusRow({ mediaDot = it }, { mediaStatus = it }),
-            primaryButton(getString(R.string.bridge_access_button)) { openNotificationAccess() },
-        ), 12)
         // the scroll view, not the column, keeps clear of the bars: with the padding on the column the cards scroll up under the clock
         val scroll = ScrollView(this).apply { setBackgroundColor(theme.page); isFillViewport = true; addView(column) }
         theme.keepClearOfSystemBars(scroll)

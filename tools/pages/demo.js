@@ -1175,7 +1175,14 @@
       }
       return json(await config(), 200, { 'X-Config-Version': String(cfgVersion()) });
     }
-    if (path === '/api/info') return json({ version: VERSION, os: window.__demoOs || 'windows', sensors: { lhm: 'connected' }, configPath: 'browser storage (demo)', logPath: '—', adb: 'demo', connected: true, devices: ['DEMO0001'], appMissing: [], usbProblem: null, webviewProblem: null });
+    if (path === '/api/info') return json({ version: VERSION, os: window.__demoOs || 'windows', sensors: { lhm: 'connected' }, configPath: 'browser storage (demo)', logPath: '—', adb: 'demo', connected: true, devices: ['DEMO0001'], appMissing: [], usbProblem: null, webviewProblem: null,
+      // __demoAppEdition = 'standard': the phone runs the app a browser downloads, so Phone bridge offers the full one
+      appEdition: window.__demoAppEdition || 'full', usbConnected: window.__demoUsb !== false });
+    // Install the app › Way 2: a placeholder QR code for the standard APK of this version
+    if (path === '/api/phone/app-download') return json({ url: `https://github.com/ArinZhrsrp/NookPad/releases/download/v${VERSION}/Nookpad-${VERSION}.apk`,
+      qr: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29"><rect width="29" height="29" fill="#fff"/><text x="14.5" y="16" font-size="3" text-anchor="middle" font-family="sans-serif">demo app</text></svg>' });
+    // nothing to install on in the demo: the phone is told it has the full app now
+    if ((path === '/api/phone/install-full' || path === '/api/phone/install') && method === 'POST') { window.__demoAppEdition = 'full'; return json({ ok: true }); }
     // Pairing over Wi-Fi: a placeholder pattern instead of real QR codes and a sample six-digit code for Enter code (the demo
     // has no agent to pair with)
     if (path === '/api/pair/start' && method === 'POST') {

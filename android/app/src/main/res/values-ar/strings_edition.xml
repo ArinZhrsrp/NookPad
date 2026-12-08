@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">الإشعارات والموسيقى تحتاج إلى التطبيق الكامل</string>
+    <string name="bridge_full_needed">هذا هو تطبيق Nookpad القياسي، الذي يمكن تثبيته من المتصفح. عرض إشعارات هذا الهاتف على الـ Mac، وموسيقاه في «قيد التشغيل»، يحتاج إلى التطبيق الكامل، الذي يحظره Google Play Protect عند تنزيله لكن ليس عبر USB: صِل الهاتف بالـ Mac وانقر «ثبّت التطبيق الكامل» في إعدادات Nookpad › الهاتف › جسر الهاتف. تبقى إعداداتك والاقتران كما هي.</string>
+</resources>

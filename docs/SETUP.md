@@ -168,11 +168,16 @@ Update a portable copy manually. Wi-Fi pairing below works without Android USB d
      app over USB also asks for a confirmation on the phone (on some versions for updates too), and the install is
      cancelled (`INSTALL_FAILED_USER_RESTRICTED`) if nobody answers it in time.
 
-  Setup installs the app, or use *Settings › General › Install the phone app* later. Then the phone wakes up and
+  Setup installs the app, or use *Settings › Phone › Install the app › Install the phone app* later. Over USB this is
+  the full app (`Nookpad-full-<version>.apk`), with Phone bridge notifications. Then the phone wakes up and
   opens the panel whenever it is plugged in.
 - **iPhone or iPad**, with nothing to install: see [iPhone or iPad in Safari](#iphone-or-ipad-in-safari).
-- **Over Wi-Fi only**, with no developer options or adb: install the APK from the
-  [release page](https://github.com/ArinZhrsrp/NookPad/releases/latest) on the phone. Then on the computer turn on
+- **Over Wi-Fi only**, with no developer options or adb: install `Nookpad-<version>.apk` from the
+  [release page](https://github.com/ArinZhrsrp/NookPad/releases/latest) on the phone (or scan the download QR code
+  under *Settings › Phone › Install the app*). That is the standard app: Google Play Protect blocks a downloaded app
+  that can read notifications, so it leaves out Phone bridge notifications and the phone's music in Now playing.
+  Everything else works, and *Settings › Phone bridge › Install the full app* puts the full app over it later, over USB,
+  keeping its settings and pairing. Then on the computer turn on
   *Settings › General › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
   [Wi-Fi & Tailscale](#wi-fi--tailscale)).
 
@@ -330,7 +335,8 @@ Then pair the phone in one of these ways:
   to confirm a code that the window also shows. No developer options, USB debugging or adb needed. The QR code holds
   the PC's addresses, its certificate fingerprint and a one-time code (5 minutes, single use), never the key itself.
   A phone paired this way only uses Wi-Fi: plugging it into the PC does not wake it or open the panel, there is no
-  USB fallback when Wi-Fi drops, and app updates are installed from the release page instead of over USB.
+  USB fallback when Wi-Fi drops, and app updates are installed from the release page instead of over USB. The app the
+  window's first QR code downloads is the standard one (see above).
 - **Without a cable or a camera:** the same window shows a six-digit code and the PC's addresses. In the app tap
   **Enter code** (on the "PC not connected" screen, or in the page overview), type one of the addresses (add `:port`
   if Wi-Fi uses another port than 8766) and the code, and tap **Connect**. The phone then shows the check code of the

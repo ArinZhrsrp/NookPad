@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Benachrichtigungen und Musik brauchen die volle App</string>
+    <string name="bridge_full_needed">Dies ist die Standard-App von Nookpad, die ein Browser installieren kann. Um die Benachrichtigungen dieses Telefons auf dem Mac und seine Musik in „Wird gespielt“ zu zeigen, brauchst du die volle App. Google Play Protect blockiert sie als Download, aber nicht über USB: Schließe das Telefon an den Mac an und klicke in den Nookpad-Einstellungen › Telefon › Telefonbrücke auf Volle App installieren. Einstellungen und Kopplung bleiben erhalten.</string>
+</resources>

@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Notifikasi dan musik memerlukan aplikasi lengkap</string>
+    <string name="bridge_full_needed">Ini adalah aplikasi Nookpad standar, yang bisa dipasang dari browser. Menampilkan notifikasi ponsel ini di Mac, dan musiknya di Sedang diputar, memerlukan aplikasi lengkap, yang diblokir Google Play Protect sebagai unduhan tetapi tidak lewat USB: sambungkan ponsel ke Mac dan klik Pasang aplikasi lengkap di pengaturan Nookpad › Ponsel › Jembatan ponsel. Pengaturan dan pemasangan Anda tetap ada.</string>
+</resources>

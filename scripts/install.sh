@@ -145,17 +145,18 @@ fi
 if [ "$apk" = 1 ]; then
   adb="$(command -v adb || true)"
   [ -n "$adb" ] || { echo "adb not found (see the top of this script)" >&2; exit 1; }
-  built="$root/android/app/build/outputs/apk/release/app-release.apk"
+  # the full edition (Phone bridge notifications): over USB, Play Protect does not block it
+  built="$root/android/app/build/outputs/apk/full/release/app-full-release.apk"
   sources="$root/android/app/src"
   apkfile=""
-  for candidate in "$root"/dist/Nookpad-*.apk "$built"; do
+  for candidate in "$root"/dist/Nookpad-full-*.apk "$built"; do
     if [ -f "$candidate" ] && { [ -z "$apkfile" ] || [ "$candidate" -nt "$apkfile" ]; }; then
       apkfile="$candidate"
     fi
   done
   if [ -z "$apkfile" ] || { [ -d "$sources" ] && [ -n "$(find "$sources" -type f -newer "$apkfile" -print -quit)" ]; }; then
     echo "==> Building the APK (needs the Android SDK)"
-    (cd "$root/android" && chmod +x gradlew && ./gradlew assembleRelease --console=plain -q)
+    (cd "$root/android" && chmod +x gradlew && ./gradlew assembleFullRelease --console=plain -q)
     apkfile="$built"
   fi
   echo "==> Installing $(basename "$apkfile") on the phone"

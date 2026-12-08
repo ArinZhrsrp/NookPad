@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">通知和音樂需要完整版 App</string>
+    <string name="bridge_full_needed">這是標準版 Nookpad App，可以從瀏覽器安裝。要在 Mac 上顯示這支手機的通知，並在「正在播放」中顯示它的音樂，需要完整版 App。Google Play Protect 會封鎖下載的完整版，但不會封鎖透過 USB 安裝的：把手機接上 Mac，然後在 Nookpad 設定 › 手機 › 手機橋接中點選「安裝完整版 App」。你的設定和配對都會保留。</string>
+</resources>

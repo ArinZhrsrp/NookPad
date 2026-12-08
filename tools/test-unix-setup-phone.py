@@ -18,7 +18,7 @@ class SetupPhoneTests(unittest.TestCase):
         bin_dir.mkdir()
         agent = root / 'Nookpad/app'
         archive = root / 'NookpadAgent-0.0.1-linux-x64.zip'
-        apk = root / 'Nookpad-0.0.1.apk'
+        apk = root / 'Nookpad-full-0.0.1.apk'  # over USB: the full app
         apk.write_bytes(b'fixture APK')
         with ZipFile(archive, 'w') as bundle:
             bundle.writestr('NookpadAgent', '''#!/bin/sh

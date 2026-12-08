@@ -3,13 +3,15 @@ $fixture = Join-Path ([IO.Path]::GetTempPath()) ('nookpad-build-test-' + [guid]:
 $scriptPath = Join-Path $fixture 'scripts/build.ps1'
 $project = Join-Path $fixture 'agent/Nookpad.Agent/Nookpad.Agent.csproj'
 $wrapper = Join-Path $fixture 'android/gradlew.bat'
-$apk = Join-Path $fixture 'android/app/build/outputs/apk/release/app-release.apk'
-foreach ($path in @($scriptPath, $project, $apk)) {
+$apk = Join-Path $fixture 'android/app/build/outputs/apk/standard/release/app-standard-release.apk'
+$apkFull = Join-Path $fixture 'android/app/build/outputs/apk/full/release/app-full-release.apk'
+foreach ($path in @($scriptPath, $project, $apk, $apkFull)) {
     New-Item -ItemType Directory -Path (Split-Path -Parent $path) -Force | Out-Null
 }
 Copy-Item -LiteralPath (Join-Path $PSScriptRoot '../scripts/build.ps1') -Destination $scriptPath
 [IO.File]::WriteAllText($project, '<Project><PropertyGroup><Version>0.0.1</Version></PropertyGroup></Project>')
 [IO.File]::WriteAllText($apk, 'fixture apk')
+[IO.File]::WriteAllText($apkFull, 'fixture full apk')
 if ($env:OS -eq 'Windows_NT') {
     [IO.File]::WriteAllText($wrapper, "@exit /b 0`r`n")
 } else {

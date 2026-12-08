@@ -11,7 +11,7 @@ public sealed record UpdateStatus(string AgentVersion, string? AppVersion, strin
     bool AgentUpdate, bool AppUpdate, long? LastCheck, string State, string? Error);
 
 /// <summary>
-/// Keeps the agent and the phone app up to date from GitHub releases (Nookpad-&lt;v&gt;.apk and
+/// Keeps the agent and the phone app up to date from GitHub releases (Nookpad-&lt;v&gt;.apk, Nookpad-full-&lt;v&gt;.apk and
 /// NookpadAgent-&lt;v&gt;-&lt;rid&gt;.zip, rid = win-x64, win-arm64, linux-x64, linux-arm64, osx-arm64 or osx-x64):
 ///  - phone: installed with "adb install -r" while the phone is on USB (no prompt on the phone). Android refuses
 ///    an APK signed with a different key, and the agent never uninstalls to force it.
@@ -38,6 +38,24 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
 
     /// <summary>Android app version reported by the Android client.</summary>
     public static volatile string? AppVersion;
+
+    /// <summary>
+    /// The Android app's edition (X-Nookpad-Edition): "standard", the download without a notification listener (Play Protect
+    /// blocks a downloaded APK with one), or "full", installed over USB. An app older than the header is a full one.
+    /// </summary>
+    public static volatile string? AppEdition;
+
+    internal static string EditionOf(string? header) => header == "standard" ? "standard" : "full";
+
+    /// <summary>
+    /// Whether to put the full app on a phone that has the app: its "dumpsys package" names the listener or the Contacts
+    /// permission only the full app has, or the app says it is full (any app older than the header is). A standard app
+    /// stays standard, and a phone that is unsure gets the full app: over USB it is never blocked.
+    /// </summary>
+    internal static bool FullOn(string dump, string? edition) =>
+        dump.Contains("PhoneNotificationListener", StringComparison.Ordinal)
+        || dump.Contains("android.permission.READ_CONTACTS", StringComparison.Ordinal)
+        || EditionOf(edition) == "full";
 
     public static bool RunningInstalled => SameFolder(AppContext.BaseDirectory, InstallDir);
 
@@ -88,7 +106,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         var appVersion = includeAndroid ? AppVersion : null;
         return new UpdateStatus(AppPaths.Version, appVersion, latest, _latest?.Url,
             latest is not null && Newer(latest, AppPaths.Version) && (RunningInBundle ? _latest!.AgentDmg : _latest!.AgentZip) is not null,
-            includeAndroid && latest is not null && _latest!.Apk is not null
+            includeAndroid && latest is not null && _latest!.ApkFor(EditionOf(AppEdition) == "full") is not null
                 && (appVersion is not null && Newer(latest, appVersion) || PhoneRetryPending),
             _lastCheck, _state, _error);
     }
@@ -221,8 +239,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         {
             _state = "installing the phone app";
             if (_latest is null) { await CheckCoreAsync(ct); _state = "installing the phone app"; } // not CheckAsync: this method already holds the gate
-            if (_latest?.Apk is null) return "could not find the phone app in the GitHub releases";
-            var apk = await VerifiedDownloadAsync(_latest.Apk, $"Nookpad-{_latest.Version}.apk", ct);
+            // over USB, so the full app: adb installs are not what Play Protect blocks
+            if (_latest?.ApkFor(full: true) is not { } url) return "could not find the phone app in the GitHub releases";
+            var apk = await VerifiedDownloadAsync(url, AssetName(url), ct);
             var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
             var failed = new List<string>();
             var attempted = false;
@@ -265,6 +284,55 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
     }
 
     /// <summary>
+    /// Settings › Phone bridge › Install the full app: puts the full app over the standard one on the phones on USB that
+    /// have the app (same key and version, so its settings and pairing stay). adb is not what Play Protect blocks.
+    /// </summary>
+    public async Task<string?> InstallFullAppAsync(CancellationToken ct = default)
+    {
+        var targets = adb.Devices.Split(", ", StringSplitOptions.RemoveEmptyEntries)
+            .Except(adb.MissingApp).Where(cfg.Get().UsesUsbDevice).ToArray();
+        if (targets.Length == 0) return "Connect the phone over USB with USB debugging on, then try again.";
+        if (!await _gate.WaitAsync(0, ct)) return "an update is already running";
+        try
+        {
+            _state = "installing the full phone app";
+            if (_latest is null) { await CheckCoreAsync(ct); _state = "installing the full phone app"; } // the gate is held: not CheckAsync
+            if (_latest?.ApkFull is not { } url) return "could not find the full phone app in the GitHub releases";
+            var apk = await VerifiedDownloadAsync(url, AssetName(url), ct);
+            var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
+            var failed = new List<string>();
+            foreach (var serial in targets)
+            {
+                try
+                {
+                    if (await ForegroundUserAsync(adbExe, serial, ct) is not { } user)
+                    {
+                        failed.Add($"installing on {serial} failed: adb did not say which Android user is on the screen");
+                        continue;
+                    }
+                    var output = await InstallAsync(adbExe, serial, apk, replace: true, user, ct);
+                    if (!output.Contains("Success")) { failed.Add($"installing on {serial} failed: {output.Trim().Split('\n').LastOrDefault()}"); continue; }
+                    log.LogInformation("full phone app {Version} installed on {Serial}", _latest.Version, serial);
+                    AppEdition = "full"; // the app says so itself at its next request; the settings page need not wait for it
+                    try { await Run(adbExe, ["-s", serial, "shell", "am", "start", "-n", AdbReverse.PanelActivity], ct); }
+                    catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested) { } // installed anyway
+                }
+                catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
+                {
+                    failed.Add($"installing on {serial} failed: {ex.Message}");
+                }
+            }
+            return failed.Count > 0 ? string.Join("; ", failed) : null;
+        }
+        catch (Exception ex) { return ex.Message; }
+        finally
+        {
+            _state = "idle";
+            _gate.Release();
+        }
+    }
+
+    /// <summary>
     /// Replaces the app on the connected phones that have it. A phone without the app is never given it here (#951):
     /// having USB debugging on is no consent to an install, and Install the phone app is the way to put it there.
     /// </summary>
@@ -275,7 +343,14 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         // decided before the download: a phone that already has the new app can report it while the APK downloads,
         // and must not turn this into a retry that skips the phones that never got it
         var appCurrent = AppVersion is not null && !Newer(_latest!.Version, AppVersion);
-        var apk = await VerifiedDownloadAsync(_latest!.Apk!, $"Nookpad-{_latest.Version}.apk", ct);
+        // each phone keeps its edition; each APK is downloaded once, when a phone needs it
+        var apks = new Dictionary<bool, string>();
+        async Task<string> ApkAsync(bool full)
+        {
+            if (apks.TryGetValue(full, out var path)) return path;
+            var url = _latest!.ApkFor(full) ?? throw new InvalidOperationException($"release {_latest.Version} has no {(full ? "full" : "standard")} phone app");
+            return apks[full] = await VerifiedDownloadAsync(url, AssetName(url), ct);
+        }
         var adbExe = AdbReverse.FindAdb(cfg.Get().AdbPath) ?? throw new InvalidOperationException("adb not found");
         var connected = adb.Devices.Split(", ", StringSplitOptions.RemoveEmptyEntries);
         var retry = _phoneRetryFor == _latest.Version ? _phoneRetry : [];
@@ -297,7 +372,9 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                 // Only for the user on the screen: an app in Dual Messenger or Secure Folder alone is left alone (#960).
                 var user = await ForegroundUserAsync(adbExe, serial, ct);
                 var dump = user is null ? "" : await InstalledDumpAsync(adbExe, serial, ct);
-                if (!cfg.Get().UsesUsbDevice(serial)) continue;
+                // the APK of this phone's edition, downloaded once; a phone unplugged during the download is not tried
+                var apk = user is null ? null : await ApkAsync(FullOn(dump, AppEdition));
+                if (!cfg.Get().UsesUsbDevice(serial) || !adb.Devices.Split(", ").Contains(serial)) continue;
                 var installed = user is { } u ? AppInstalledFor(dump, u) : null;
                 // no answer from the phone: not installed on a guess, and it stays pending, so the next round asks again
                 if (installed is null)
@@ -325,7 +402,7 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
                     log.LogInformation("phone app on {Serial} is already {Version}", serial, _latest.Version);
                     continue;
                 }
-                output = await InstallAsync(adbExe, serial, apk, replace: true, user!.Value, ct);
+                output = await InstallAsync(adbExe, serial, apk!, replace: true, user!.Value, ct);
             }
             catch (Exception ex) when (ex is not OperationCanceledException || !ct.IsCancellationRequested)
             {
@@ -701,26 +778,33 @@ public sealed class UpdateService(ConfigStore cfg, AdbReverse adb, IHostApplicat
         return result.Output + result.Error;
     }
 
-    internal sealed record Release(string Version, string? Url, string? Apk, string? AgentZip, string? Sums, string? AgentDmg = null);
+    /// <param name="Apk">The standard app (Nookpad-&lt;v&gt;.apk); before the two editions, the only app, a full one.</param>
+    /// <param name="ApkFull">The full app with Phone bridge notifications (Nookpad-full-&lt;v&gt;.apk).</param>
+    internal sealed record Release(string Version, string? Url, string? Apk, string? AgentZip, string? Sums, string? AgentDmg = null, string? ApkFull = null)
+    {
+        /// <summary>A release from before the editions has one APK, which is the full app (release.yml always ships both now).</summary>
+        public string? ApkFor(bool full) => full ? ApkFull ?? Apk : Apk;
+    }
 
     /// <summary>
     /// The phone app, this machine's agent zip and disk image and the checksum file of a GitHub release
-    /// (Nookpad-&lt;v&gt;.apk, NookpadAgent-&lt;v&gt;-&lt;rid&gt;.zip, Nookpad-&lt;v&gt;-&lt;rid&gt;.dmg, SHA256SUMS-&lt;v&gt;.txt, as release.yml names them).
+    /// (Nookpad-&lt;v&gt;.apk, Nookpad-full-&lt;v&gt;.apk, NookpadAgent-&lt;v&gt;-&lt;rid&gt;.zip, Nookpad-&lt;v&gt;-&lt;rid&gt;.dmg, SHA256SUMS-&lt;v&gt;.txt, as release.yml names them).
     /// </summary>
     internal static Release SelectAssets(JsonElement release, string rid)
     {
-        string? apk = null, zip = null, sums = null, dmg = null;
+        string? apk = null, apkFull = null, zip = null, sums = null, dmg = null;
         foreach (var a in release.GetProperty("assets").EnumerateArray())
         {
             var name = a.GetProperty("name").GetString() ?? "";
             var url = a.GetProperty("browser_download_url").GetString();
-            if (name.StartsWith("Nookpad-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
+            if (name.StartsWith("Nookpad-full-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apkFull = url;
+            else if (name.StartsWith("Nookpad-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".apk", StringComparison.OrdinalIgnoreCase)) apk = url;
             if (name.StartsWith("NookpadAgent-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.zip", StringComparison.OrdinalIgnoreCase)) zip = url;
             if (name.StartsWith("Nookpad-", StringComparison.OrdinalIgnoreCase) && name.EndsWith($"-{rid}.dmg", StringComparison.OrdinalIgnoreCase)) dmg = url;
             if (name.StartsWith("SHA256SUMS-", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) sums = url;
         }
         var tag = release.GetProperty("tag_name").GetString() ?? "";
-        return new Release(tag.TrimStart('v', 'V'), release.GetProperty("html_url").GetString(), apk, zip, sums, dmg);
+        return new Release(tag.TrimStart('v', 'V'), release.GetProperty("html_url").GetString(), apk, zip, sums, dmg, apkFull);
     }
 
     /// <summary>

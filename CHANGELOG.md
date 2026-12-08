@@ -2,6 +2,21 @@
 
 ## Unreleased
 
+- Two Android apps, so a browser download is no longer blocked: Google Play Protect blocks, with no *Install anyway*,
+  a downloaded app that can read notifications. `Nookpad-<version>.apk` is now the **standard** app, without the
+  notification listener (and without the Contacts permission only it used); `Nookpad-full-<version>.apk` is the **full**
+  app, with Phone bridge notifications and the phone's music in Now playing. Same id, key and version, so either installs
+  over the other and keeps its settings and pairing. The pairing window's download QR code is the standard app; setup,
+  **Install the phone app** and the USB updates use the full app, and each phone keeps its edition when it is updated
+  (the app tells the agent which one it has). With the standard app, the phone's Phone bridge screen says what needs the
+  full app, and **Settings › Phone bridge** offers **Install the full app** over USB. Building the standard app fails if
+  its manifest gains a permission Play Protect blocks. For developers: `installDebug` is now `installFullDebug`
+  (or `installStandardDebug`).
+- **Settings › Phone › Install the app**: a step-by-step guide for Android (over USB, or the download QR code; then
+  connecting over USB or Wi-Fi, and what to do when Play Protect blocks it, the cable only charges or *Allow USB
+  debugging?* never appears) and for iPhone / iPad (the Safari web app, with the reason when Wi-Fi & Tailscale is off,
+  and a link to the native Xcode app), with the buttons that do each step.
+
 - Pairing an Android phone over Wi-Fi without scanning: **Pair a phone over Wi-Fi** now also shows a six-digit code and
   the computer's addresses. In the app, **Enter code** (on the "PC not connected" screen and in the page overview) takes
   the address and the code, shows the check code of the certificate it found, and pairs once you confirm it matches the

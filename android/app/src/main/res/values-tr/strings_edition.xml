@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Bildirimler ve müzik için tam uygulama gerekir</string>
+    <string name="bridge_full_needed">Bu, bir tarayıcının yükleyebildiği standart Nookpad uygulamasıdır. Bu telefonun bildirimlerini Mac\'te ve müziğini Şimdi çalıyor\'da göstermek için tam uygulama gerekir; Google Play Protect onu indirme olarak engeller ama USB üzerinden engellemez: telefonu Mac\'e takın ve Nookpad ayarları › Telefon › Telefon köprüsü\'nde Tam uygulamayı yükle\'ye tıklayın. Ayarlarınız ve eşleştirme korunur.</string>
+</resources>

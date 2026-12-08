@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">सूचनाओं और संगीत के लिए पूरा ऐप चाहिए</string>
+    <string name="bridge_full_needed">यह Nookpad का स्टैंडर्ड ऐप है, जिसे ब्राउज़र से इंस्टॉल किया जा सकता है। इस फ़ोन की सूचनाएँ Mac पर, और इसका संगीत Now playing में दिखाने के लिए पूरा ऐप चाहिए, जिसे Google Play Protect डाउनलोड के रूप में रोकता है पर USB से नहीं: फ़ोन को Mac से जोड़ें और Nookpad सेटिंग्स › फ़ोन › फ़ोन ब्रिज में पूरा ऐप इंस्टॉल करें पर क्लिक करें। आपकी सेटिंग्स और पेयरिंग बनी रहती हैं।</string>
+</resources>

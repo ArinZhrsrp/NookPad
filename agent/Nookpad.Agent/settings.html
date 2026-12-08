@@ -167,6 +167,17 @@ textarea { width: 100%; resize: vertical; }
 .pair-qr { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pair-qr img { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; }
 .pair-qr.expired img { opacity: .15; }
+.bridge-full { margin: 0 0 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--warn); font-size: 13px; }
+.install-guide { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; align-items: start; }
+.install-os { border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.install-os h4 { margin: 0; font-size: 15px; }
+.install-os ol, .install-os ul { margin: 0; padding-inline-start: 20px; font-size: 13px; color: var(--muted); display: grid; gap: 4px; }
+.install-way { margin: 4px 0 0; font-size: 13px; font-weight: 600; }
+.install-dl { display: flex; gap: 12px; align-items: flex-start; }
+.install-dl img { width: 120px; flex: none; aspect-ratio: 1; background: #fff; border-radius: 8px; padding: 4px; }
+.install-link { font-size: 12px; overflow-wrap: anywhere; }
+.install-trouble summary { cursor: pointer; font-size: 13px; }
+.install-trouble ul { margin-top: 6px; }
 .pair-qr ol { text-align: start; margin: 0; padding-inline-start: 18px; font-size: 13px; color: var(--muted); }
 .webapp-code { font: 600 34px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .25em; }
 .webapp-code.expired { opacity: .3; text-decoration: line-through; }
@@ -595,6 +606,7 @@ body.solo #general > h2, body.solo #general > .lead { display: none; }
   #nav { position: static; top: auto; max-height: 45vh; overflow-y: auto; }
   nav { position: static; flex-direction: column; overflow-y: auto; max-height: 45vh; }
   .grid2 { grid-template-columns: 1fr; }
+  .install-guide { grid-template-columns: 1fr; }
   .deck { --cols: 3 !important; }
 }
 </style>
@@ -1112,6 +1124,11 @@ try {
         <p class="hint" style="margin:0 0 12px" data-i18n="s.bridge.hint">Share what you copy between this Mac and the paired phone (off by default). The text goes only to your own phone over the Nookpad link and is not stored. The Nookpad app has its own Phone bridge switch, and both must be on.</p>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" data-bind="bridge.clipboard" aria-labelledby="bridgeClipboardLabel"><span></span></label> <span id="bridgeClipboardLabel" data-i18n="s.bridge.clipboard">Share the clipboard with the phone (plain text, both ways)</span></div>
         <p id="bridgeRefused" hidden style="margin:4px 0 8px;font-size:13px;color:var(--warn)" data-i18n="s.bridge.refused">macOS gave Nookpad no text from the clipboard, so what you copy is not reaching the phone. Allow Nookpad to paste in System Settings › Privacy &amp; Security.</p>
+        <!-- the standard app (a browser download) has no notification listener: Play Protect blocks a downloaded one -->
+        <div id="bridgeFullApp" class="bridge-full" hidden>
+          <p style="margin:0" data-i18n="s.bridge.fullNeeded">This phone has the standard Nookpad app, the one a browser downloads. Phone notifications need the full app: plug the phone in and click Install the full app. Your settings and pairing stay, and clipboard sharing works with either app.</p>
+          <div class="row" style="margin-top:8px"><button class="btn primary sm" id="bridgeInstallFull" data-i18n="s.bridge.installFull">Install the full app</button><span class="hint" id="bridgeInstallFullText" aria-live="polite"></span></div>
+        </div>
         <div class="row" style="margin-bottom:8px"><label class="switch"><input type="checkbox" id="bridgeNotifications" data-bind="bridge.notifications" aria-labelledby="bridgeNotificationsLabel"><span></span></label> <span id="bridgeNotificationsLabel" data-i18n="s.bridge.notifications">Show phone notifications on this Mac (calls, messages and the apps you choose on the phone)</span></div>
         <label class="check"><input type="checkbox" id="bridgeCopyCodes" data-bind="bridge.copyCodes"> <span data-i18n="s.bridge.copyCodes">Copy one-time codes from messages to this Mac's clipboard</span></label>
         <div class="row" style="margin-top:8px"><button class="btn sm" id="bridgeTest" onclick="bridgeTest()" data-i18n="s.bridge.test">Send a test notification</button></div>
@@ -1195,6 +1212,63 @@ try {
         </div>
       </div>
 
+      <!-- Installing is where people get stuck: one guide per kind of device, with the buttons that do each step -->
+      <div class="card" data-area="system" id="installCard">
+        <h3 data-i18n="s.install.title">Install the app</h3>
+        <p class="hint" style="margin:0 0 12px" data-i18n="s.install.lead">Installing the app is where most people get stuck, more than connecting. Pick your device and follow its steps.</p>
+        <div class="install-guide">
+          <div class="install-os" id="installAndroid">
+            <h4 data-i18n="s.install.android">Android</h4>
+            <b data-i18n="s.install.a.step1">1. Install the app</b>
+            <p class="install-way" data-i18n="s.install.a.usbWay">Way 1: over USB (recommended)</p>
+            <ol>
+              <li data-i18n="s.install.a.usb1">Turn on USB debugging: Settings › About phone › tap Build number 7 times, then Settings › System › Developer options › USB debugging. On Xiaomi, also turn on Install via USB and USB debugging (Security settings).</li>
+              <li data-i18n="s.install.a.usb2">Plug the phone into this computer with a data cable, unlock it and tap Allow when it asks Allow USB debugging?</li>
+              <li data-i18n="s.install.a.usb3">Click Install the phone app. Over USB this is the full app, with Phone bridge notifications.</li>
+            </ol>
+            <div class="row"><button class="btn primary sm" id="installGuideApp" data-i18n="s.conn.installApp">Install the phone app</button><span class="hint" id="installGuideAppText" aria-live="polite"></span></div>
+            <p class="install-way" data-i18n="s.install.a.dlWay">Way 2: download it in the phone's browser</p>
+            <div class="install-dl">
+              <img id="installApkQr" alt="Download the Nookpad app" hidden>
+              <div>
+                <ol>
+                  <li data-i18n="s.install.a.dl1">Scan this QR code with the phone's camera and open the link (or type the address below in the phone's browser).</li>
+                  <li data-i18n="s.install.a.dl2">Open the downloaded file and tap Install. If Android asks, allow the browser to install apps.</li>
+                </ol>
+                <a id="installApkLink" class="install-link" target="_blank" rel="noopener"></a>
+                <p class="hint" style="margin:6px 0 0" data-i18n="s.install.a.dlNote">This is the standard app, which Google Play Protect does not block. Phone bridge notifications need the full app: install it over USB later (Way 1); it goes over the standard one and keeps your settings.</p>
+              </div>
+            </div>
+            <b data-i18n="s.install.a.step2">2. Connect</b>
+            <ol>
+              <li data-i18n="s.install.a.conn1">Over USB the panel connects by itself while the cable is in.</li>
+              <li data-i18n="s.install.a.conn2">Without a cable: turn on Wi-Fi &amp; Tailscale, then click Pair a phone over Wi-Fi and scan its QR code, or tap Enter code in the app and type the six-digit code.</li>
+            </ol>
+            <div class="row"><button class="btn sm" id="installGuidePair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button></div>
+            <details class="install-trouble">
+              <summary data-i18n="s.install.trouble">If it does not work</summary>
+              <ul>
+                <li data-i18n="s.install.t.playProtect">Play Protect blocked the app: download it from the QR code above (the standard app, which it does not block), or install it over USB.</li>
+                <li data-i18n="s.install.t.charging">The phone only charges: try another cable (some carry power only) and choose File transfer in the phone's USB notification.</li>
+                <li data-i18n="s.install.t.noPrompt">Allow USB debugging? never appears: unlock the phone, unplug and plug it in again, and check that USB debugging is on. If it still does not appear, tap Revoke USB debugging authorisations in Developer options and plug in again.</li>
+              </ul>
+            </details>
+          </div>
+          <div class="install-os" id="installIos">
+            <h4 data-i18n="s.install.ios">iPhone / iPad</h4>
+            <p class="hint" style="margin:0" data-i18n="s.install.i.lead">No app to install: the panel runs in Safari as a web app on the Home Screen. It needs Wi-Fi &amp; Tailscale turned on.</p>
+            <ol>
+              <li data-i18n="s.install.i.s1">Click Add an iPhone or iPad, scan the first QR code with the iPhone's camera and allow the profile download.</li>
+              <li data-i18n="s.webapp.step1b">Open Settings › Profile Downloaded and tap Install.</li>
+              <li data-i18n="s.install.i.s3">Open Settings › General › About › Certificate Trust Settings and turn on Nookpad.</li>
+              <li data-i18n="s.install.i.s4">Scan the second QR code to open Nookpad in Safari, then tap Share › Add to Home Screen.</li>
+              <li data-i18n="s.install.i.s5">Open Nookpad from the Home Screen and type the six-digit code shown in the dialog.</li>
+            </ol>
+            <div class="row"><button class="btn primary sm" id="installGuideIos" disabled data-i18n="s.webapp.add">Add an iPhone or iPad (Safari)</button><span class="hint" id="installGuideIosHint"></span></div>
+            <p class="hint" style="margin:10px 0 0"><span data-i18n="s.install.i.native">There is also a native iPhone and iPad app, built with Xcode on a Mac:</span> <a href="https://github.com/ArinZhrsrp/NookPad/blob/main/ios/Nookpad/README.md" target="_blank" rel="noopener">ios/Nookpad/README.md</a></p>
+          </div>
+        </div>
+      </div>
       <div class="card" data-area="system">
         <h3 data-i18n="s.conn.title">Phone connection</h3>
         <div class="grid2">
@@ -3154,6 +3228,10 @@ function renderWebAppButton() {
   const key = ready ? 's.webapp.lead' : lanInfo.webPortProblem && lanInfo.active ? 's.webapp.portProblem' : 's.webapp.needsWifi';
   $('webAppHint').dataset.i18n = key;
   $('webAppHint').textContent = t(key, { port: lanInfo.webPort });
+  // the same button in Install the app, with the reason it is off next to it (nothing to say when it is on)
+  $('installGuideIos').disabled = !ready;
+  const guideKey = ready ? '' : key === 's.webapp.needsWifi' ? 's.install.i.off' : key; // the Wi-Fi card is below this one
+  $('installGuideIosHint').textContent = guideKey && t(guideKey, { port: lanInfo.webPort });
 }
 async function removeWebApp(ph, label) {
   if (!confirm(t('s.webapp.removeConfirm', { name: label }))) return;
@@ -3290,17 +3368,45 @@ function renderCalendars() {
     h('input', { type: 'color', value: c.color || CAL_COLORS[i % CAL_COLORS.length], title: 'Colour', oninput: (e) => { c.color = e.target.value; changed(); } }),
     h('button', { class: 'btn sm danger', onclick: () => { cfg.calendars.splice(i, 1); renderCalendars(); changed(); } }, t('s.js.remove')))));
 }
-$('installApp').onclick = async () => {
-  $('installApp').disabled = true;
-  $('appMissingText').textContent = tc('downloading and installing… (allow it on the phone if it asks)');
+// Install the phone app (the full one, over USB): the Phone connection card's button and the Install the app guide's
+async function installPhoneApp(button, text) {
+  button.disabled = true;
+  text.textContent = tc('downloading and installing… (allow it on the phone if it asks)');
   try {
     const r = await fetch('/api/phone/install', { method: 'POST' });
     const j = await r.json().catch(() => ({}));
-    $('appMissingText').textContent = r.ok ? tc('Installed — the panel opens in a few seconds') : (j.error || tc('Could not install it'));
-  } catch (_) { $('appMissingText').textContent = 'Could not install it'; }
-  $('installApp').disabled = false;
+    text.textContent = r.ok ? tc('Installed — the panel opens in a few seconds') : (j.error || tc('Could not install it'));
+  } catch (_) { text.textContent = tc('Could not install it'); }
+  button.disabled = false;
+  setTimeout(loadInfo, 4000);
+}
+$('installApp').onclick = () => installPhoneApp($('installApp'), $('appMissingText'));
+$('installGuideApp').onclick = () => installPhoneApp($('installGuideApp'), $('installGuideAppText'));
+// the full app over the standard one (Phone bridge notifications); adb is not what Play Protect blocks
+$('bridgeInstallFull').onclick = async () => {
+  const button = $('bridgeInstallFull'), text = $('bridgeInstallFullText');
+  button.disabled = true;
+  text.textContent = t('s.bridge.installFullBusy');
+  try {
+    const r = await fetch('/api/phone/install-full', { method: 'POST' });
+    const j = await r.json().catch(() => ({}));
+    text.textContent = r.ok ? t('s.bridge.installFullDone') : (j.error || tc('Could not install it'));
+  } catch (_) { text.textContent = tc('Could not install it'); }
+  button.disabled = false;
   setTimeout(loadInfo, 4000);
 };
+// Install the app › Way 2: the standard APK of this agent's version, which a browser may download (Play Protect does not block it)
+async function loadAppDownload() {
+  try {
+    const r = await (await fetch('/api/phone/app-download')).json();
+    const img = $('installApkQr');
+    img.src = 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(r.qr)));
+    img.alt = t('s.pair.downloadQr');
+    img.hidden = false;
+    $('installApkLink').href = $('installApkLink').textContent = r.url;
+  } catch (_) { }
+}
+loadAppDownload();
 // Photo frame: show the fields of the chosen source; the Immich album list is only fetched on request
 let immichAlbums = [];   // the last list the agent sent; the chosen album is shown against it, also after Apply JSON or Revert
 let immichFor = '';      // the address and key that list was loaded with (compared in memory, never put in the page)
@@ -5148,6 +5254,12 @@ async function loadInfo() {
     const shown = document.body.classList.contains('solo') ? document.querySelector('#general .card:not(.solo-off)') : null;
     if (shown && (shown.hidden || shown.style.display === 'none')) route();
     $('bridgeRefused').hidden = !(osName === 'macos' && i.bridgeRefused);
+    // a standard app (the browser download) has no notification listener: offer the full one, installed over USB
+    $('bridgeFullApp').hidden = i.appEdition !== 'standard';
+    $('bridgeInstallFull').disabled = !i.usbConnected;
+    const fullText = $('bridgeInstallFullText'), usbFirst = t('s.bridge.installFullUsb');
+    if (!i.usbConnected && !fullText.textContent) fullText.textContent = usbFirst;
+    else if (i.usbConnected && fullText.textContent === usbFirst) fullText.textContent = '';
     $('adbFound').textContent = i.adb ? t('s.conn.adbFound', { path: i.adb }) : t('s.conn.adbNotFound') + ' — ' + ({ linux: 'sudo apt install adb', macos: 'brew install android-platform-tools' }[osName] || 'winget install Google.PlatformTools');
     $('appMissing').hidden = !(i.appMissing && i.appMissing.length);
     $('usbProblem').hidden = !i.usbProblem;
@@ -5530,6 +5642,8 @@ refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
 $('webAppAdd').onclick = addWebApp;
+$('installGuidePair').onclick = pairOverWifi;
+$('installGuideIos').onclick = addWebApp;
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
 $('whNotify').onclick = whTry(() => postJson('/api/notify', { title: 'Nookpad', text: tc('Hello from the settings page'), level: 'ok' }), 'Sent — look at the phone');
@@ -5591,7 +5705,7 @@ const TOP_GROUPS = [
   { id: 'layout', key: 's.area.layout', rows: ['#pages', '#shortcuts', '#rules', 'appearance', 'control'] },
   { id: 'widgets', key: 's.area.widgets', rows: ['weather', 'calendars', 'quotas'] },
   { id: 'apps', key: 's.area.apps', rows: ['discord', 'steam', 'obs'] },
-  { id: 'phone', key: 's.area.phone', rows: ['conn', 'phones', 'wifi', 'night', 'battery', 'kiosk', 'bridge'] },
+  { id: 'phone', key: 's.area.phone', rows: ['install', 'conn', 'phones', 'wifi', 'night', 'battery', 'kiosk', 'bridge'] },
 ];
 const PINNED = TOP_GROUPS.flatMap((g) => g.rows.filter((r) => !r.startsWith('#')));
 // settings listed last, under Advanced, out of their area's group

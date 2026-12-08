@@ -236,7 +236,9 @@ Last updated: 2026-11-26 (Nookpad 0.9.30).
   and ongoing media. The app holds up to 20 unsent notifications in memory. At the next delivery attempt, it discards
   entries at least two minutes old. Notification contents stay out of the phone's log and storage. If you enable
   `NookpadBridge` debug logging with adb, the phone can log app package names and call flags, including for skipped calls.
-  Until you turn the switch on, the app does not even appear in Android's Notification access list.
+  Until you turn the switch on, the app does not even appear in Android's Notification access list. The standard app
+  (`Nookpad-<version>.apk`, the browser download) has no notification listener at all and cannot read notifications or
+  the phone's media sessions; only the full app (`Nookpad-full-<version>.apk`, installed over USB) can.
 - **Sound levels for the Control Deck** (Linux): off by default; turned on with **Show sound levels on Linux**
   (Settings › General › Control Deck). While a phone shows a Control Deck widget with level meters, the
   agent reads what each output and each playing application plays with `parec` (8 kHz), keeps only the loudest sample

@@ -66,6 +66,9 @@ def check_languages():
     for code in sorted(codes - {'en'}):
         folder = android_folders.get(code, code)
         android_strings = values(res / f'values-{folder}/strings.xml', 'string')
+        # the strings kept in files of their own (strings_pair_code.xml, strings_edition.xml, ...) are translated too
+        for extra in sorted(res.glob('values/strings_*.xml')):
+            check_placeholders(values(extra, 'string'), values(res / f'values-{folder}/{extra.name}', 'string'), r'%[0-9]+\$[sd]', (code, extra.name))
         tray_strings = values(agent / f'TrayStrings.{culture[code]}.resx', 'data', 'value')
         check_placeholders(android, android_strings, r'%[0-9]+\$[sd]', code)
         check_placeholders(windows, tray_strings, r'\{[0-9]+\}', code)
@@ -112,3 +115,29 @@ def check_languages():
 
 
 check_languages()
+
+
+def check_editions():
+    """The two Android APKs: the standard one (a browser download) must not declare what Play Protect blocks there."""
+    app = root / 'android/app'
+    blocked = ('BIND_NOTIFICATION_LISTENER_SERVICE', 'BIND_ACCESSIBILITY_SERVICE', 'RECEIVE_SMS', 'READ_SMS', 'RECEIVE_MMS', 'RECEIVE_WAP_PUSH')
+    main = (app / 'src/main/AndroidManifest.xml').read_text(encoding='utf-8')
+    assert not [b for b in blocked if b in main], 'src/main/AndroidManifest.xml declares what Play Protect blocks; move it to src/full'
+    assert not (app / 'src/standard/AndroidManifest.xml').exists() or not [b for b in blocked if b in (app / 'src/standard/AndroidManifest.xml').read_text(encoding='utf-8')]
+    assert 'PhoneNotificationListener' in (app / 'src/full/AndroidManifest.xml').read_text(encoding='utf-8'), 'the full edition lost its listener'
+    gradle = (app / 'build.gradle.kts').read_text(encoding='utf-8')
+    for name in blocked:
+        assert f'android.permission.{name}' in gradle, f'the Gradle sideload check misses {name}'
+    release = (root / '.github/workflows/release.yml').read_text(encoding='utf-8')
+    assert 'app-standard-release.apk "../dist/Nookpad-${{ needs.version.outputs.version }}.apk"' in release, 'release.yml: the standard APK is not Nookpad-<v>.apk'
+    assert 'app-full-release.apk "../dist/Nookpad-full-${{ needs.version.outputs.version }}.apk"' in release, 'release.yml: the full APK is not Nookpad-full-<v>.apk'
+    assert "-name '*.apk' | wc -l)\" -eq 2" in release, 'release.yml must ship exactly the two APKs'
+    # what a browser downloads is the standard app; what adb installs is the full one
+    program = (root / 'agent/Nookpad.Agent/Program.cs').read_text(encoding='utf-8')
+    assert 'standardApkUrl = $"https://github.com/ArinZhrsrp/NookPad/releases/download/v{AppPaths.Version}/Nookpad-{AppPaths.Version}.apk"' in program, 'the pairing window\'s download QR must be the standard app'
+    for setup in ('setup.sh', 'setup.ps1'):
+        assert 'Nookpad-full-$ver.apk' in (root / setup).read_text(encoding='utf-8'), f'{setup}: the USB install must be the full app'
+    print('PASS: Android editions (standard manifest free of Play Protect blocklist; release, pairing and setup pick the right APK)')
+
+
+check_editions()

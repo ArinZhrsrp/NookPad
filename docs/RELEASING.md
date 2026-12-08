@@ -2,13 +2,24 @@
 
 1. Update `agent/Nookpad.Agent/Nookpad.Agent.csproj`, Android `versionName` and its increasing `versionCode`.
 2. Add dated release notes to `CHANGELOG.md`; update README and demo catalog counts when widgets/templates change.
-3. Run `python tools/check-release.py`, `./gradlew lintDebug assembleDebug` in `android`, the agent tests, `npm test` in `tools/ui-tests`, and
+3. Run `python tools/check-release.py`, `./gradlew lintStandardDebug assembleStandardDebug assembleFullDebug testStandardDebugUnitTest` in `android`, the agent tests, `npm test` in `tools/ui-tests`, and
    `pwsh tools/test-install-apk.ps1` on Windows. Build and verify the release-signed APK.
 4. Commit the reviewed scope, push `main`, and wait for the build and Pages workflows to pass.
 5. Run the **release** workflow on that commit. Use a draft for artifact review, or publish after the gates pass.
 
+The app ships as two APKs built from the same code, with the same application id, signing key and `versionCode`, so
+either installs over the other: `Nookpad-<version>.apk`, the **standard** edition, and `Nookpad-full-<version>.apk`, the
+**full** one (Gradle flavors `standard` and `full`). Google Play Protect blocks, with no "Install anyway", an app downloaded
+in a browser or a chat app that declares a notification listener (or SMS, MMS, WAP push or accessibility permissions), so
+the standard APK has none of them: it is what the README's releases page and the pairing window's download QR code offer.
+The full one adds the Phone bridge notification listener (`android/app/src/full/AndroidManifest.xml`); `adb install` is not
+blocked, so the agent's USB installs and updates, `setup.ps1`/`setup.sh` and `scripts/install.*` use it. Each phone keeps
+its edition across updates (the app sends `X-Nookpad-Edition`). Building a standard variant fails if its merged manifest
+gains a blocked permission (`check<Variant>SideloadManifest` in `android/app/build.gradle.kts`), the release job checks the
+built APK with `aapt2`, and `tools/check-release.py` checks the sources and the asset names.
+
 The release workflow reuses the build checks, then tests and smoke-runs the agent on native Windows x64/ARM64,
-Linux x64/ARM64, and macOS ARM64/Intel runners. It builds the signed APK, signs the macOS agent with Nookpad's own certificate, creates
+Linux x64/ARM64, and macOS ARM64/Intel runners. It builds the two signed APKs, signs the macOS agent with Nookpad's own certificate, creates
 provenance attestations and SHA-256 checksums, and publishes the release notes from the changelog.
 The reusable artifact contract also checks the real upload/download boundary with transfer fixtures: exact release
 filenames and hashes, exclusion of debug intermediates, and the actual demo's Pages tar format. It never publishes

@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The standard edition (the download, without a notification listener): the Phone bridge screen says what needs the full app. -->
+    <string name="bridge_full_title">Notifications and music need the full app</string>
+    <string name="bridge_full_needed">This is the standard Nookpad app, the one a browser can install. Showing this phone\'s notifications on the Mac, and its music in Now playing, need the full app, which Google Play Protect blocks as a download but not over USB: plug the phone into the Mac and click Install the full app in Nookpad settings › Phone › Phone bridge. Your settings and pairing stay.</string>
+</resources>

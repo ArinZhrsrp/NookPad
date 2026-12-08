@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">알림과 음악에는 전체 앱이 필요합니다</string>
+    <string name="bridge_full_needed">이 앱은 브라우저에서 설치할 수 있는 표준 Nookpad 앱입니다. 이 휴대폰의 알림을 Mac에 표시하고 음악을 재생 중에 표시하려면 전체 앱이 필요합니다. 전체 앱은 다운로드하면 Google Play Protect가 차단하지만 USB로는 차단하지 않습니다. 휴대폰을 Mac에 연결하고 Nookpad 설정 › 휴대폰 › 휴대폰 브리지에서 전체 앱 설치를 클릭하세요. 설정과 페어링은 그대로 유지됩니다.</string>
+</resources>

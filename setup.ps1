@@ -492,8 +492,11 @@ function Install-Nookpad {
                     # The phone app is optional: a failed download or checksum skips it, and the agent (already
                     # installed and stopped for the update) still starts below.
                     try {
-                        $apk = Join-Path $temp "Nookpad-$ver.apk"
-                        Get-Download "$base/Nookpad-$ver.apk" $apk
+                        # the full app (Phone bridge notifications): Play Protect blocks it only as a download, not
+                        # over USB. A release from before the two editions has only Nookpad-<v>.apk, a full one.
+                        $apk = Join-Path $temp "Nookpad-full-$ver.apk"
+                        try { Get-Download "$base/Nookpad-full-$ver.apk" $apk }
+                        catch { $apk = Join-Path $temp "Nookpad-$ver.apk"; Get-Download "$base/Nookpad-$ver.apk" $apk }
                         Assert-Checksum $apk $sums
                         $phoneDone = Install-PhoneApp $adb $apk $device
                     } catch {

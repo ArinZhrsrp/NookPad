@@ -60,7 +60,9 @@ jobs:
         run: |
           if [ -z "$KEYSTORE" ]; then echo "::error::add the NOOKPAD_KEYSTORE_BASE64 secret (see the top of release.yml)"; exit 1; fi
           echo "$KEYSTORE" | base64 -d > "$RUNNER_TEMP/release.keystore"
-      - name: Build the release APK
+      # Two editions, one key and versionCode: Nookpad-<v>.apk (standard, no notification listener, which Play Protect
+      # blocks in a download) and Nookpad-full-<v>.apk (Phone bridge notifications; installed over USB)
+      - name: Build the release APKs
         working-directory: android
         env:
           NOOKPAD_STORE_FILE: ${{ runner.temp }}/release.keystore
@@ -69,9 +71,19 @@ jobs:
           NOOKPAD_KEY_PASSWORD: ${{ secrets.NOOKPAD_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew assembleRelease --console=plain
+          ./gradlew assembleStandardRelease assembleFullRelease testStandardReleaseUnitTest --console=plain
           mkdir -p ../dist
-          cp app/build/outputs/apk/release/app-release.apk "../dist/Nookpad-${{ needs.version.outputs.version }}.apk"
+          cp app/build/outputs/apk/standard/release/app-standard-release.apk "../dist/Nookpad-${{ needs.version.outputs.version }}.apk"
+          cp app/build/outputs/apk/full/release/app-full-release.apk "../dist/Nookpad-full-${{ needs.version.outputs.version }}.apk"
+      - name: Check the standard APK's manifest
+        run: |
+          # the Gradle check reads the merged manifest; this reads the APK that ships
+          aapt2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -n1)
+          if "$aapt2" dump xmltree --file AndroidManifest.xml "dist/Nookpad-${{ needs.version.outputs.version }}.apk" \
+              | grep -E 'BIND_NOTIFICATION_LISTENER_SERVICE|BIND_ACCESSIBILITY_SERVICE|RECEIVE_SMS|READ_SMS|RECEIVE_MMS|RECEIVE_WAP_PUSH'; then
+            echo "::error::the standard APK declares something Play Protect blocks in a download"; exit 1
+          fi
+          "$aapt2" dump xmltree --file AndroidManifest.xml "dist/Nookpad-full-${{ needs.version.outputs.version }}.apk" | grep -q PhoneNotificationListener
       - name: Remove the signing key
         if: always()
         run: rm -f "$RUNNER_TEMP/release.keystore"
@@ -206,12 +218,14 @@ jobs:
       - name: Checksums
         working-directory: dist
         run: |
-          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 11
+          test "$(find . -maxdepth 1 -type f | wc -l)" -eq 12
           test "$(find . -maxdepth 1 -type f -name '*.zip' | wc -l)" -eq 6
           test -f "NookpadAgent-${{ needs.version.outputs.version }}-win-arm64.zip"
           test "$(find . -maxdepth 1 -type f -name '*.dmg' | wc -l)" -eq 2
           test "$(find . -maxdepth 1 -type f -name '*-setup.exe' | wc -l)" -eq 1
-          test "$(find . -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 1
+          test "$(find . -maxdepth 1 -type f -name '*.apk' | wc -l)" -eq 2
+          test -f "Nookpad-${{ needs.version.outputs.version }}.apk"
+          test -f "Nookpad-full-${{ needs.version.outputs.version }}.apk"
           sha256sum * > "SHA256SUMS-${{ needs.version.outputs.version }}.txt"
           cat "SHA256SUMS-${{ needs.version.outputs.version }}.txt"
       - name: Release notes from CHANGELOG.md

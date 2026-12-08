@@ -638,9 +638,12 @@ main() {
       if read_usb_install_policy "$ignore_list"; then device="$(select_phone "$ignore_list")"
       else caution 'Phone app skipped: this agent could not read the USB ignore settings.'; device=""; fi
       if [ -n "$device" ]; then
-        apk="$tmp/Nookpad-$ver.apk"
-        if ! download "$base/Nookpad-$ver.apk" "$apk"; then
-          caution "Phone app skipped: the download failed ($base/Nookpad-$ver.apk)."
+        # the full app (Phone bridge notifications): Play Protect blocks it only as a download, not over USB. A release
+        # from before the two editions has only Nookpad-<v>.apk, which is a full one.
+        apk="$tmp/Nookpad-full-$ver.apk"
+        download "$base/Nookpad-full-$ver.apk" "$apk" || { apk="$tmp/Nookpad-$ver.apk"; download "$base/Nookpad-$ver.apk" "$apk"; } || apk=""
+        if [ -z "$apk" ]; then
+          caution "Phone app skipped: the download failed ($base/Nookpad-full-$ver.apk)."
         elif ! check_sum "$apk" "$sums"; then
           caution 'Phone app skipped: the APK could not be verified.'
         elif install_phone_app "$apk" "$device"; then

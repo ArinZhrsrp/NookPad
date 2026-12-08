@@ -18,8 +18,10 @@ object BridgeEntryPoints {
     /** Syncs both clipboard entry points and the notification listener to their switches. Safe to call often. */
     fun update(context: Context) {
         setEnabled(context, BridgePrefs.clipboardEnabled(context))
-        setComponent(context.packageManager, ComponentName(context, PhoneNotificationListener::class.java),
-            BridgePrefs.notificationsEnabled(context) || BridgePrefs.phoneMediaEnabled(context))
+        // the standard edition does not declare the listener, and the package manager throws for a component it does not have
+        if (BuildConfig.PHONE_BRIDGE_NOTIFICATIONS)
+            setComponent(context.packageManager, ComponentName(context, PhoneNotificationListener::class.java),
+                BridgePrefs.notificationsEnabled(context) || BridgePrefs.phoneMediaEnabled(context))
     }
 
     /** Safe to call on every resume: a component already in the wanted state is not touched (each change is written to disk). */

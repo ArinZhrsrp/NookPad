@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Meldingen en muziek hebben de volledige app nodig</string>
+    <string name="bridge_full_needed">Dit is de standaard Nookpad-app, die een browser kan installeren. De meldingen van deze telefoon op de Mac tonen, en zijn muziek in Nu aan het spelen, vraagt om de volledige app, die Google Play Protect als download blokkeert maar niet via USB: sluit de telefoon aan op de Mac en klik op Volledige app installeren in Nookpad-instellingen › Telefoon › Telefoonbrug. Je instellingen en koppeling blijven.</string>
+</resources>

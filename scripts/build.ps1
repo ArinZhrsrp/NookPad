@@ -1,7 +1,8 @@
 <#
 .SYNOPSIS
   Builds release artifacts into dist\:
-    Nookpad-<version>.apk               Android panel (release-signed if a key is configured)
+    Nookpad-<version>.apk               Android panel, standard edition: what a browser downloads (release-signed if a key is configured)
+    Nookpad-full-<version>.apk          Android panel, full edition: Phone bridge notifications, installed over USB
     NookpadAgent-<version>-<rid>.zip    agent for win-x64, linux-x64, linux-arm64, osx-arm64, osx-x64 (self-contained: no .NET runtime needed)
 #>
 $ErrorActionPreference = 'Stop'
@@ -13,9 +14,10 @@ $version = ([xml](Get-Content (Join-Path $root 'agent\Nookpad.Agent\Nookpad.Agen
 
 Write-Host "==> Android APK ($version)"
 Push-Location (Join-Path $root 'android')
-try { .\gradlew.bat assembleRelease --console=plain -q } finally { Pop-Location }
+try { .\gradlew.bat assembleStandardRelease assembleFullRelease --console=plain -q } finally { Pop-Location }
 if ($LASTEXITCODE) { throw 'Android release build failed' }
-Copy-Item (Join-Path $root 'android\app\build\outputs\apk\release\app-release.apk') (Join-Path $dist "Nookpad-$version.apk") -Force
+Copy-Item (Join-Path $root 'android\app\build\outputs\apk\standard\release\app-standard-release.apk') (Join-Path $dist "Nookpad-$version.apk") -Force
+Copy-Item (Join-Path $root 'android\app\build\outputs\apk\full\release\app-full-release.apk') (Join-Path $dist "Nookpad-full-$version.apk") -Force
 
 # Self-contained single-file builds for every supported system (no .NET runtime needed), as in release.yml.
 # Zip files lose the Unix executable bit; install.sh and the agent's updater set it again.

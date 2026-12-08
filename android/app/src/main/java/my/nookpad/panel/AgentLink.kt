@@ -608,6 +608,8 @@ class AgentLink(private val context: Context) {
         c.instanceFollowRedirects = false
         c.requestMethod = method
         c.setRequestProperty("X-Nookpad-App", appVersion) // lets the agent offer updates
+        // which APK to offer: "standard" (no notification listener) or "full"; an app without the header is a full one
+        c.setRequestProperty("X-Nookpad-Edition", BuildConfig.EDITION)
         c.setRequestProperty("X-Nookpad-Device", deviceId)
         c.setRequestProperty("X-Nookpad-Model", deviceModel)
         if (webViewInfo.isNotEmpty()) c.setRequestProperty("X-Nookpad-WebView", webViewInfo)

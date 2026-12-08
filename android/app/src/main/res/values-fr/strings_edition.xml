@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Les notifications et la musique demandent l’app complète</string>
+    <string name="bridge_full_needed">Ceci est l’app Nookpad standard, celle qu’un navigateur peut installer. Afficher les notifications de ce téléphone sur le Mac, et sa musique dans Lecture en cours, demande l’app complète, que Google Play Protect bloque en téléchargement mais pas par USB : branchez le téléphone au Mac et cliquez sur Installer l’app complète dans les réglages Nookpad › Téléphone › Passerelle téléphone. Vos réglages et le jumelage sont conservés.</string>
+</resources>

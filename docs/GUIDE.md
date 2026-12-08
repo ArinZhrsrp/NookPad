@@ -491,6 +491,14 @@ packet, it carries no password, so anyone on the same network who knows a MAC ad
 
 Share what you copy between the Mac and the phone. It starts with the clipboard.
 
+The Android app comes in two editions with the same settings and pairing: the **standard** app
+(`Nookpad-<version>.apk`), which is what a browser downloads, and the **full** app (`Nookpad-full-<version>.apk`), which
+setup and **Install the phone app** put on the phone over USB. Google Play Protect blocks a downloaded app that can read
+notifications, so only the full app has **notifications on the Mac** and **the phone's music in Now playing**; clipboard
+sharing and Send to Mac work in both. With the standard app the Phone bridge screen on the phone says so, and
+**Settings › Phone bridge** shows **Install the full app**: plug the phone in with USB debugging on and click it. The
+full app goes over the standard one without uninstalling.
+
 - Turn on **Settings › Phone bridge › Share the clipboard with the phone**. It is off by default, and while it is off
   the agent refuses everything the phone sends for it.
 - **Mac to phone:** copy plain text on the Mac and the paired phone's clipboard has it within about a second. Text over

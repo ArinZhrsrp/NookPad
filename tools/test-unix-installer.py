@@ -50,7 +50,7 @@ class InstallerTests(unittest.TestCase):
             (repo / 'scripts').mkdir(parents=True)
             (repo / 'dist').mkdir()
             shutil.copyfile(INSTALLER, repo / 'scripts/install.sh')
-            apk = repo / 'dist/Nookpad-fixture.apk'
+            apk = repo / 'dist/Nookpad-full-fixture.apk'
             apk.write_bytes(b'installer test fixture')
             if newer_sources:
                 android = repo / 'android'
@@ -60,11 +60,11 @@ class InstallerTests(unittest.TestCase):
                 os.utime(apk, (1, 1))
                 (android / 'gradlew').write_text(
                     '#!/bin/sh\n'
-                    'mkdir -p app/build/outputs/apk/release\n'
-                    'printf %s built > app/build/outputs/apk/release/app-release.apk\n',
+                    'mkdir -p app/build/outputs/apk/full/release\n'
+                    'printf %s built > app/build/outputs/apk/full/release/app-full-release.apk\n',
                     encoding='utf-8',
                 )
-                apk = android / 'app/build/outputs/apk/release/app-release.apk'
+                apk = android / 'app/build/outputs/apk/full/release/app-full-release.apk'
 
             commands = root / 'bin'
             commands.mkdir()

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The full edition (installed over USB): what the standard download leaves out because Play Protect blocks it there. -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- one lookup of the number of a call that rings, to show the contact's name on the Mac (asked only when notifications are on) -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
+
+    <application>
+        <!-- Phone bridge notifications: sees the phone's notifications to show them on the Mac. Disabled until the notification
+             switch is on (BridgeEntryPoints), so it is not in the system's Notification access list for anyone else. -->
+        <service
+            android:name=".PhoneNotificationListener"
+            android:enabled="false"
+            android:exported="true"
+            android:label="@string/bridge_title"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
+    </application>
+</manifest>

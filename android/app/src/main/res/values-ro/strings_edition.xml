@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Notificările și muzica au nevoie de aplicația completă</string>
+    <string name="bridge_full_needed">Aceasta este aplicația Nookpad standard, cea pe care o poate instala un browser. Afișarea notificărilor acestui telefon pe Mac și a muzicii lui în Se redă acum are nevoie de aplicația completă, pe care Google Play Protect o blochează ca descărcare, dar nu prin USB: conectează telefonul la Mac și apasă Instalează aplicația completă în setările Nookpad › Telefon › Punte cu telefonul. Setările și asocierea rămân.</string>
+</resources>

@@ -110,7 +110,7 @@ test('the settings page shows no English left in Vietnamese, with every section 
     'JSON', 'HTTPS', 'USB', 'Wi-Fi', 'MIDI', 'OSC', 'SPA', 'CodexBar', 'radio-browser.info',
     'SoundVolumeView', 'xdotool', 'wtype', 'soffice', 'POWERPNT', 'VS Code', 'Strip[0].Gain',
     // Wi-Fi and Tailscale are product names, so the section title stays the same in every language
-    'Wi-Fi & Tailscale',
+    'Wi-Fi & Tailscale', 'iPhone / iPad',
     // Open-Meteo forecast model names (and the agencies that run them) are proper names in every language
     'GFS (NOAA)', 'ECMWF IFS', 'ICON (DWD)', 'UKMO (Met Office)', 'GEM (ECCC)', 'CMA GRAPES',
     // an OBS/Home Assistant UI label the user looks for inside those programs, not our own interface text

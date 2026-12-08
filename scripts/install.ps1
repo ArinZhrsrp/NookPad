@@ -100,8 +100,9 @@ if ($Apk) {
     }
     if (-not $adb) { throw 'adb not found: winget install Google.PlatformTools' }
 
-    $built = Join-Path $root 'android\app\build\outputs\apk\release\app-release.apk'
-    $apkFile = @(Get-ChildItem (Join-Path $root 'dist') -Filter 'Nookpad-*.apk' -ErrorAction SilentlyContinue) +
+    # the full edition (Phone bridge notifications): over USB, Play Protect does not block it
+    $built = Join-Path $root 'android\app\build\outputs\apk\full\release\app-full-release.apk'
+    $apkFile = @(Get-ChildItem (Join-Path $root 'dist') -Filter 'Nookpad-full-*.apk' -ErrorAction SilentlyContinue) +
         @(Get-Item $built -ErrorAction SilentlyContinue) | Sort-Object LastWriteTime -Descending | Select-Object -First 1
     if (Test-Path (Join-Path $root 'android\gradlew.bat')) {
         # in a source checkout, an APK from an older release must not win over newer app sources
@@ -109,7 +110,7 @@ if ($Apk) {
         if ($BuildApk -or -not $apkFile -or $newestSource.LastWriteTime -gt $apkFile.LastWriteTime) {
             Write-Host '==> Building the APK'
             Push-Location (Join-Path $root 'android')
-            try { .\gradlew.bat assembleRelease --console=plain -q; if ($LASTEXITCODE) { throw "the Android build failed (exit code $LASTEXITCODE); the phone app was not updated" } } finally { Pop-Location }
+            try { .\gradlew.bat assembleFullRelease --console=plain -q; if ($LASTEXITCODE) { throw "the Android build failed (exit code $LASTEXITCODE); the phone app was not updated" } } finally { Pop-Location }
             $apkFile = Get-Item $built
         }
     }

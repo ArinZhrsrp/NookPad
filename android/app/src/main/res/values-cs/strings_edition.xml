@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Oznámení a hudba vyžadují plnou aplikaci</string>
+    <string name="bridge_full_needed">Toto je standardní aplikace Nookpad, kterou lze nainstalovat z prohlížeče. Zobrazení oznámení tohoto telefonu na Macu a jeho hudby v widgetu Právě hraje vyžaduje plnou aplikaci, kterou Google Play Protect při stažení blokuje, ale přes USB ne: připojte telefon k Macu a klikněte na Nainstalovat plnou aplikaci v nastavení Nookpad › Telefon › Most k telefonu. Nastavení i spárování zůstanou.</string>
+</resources>

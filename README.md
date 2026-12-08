@@ -128,7 +128,8 @@ The list on the left has the settings used most at the top (Layout, Widgets, App
 
 ### Step 3: Put the app on the phone and connect it
 
-Pick **one** of the ways: A or B for Android, C for iPhone or iPad.
+Pick **one** of the ways: A or B for Android, C for iPhone or iPad. The settings page walks through them too, under
+**Phone › Install the app**.
 
 #### Way A: USB cable (recommended)
 
@@ -138,8 +139,9 @@ Pick **one** of the ways: A or B for Android, C for iPhone or iPad.
    (Xiaomi, Redmi, POCO: also turn on *Install via USB* and *USB debugging (Security settings)*, then restart the phone.)
 3. Plug the phone into the computer with a **data** cable (some cables only charge).
 4. The phone asks **Allow USB debugging?** Tick *Always allow from this computer* and tap **Allow**.
-5. Setup installs the app on the phone by itself. If it didn't, open the settings page, go to **Phone › Phone
-   connection** and click **Install the phone app**.
+5. Setup installs the app on the phone by itself. If it didn't, open the settings page, go to **Phone › Install the
+   app** (or **Phone › Phone connection**) and click **Install the phone app**. Over USB this is the full app, with
+   Phone Bridge notifications.
 
 The phone now opens the panel every time you plug it in.
 
@@ -155,10 +157,11 @@ The phone now opens the panel every time you plug it in.
    - Scan the **left** code with the camera to download the app, and install it (Android asks once to allow
      installing apps from your browser). Skip this if the app is already installed.
 
-     > **"App blocked" by Google Play Protect, with no *Install anyway*?** Google blocks apps downloaded in a browser
-     > when they can read notifications (Nookpad's Phone Bridge can). Install it over USB instead: turn on USB
-     > debugging (Way A, steps 1 to 4), then click **Install the phone app** under **Phone › Phone connection**. Or turn
-     > off *Play Store › your profile › Play Protect › ⚙️ › Scan apps with Play Protect*, install, and turn it back on.
+     > This is the **standard** app, which Google Play Protect does not block. Google blocks apps downloaded in a
+     > browser when they can read notifications, so the standard app leaves out Phone Bridge notifications (and the
+     > phone's music in Now playing); everything else works. For those, install the **full** app over USB: turn on USB
+     > debugging (Way A, steps 1 to 4), plug the phone in and click **Install the full app** under **Phone › Phone
+     > bridge** (Mac). It goes over the standard app and keeps its settings and pairing.
    - Scan the **right** code, open the link and choose **Nookpad**.
 5. The phone shows a short code. Check it matches the code on the computer, then confirm.
 
@@ -231,7 +234,7 @@ long-press an empty spot, to see all pages at once.
 | Problem | Try this |
 |---|---|
 | The phone doesn't connect over USB | Use a data cable, accept *Allow USB debugging?* on the phone, and check **Phone › Phone connection**. |
-| Installing the app says *App blocked* (Google Play Protect) | Install it over USB: turn on USB debugging (Way A), then **Phone › Phone connection › Install the phone app**. Or turn off *Scan apps with Play Protect* in the Play Store while you install. |
+| Installing the app says *App blocked* (Google Play Protect) | You downloaded the full app (`Nookpad-full-<version>.apk`) or an app older than 0.10.7: download `Nookpad-<version>.apk`, the standard app, from the pairing window's QR code or the releases page, which Play Protect does not block. Or install over USB: turn on USB debugging (Way A), then **Phone › Install the app › Install the phone app**. |
 | The phone doesn't connect over Wi-Fi | Both on the same network? Allow Nookpad in the computer's firewall. Pair again for a fresh code. |
 | A shortcut that presses keys does nothing (macOS) | Allow **NookpadAgent** in *System Settings › Privacy & Security › Accessibility*. |
 | The settings page doesn't open | Nookpad isn't running: start it from the Start menu / Applications, or run setup again. |

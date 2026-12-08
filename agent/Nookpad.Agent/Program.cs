@@ -365,6 +365,8 @@ app.MapGet("/api/pair", (HttpRequest req, ConfigStore cfg) =>
 app.MapGet("/api/wake/macs", () => Results.Json(new { macs = WakeOnLan.LocalMacs() }));
 
 // Pairing without USB (see PairingCodes). Start and cancel are local only (settings page); the phone claims over Wi-Fi.
+// The app a browser downloads is the standard one: Play Protect blocks a downloaded APK with the full app's notification listener.
+var standardApkUrl = $"https://github.com/ArinZhrsrp/NookPad/releases/download/v{AppPaths.Version}/Nookpad-{AppPaths.Version}.apk";
 app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
 {
     if (!cfg.Get().Lan.Enabled || lanCert is null)
@@ -373,7 +375,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
     var hosts = Lan.Addresses();
     var fingerprint = Lan.Fingerprint(lanCert);
     var link = PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
-    var apk = $"https://github.com/ArinZhrsrp/NookPad/releases/download/v{AppPaths.Version}/Nookpad-{AppPaths.Version}.apk";
+    var apk = standardApkUrl;
     return Results.Json(new
     {
         enabled = true,
@@ -391,6 +393,8 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
         appQr = PairingCodes.Svg(apk),
     });
 });
+// Settings › Install the app: the download QR code works without Wi-Fi pairing (local only, the settings page).
+app.MapGet("/api/phone/app-download", () => Results.Json(new { url = standardApkUrl, qr = PairingCodes.Svg(standardApkUrl) }));
 app.MapPost("/api/pair/cancel", (long attempt, PairingCodes codes) => { codes.Cancel(attempt); return Results.Ok(); });
 app.MapGet("/api/pair/status", (PairingCodes codes) => Results.Json(new { claims = codes.Claims, codeLocked = codes.ShortLocked }));
 app.MapPost("/api/pair/claim", (HttpRequest req, ConfigStore cfg, PairingCodes codes) =>
@@ -458,6 +462,9 @@ app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg, HttpRequest req) 
 // Settings › General: install the phone app on a phone that does not have it yet (local only).
 app.MapPost("/api/phone/install", async (UpdateService upd) =>
     await upd.InstallAppAsync() is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
+// Settings › Phone bridge: the full app (Phone bridge notifications) over the standard one, on a phone on USB (local only).
+app.MapPost("/api/phone/install-full", async (UpdateService upd) =>
+    await upd.InstallFullAppAsync() is { } error ? Results.BadRequest(new { error }) : Results.Ok(new { ok = true }));
 app.MapPost("/api/update/check", async (UpdateService upd) => { await upd.CheckAsync(); return Results.Json(upd.Status()); });
 app.MapPost("/api/update/apply", (UpdateService upd) => { _ = Task.Run(() => upd.ApplyAsync()); return Results.Accepted(); });
 
@@ -645,6 +652,9 @@ app.MapGet("/api/info", (AdbReverse adb, ConfigStore cfg, SystemMonitor monitor)
     via = adb.Connected ? "USB" : ApprovalStore.PhoneConnected ? "Wi-Fi" : null,
     devices = adb.AllDevices,
     appMissing = adb.MissingApp,
+    // "standard" (no notification listener: Phone bridge notifications need the full app) or "full"; null before any app spoke
+    appEdition = UpdateService.AppEdition,
+    usbConnected = adb.Connected,
     usbProblem = adb.UsbProblem,
     webviewProblem = WebViewDoctor.DiagnoseRecent(PhoneRegistry.All(), DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()),
     // the clipboard bridge is on but macOS gives the agent no text (its paste privacy setting): the card says so

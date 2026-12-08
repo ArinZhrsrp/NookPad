@@ -69,15 +69,21 @@ On Linux CI, use `npx playwright install --with-deps chromium`. Playwright start
 On Windows, from the repository root:
 
 ```powershell
-.\scripts\build.ps1 # release APK + five agent archives in dist/
+.\scripts\build.ps1 # the two release APKs + five agent archives in dist/
 ```
 
 To build only the Android app with API compatibility lint:
 
 ```powershell
 cd android
-.\gradlew.bat lintDebug assembleDebug
+.\gradlew.bat lintStandardDebug assembleDebug
 ```
+
+The app has two editions (Gradle flavors, same id and key, so either installs over the other): `standard`, the APK a
+browser downloads, without the notification listener that Google Play Protect blocks in a download, and `full`, with Phone
+bridge notifications, installed over USB. `assembleDebug` builds both; to put the app on a phone you develop with, use
+`.\gradlew.bat installFullDebug` (`installStandardDebug` to try the standard one). A standard build fails if its manifest
+gains a permission Play Protect blocks (see `android/app/build.gradle.kts`).
 
 Run the Windows agent from the repository root:
 
@@ -90,8 +96,8 @@ On macOS or Linux, `./scripts/build.sh` turns a checkout into ready-to-run files
 a `.tar.gz` holding one executable on Linux. Pass a target (`osx-arm64`, `osx-x64`, `linux-x64`, `linux-arm64`) or `all`.
 The Windows `.exe` is built with `build.ps1` on Windows.
 
-On Linux or macOS, run the agent with `dotnet run --project agent/Nookpad.Agent -f net10.0` and build the APK
-with `cd android && ./gradlew assembleDebug`. On Windows, the explicit `-f` selects one of the project's two
+On Linux or macOS, run the agent with `dotnet run --project agent/Nookpad.Agent -f net10.0` and build the APKs
+with `cd android && ./gradlew assembleDebug` (or `./gradlew installFullDebug` onto a phone on USB). On Windows, the explicit `-f` selects one of the project's two
 target frameworks. Set `ANDROID_HOME` or `android/local.properties` (`sdk.dir`) to the Android SDK location.
 
 ### Demo data and media

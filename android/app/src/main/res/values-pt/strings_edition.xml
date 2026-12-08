@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">As notificações e a música precisam da app completa</string>
+    <string name="bridge_full_needed">Esta é a app Nookpad padrão, a que um navegador consegue instalar. Mostrar as notificações deste telemóvel no Mac, e a música dele em A reproduzir, precisa da app completa, que o Google Play Protect bloqueia como transferência mas não por USB: ligue o telemóvel ao Mac e clique em Instalar a app completa nas definições do Nookpad › Telemóvel › Ponte do telemóvel. As suas definições e o emparelhamento mantêm-se.</string>
+</resources>

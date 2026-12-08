@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bridge_full_title">Thông báo và nhạc cần ứng dụng đầy đủ</string>
+    <string name="bridge_full_needed">Đây là ứng dụng Nookpad tiêu chuẩn, bản mà trình duyệt có thể cài. Để hiện thông báo của điện thoại này trên Mac, và nhạc của nó trong Đang phát, cần ứng dụng đầy đủ, bản mà Google Play Protect chặn khi tải xuống nhưng không chặn qua USB: cắm điện thoại vào Mac và nhấp Cài ứng dụng đầy đủ trong cài đặt Nookpad › Điện thoại › Cầu nối điện thoại. Cài đặt và ghép nối của bạn vẫn giữ nguyên.</string>
+</resources>
