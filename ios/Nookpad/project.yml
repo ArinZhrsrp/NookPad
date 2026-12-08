@@ -1,7 +1,7 @@
 name: Nookpad
 
 options:
-  bundleIdPrefix: net.oxog.nookpad
+  bundleIdPrefix: my.nookpad
   deploymentTarget:
     iOS: "15.0"
   createIntermediateGroups: true

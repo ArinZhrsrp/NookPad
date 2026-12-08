@@ -79,6 +79,7 @@ New to Nookpad? Follow these steps once, in order. It takes about ten minutes.
 ### What you need
 
 - An **Android phone or tablet**, Android 5 or newer (6 or newer works best). An old phone is perfect.
+  An **iPhone** works too (iOS 15 or newer), but you build that app yourself on a Mac: see [Way C](#way-c-iphone-experimental).
 - A **computer** with Windows 10/11, macOS or Linux.
 - One of these, to connect the two:
   - a **USB data cable** (recommended: the phone also charges, wakes up and opens the panel when plugged in), or
@@ -127,7 +128,7 @@ The list on the left has the settings used most at the top (Layout, Widgets, App
 
 ### Step 3: Put the app on the phone and connect it
 
-Pick **one** of the two ways.
+Pick **one** of the ways: A or B for Android, C for iPhone.
 
 #### Way A: USB cable (recommended)
 
@@ -161,6 +162,40 @@ The phone now opens the panel every time you plug it in.
 The pairing code works once and for five minutes; click **Pair a phone over Wi-Fi** again for a new one. The phone and
 the computer must be on the same network. The first time, the computer's firewall may ask whether Nookpad may accept
 connections: allow it.
+
+#### Way C: iPhone (experimental)
+
+The iPhone app is not on the App Store, so you build it once on a **Mac** and put it on your iPhone with Xcode.
+You need a Mac with [Xcode](https://apps.apple.com/app/xcode/id497799835) 16 or newer, an Apple ID (a free one is
+enough) and a USB cable for the iPhone.
+
+1. **Get the code and the build tool.** In Terminal on the Mac:
+
+   ```sh
+   brew install xcodegen
+   git clone https://github.com/ArinZhrsrp/NookPad.git
+   cd NookPad/ios/Nookpad
+   xcodegen generate
+   open Nookpad.xcodeproj
+   ```
+
+2. **Sign in.** In Xcode, open *Settings › Accounts* and add your Apple ID. Click the **Nookpad** project, then the
+   **Nookpad** target › **Signing & Capabilities**, and pick your Apple ID under **Team**. If Xcode says the bundle
+   identifier is not available, change it to something of your own, such as `my.nookpad.ios.yourname`.
+3. **Prepare the iPhone.** Plug it into the Mac, unlock it and tap **Trust**. On iOS 16 or newer, turn on
+   *Settings › Privacy & Security › Developer Mode* and let the iPhone restart.
+4. **Install.** At the top of Xcode pick your iPhone as the device and press **Run** (▶). The first time, the
+   iPhone refuses to open the app: go to *Settings › General › VPN & Device Management*, tap your Apple ID and
+   **Trust** it, then open Nookpad again.
+5. **Pair.** On the computer, follow steps 1 to 3 of [Way B](#way-b-wi-fi-only-no-cable). In the iPhone app tap
+   **Scan the pairing QR code**, scan the **right** QR code, check that the code matches the one on the computer
+   and tap **Pair**. Allow **Local Network** access when the iPhone asks.
+
+After that the iPhone also works over the USB cable to the computer running Nookpad, as long as the app is open.
+
+> **Free Apple ID:** apps you install this way stop opening after **7 days**. Plug the iPhone into the Mac and press
+> **Run** in Xcode again to renew it. A paid Apple Developer account makes it last a year.
+> More detail: [ios/Nookpad/README.md](ios/Nookpad/README.md).
 
 > **Tip:** use both. Turn on Wi-Fi as in Way B and plug the phone in once: it then uses the cable when plugged in and
 > Wi-Fi when not.
