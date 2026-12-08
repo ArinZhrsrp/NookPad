@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Digitar código</string>
+    <string name="code_title">Parear com um código</string>
+    <string name="code_message">No computador, abra as configurações do Nookpad › Wi-Fi &amp; Tailscale › Parear telefone via Wi-Fi. Digite o endereço do computador e o código de seis dígitos mostrado lá.</string>
+    <string name="code_address_hint">Endereço do computador (ex.: 192.168.1.20)</string>
+    <string name="code_code_hint">Código de seis dígitos</string>
+    <string name="code_connect">Conectar</string>
+    <string name="code_invalid_address">Digite o endereço IP ou o nome do computador, com :porta se não for 8766.</string>
+    <string name="code_invalid_code">O código tem seis dígitos.</string>
+    <string name="code_connecting">Conectando a %1$s…</string>
+    <string name="code_not_found">Nenhum computador encontrado em %1$s. Confira o endereço e se o telefone e o computador estão na mesma rede (ou ambos no Tailscale).</string>
+    <string name="code_port_closed">%1$s está lá, mas nada responde na porta %2$d. Nas configurações do Nookpad no computador, ative Wi-Fi &amp; Tailscale, salve e reinicie, e confira a porta.</string>
+    <string name="code_not_nookpad">Algo respondeu em %1$s, mas não é o Nookpad. Confira o endereço e a porta.</string>
+    <string name="code_check_title">Compare os códigos de verificação</string>
+    <string name="code_check_before">Este telefone alcançou %1$s. O código de verificação dele é:</string>
+    <string name="code_check_after">A janela de pareamento no computador também mostra um código de verificação. Pareie só se os dois forem iguais. Se forem diferentes, outro dispositivo respondeu: toque em Cancelar.</string>
+    <string name="code_check_same">Mesmo código, parear</string>
+    <string name="code_wrong">O computador não aceitou o código. Confira e tente de novo.</string>
+    <string name="code_expired">O código expirou ou já foi usado. Clique em Novo código no computador e digite o novo.</string>
+    <string name="code_too_many">Códigos errados demais: este não funciona mais. Clique em Novo código no computador e digite o novo.</string>
+    <string name="code_certificate_changed">O computador mostrou um certificado diferente do que você conferiu. Tente de novo.</string>
+    <string name="code_try_again">Tentar de novo</string>
+</resources>

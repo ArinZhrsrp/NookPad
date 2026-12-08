@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Masukkan kode</string>
+    <string name="code_title">Sandingkan dengan kode</string>
+    <string name="code_message">Di komputer, buka pengaturan Nookpad › Wi-Fi &amp; Tailscale › Pasangkan ponsel melalui Wi-Fi. Ketik alamat komputer dan kode enam digit yang ditampilkan di sana.</string>
+    <string name="code_address_hint">Alamat komputer (mis. 192.168.1.20)</string>
+    <string name="code_code_hint">Kode enam digit</string>
+    <string name="code_connect">Hubungkan</string>
+    <string name="code_invalid_address">Ketik alamat IP atau nama komputer, dengan :port jika bukan 8766.</string>
+    <string name="code_invalid_code">Kode terdiri dari enam digit.</string>
+    <string name="code_connecting">Menghubungkan ke %1$s…</string>
+    <string name="code_not_found">Tidak ada komputer di %1$s. Periksa alamatnya, dan pastikan ponsel dan komputer berada di jaringan yang sama (atau keduanya di Tailscale).</string>
+    <string name="code_port_closed">%1$s ada, tetapi tidak ada yang menjawab di port %2$d. Di pengaturan Nookpad pada komputer, aktifkan Wi-Fi &amp; Tailscale, simpan dan mulai ulang, lalu periksa port-nya.</string>
+    <string name="code_not_nookpad">Sesuatu menjawab di %1$s, tetapi bukan Nookpad. Periksa alamat dan port-nya.</string>
+    <string name="code_check_title">Bandingkan kode periksa</string>
+    <string name="code_check_before">Ponsel ini terhubung ke %1$s. Kode periksanya:</string>
+    <string name="code_check_after">Jendela penyandingan di komputer juga menampilkan kode periksa. Sandingkan hanya jika keduanya sama. Jika berbeda, perangkat lain yang menjawab: ketuk Batal.</string>
+    <string name="code_check_same">Kode sama, sandingkan</string>
+    <string name="code_wrong">Komputer tidak menerima kode itu. Periksa dan coba lagi.</string>
+    <string name="code_expired">Kode sudah kedaluwarsa atau sudah dipakai. Klik Kode baru di komputer dan ketik kode yang baru.</string>
+    <string name="code_too_many">Terlalu banyak kode salah: kode ini tidak berlaku lagi. Klik Kode baru di komputer dan ketik kode yang baru.</string>
+    <string name="code_certificate_changed">Komputer menunjukkan sertifikat yang berbeda dari yang Anda periksa. Coba lagi.</string>
+    <string name="code_try_again">Coba lagi</string>
+</resources>

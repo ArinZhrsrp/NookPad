@@ -10,7 +10,7 @@ public sealed class PairingTests
     public void ACodeWorksOnceAndCountsTheClaim()
     {
         var codes = new PairingCodes();
-        var (code, expires, _) = codes.Start(Now);
+        var (code, _, expires, _) = codes.Start(Now);
         Assert.Equal(Now + PairingCodes.LifetimeMs, expires);
         Assert.Matches("^[A-Za-z0-9_-]{22}$", code); // 128 bits, base64url
         Assert.True(codes.Claim(code, Now + 1000));
@@ -23,15 +23,15 @@ public sealed class PairingTests
     public void AnExpiredCancelledOrReplacedCodeFails()
     {
         var codes = new PairingCodes();
-        var (expired, _, _) = codes.Start(Now);
+        var (expired, _, _, _) = codes.Start(Now);
         Assert.False(codes.Claim(expired, Now + PairingCodes.LifetimeMs + 1));
 
-        var (cancelled, _, attempt) = codes.Start(Now);
+        var (cancelled, _, _, attempt) = codes.Start(Now);
         codes.Cancel(attempt);
         Assert.False(codes.Claim(cancelled, Now));
 
-        var (old, _, _) = codes.Start(Now);
-        var (current, _, _) = codes.Start(Now);
+        var (old, _, _, _) = codes.Start(Now);
+        var (current, _, _, _) = codes.Start(Now);
         Assert.False(codes.Claim(old, Now));
         Assert.True(codes.Claim(current, Now));
     }
@@ -40,8 +40,8 @@ public sealed class PairingTests
     public void ALateCancelFromAnOlderDialogLeavesTheNewPairing()
     {
         var codes = new PairingCodes();
-        var (_, _, first) = codes.Start(Now);
-        var (second, _, _) = codes.Start(Now);
+        var (_, _, _, first) = codes.Start(Now);
+        var (second, _, _, _) = codes.Start(Now);
         codes.Cancel(first);
         Assert.True(codes.Claim(second, Now));
     }
@@ -50,7 +50,7 @@ public sealed class PairingTests
     public void TooManyWrongCodesDropTheCurrentOne()
     {
         var codes = new PairingCodes();
-        var (code, _, _) = codes.Start(Now);
+        var (code, _, _, _) = codes.Start(Now);
         Assert.False(codes.Claim(null, Now));
         Assert.False(codes.Claim("", Now));
         for (var i = 0; i < PairingCodes.MaxFailures; i++) Assert.False(codes.Claim("wrong" + i, Now));
@@ -164,12 +164,14 @@ public sealed class PairingTests
             Assert.Null(cfg.Save("""{"lan":{"enabled":true}}"""));
             using var cert = Lan.Certificate(dir);
             var codes = new PairingCodes();
-            var (code, _, _) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+            var (code, _, _, _) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
 
             var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
             var ctx = new DefaultHttpContext();
             ctx.Request.Method = "POST";
+            ctx.Request.Scheme = "https";
+            ctx.Connection.LocalPort = 8766;
             ctx.Request.ContentType = "application/json";
             ctx.Request.Body = new GatedMemoryStream(System.Text.Encoding.UTF8.GetBytes($$"""{"code":"{{code}}"}"""), entered, release.Task);
 

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">إدخال الرمز</string>
+    <string name="code_title">الإقران برمز</string>
+    <string name="code_message">على الكمبيوتر، افتح إعدادات Nookpad › Wi-Fi &amp; Tailscale › إقران هاتف عبر Wi-Fi. اكتب عنوان الكمبيوتر والرمز المكوّن من ستة أرقام المعروض هناك.</string>
+    <string name="code_address_hint">عنوان الكمبيوتر (مثل 192.168.1.20)</string>
+    <string name="code_code_hint">رمز من ستة أرقام</string>
+    <string name="code_connect">اتصال</string>
+    <string name="code_invalid_address">اكتب عنوان IP للكمبيوتر أو اسمه، مع :المنفذ إن لم يكن 8766.</string>
+    <string name="code_invalid_code">الرمز مكوّن من ستة أرقام.</string>
+    <string name="code_connecting">جارٍ الاتصال بـ %1$s…</string>
+    <string name="code_not_found">لم يُعثر على كمبيوتر في %1$s. تحقق من العنوان، ومن أن الهاتف والكمبيوتر على الشبكة نفسها (أو كلاهما على Tailscale).</string>
+    <string name="code_port_closed">%1$s موجود، لكن لا شيء يجيب على المنفذ %2$d. في إعدادات Nookpad على الكمبيوتر، شغّل Wi-Fi &amp; Tailscale، واحفظ وأعد التشغيل، وتحقق من المنفذ.</string>
+    <string name="code_not_nookpad">أجاب شيء ما في %1$s، لكنه ليس Nookpad. تحقق من العنوان والمنفذ.</string>
+    <string name="code_check_title">قارن رموز التحقق</string>
+    <string name="code_check_before">وصل هذا الهاتف إلى %1$s. رمز التحقق الخاص به:</string>
+    <string name="code_check_after">تعرض نافذة الإقران على الكمبيوتر رمز تحقق أيضًا. اقرن فقط إذا كان الرمزان متطابقين. إذا اختلفا، فقد أجاب جهاز آخر: اضغط إلغاء.</string>
+    <string name="code_check_same">الرمز نفسه، اقرن</string>
+    <string name="code_wrong">لم يقبل الكمبيوتر الرمز. تحقق منه وحاول مرة أخرى.</string>
+    <string name="code_expired">انتهت صلاحية الرمز أو استُخدم من قبل. انقر رمز جديد على الكمبيوتر واكتب الرمز الجديد.</string>
+    <string name="code_too_many">رموز خاطئة كثيرة: هذا الرمز لم يعد يعمل. انقر رمز جديد على الكمبيوتر واكتب الرمز الجديد.</string>
+    <string name="code_certificate_changed">عرض الكمبيوتر شهادة مختلفة عن التي تحققت منها. حاول مرة أخرى.</string>
+    <string name="code_try_again">حاول مرة أخرى</string>
+</resources>

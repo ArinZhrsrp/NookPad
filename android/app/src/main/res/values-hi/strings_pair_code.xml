@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">कोड डालें</string>
+    <string name="code_title">कोड से पेयर करें</string>
+    <string name="code_message">कंप्यूटर पर Nookpad सेटिंग्स › Wi-Fi &amp; Tailscale › Wi-Fi पर फ़ोन पेयर करें खोलें। कंप्यूटर का पता और वहाँ दिखा छह अंकों का कोड टाइप करें।</string>
+    <string name="code_address_hint">कंप्यूटर का पता (जैसे 192.168.1.20)</string>
+    <string name="code_code_hint">छह अंकों का कोड</string>
+    <string name="code_connect">कनेक्ट करें</string>
+    <string name="code_invalid_address">कंप्यूटर का IP पता या नाम टाइप करें; पोर्ट 8766 न हो तो :पोर्ट जोड़ें।</string>
+    <string name="code_invalid_code">कोड छह अंकों का है।</string>
+    <string name="code_connecting">%1$s से कनेक्ट हो रहा है…</string>
+    <string name="code_not_found">%1$s पर कोई कंप्यूटर नहीं मिला। पता जाँचें, और कि फ़ोन और कंप्यूटर एक ही नेटवर्क पर हैं (या दोनों Tailscale पर)।</string>
+    <string name="code_port_closed">%1$s मौजूद है, पर पोर्ट %2$d पर कोई जवाब नहीं देता। कंप्यूटर की Nookpad सेटिंग्स में Wi-Fi &amp; Tailscale चालू करें, सेव करके रीस्टार्ट करें, और पोर्ट जाँचें।</string>
+    <string name="code_not_nookpad">%1$s पर किसी ने जवाब दिया, पर वह Nookpad नहीं है। पता और पोर्ट जाँचें।</string>
+    <string name="code_check_title">जाँच कोड मिलाएँ</string>
+    <string name="code_check_before">यह फ़ोन %1$s से जुड़ा। इसका जाँच कोड है:</string>
+    <string name="code_check_after">कंप्यूटर की पेयरिंग विंडो भी एक जाँच कोड दिखाती है। दोनों एक जैसे हों तभी पेयर करें। अलग हों तो किसी दूसरे डिवाइस ने जवाब दिया है: रद्द करें पर टैप करें।</string>
+    <string name="code_check_same">कोड एक जैसा है, पेयर करें</string>
+    <string name="code_wrong">कंप्यूटर ने कोड स्वीकार नहीं किया। उसे जाँचें और फिर कोशिश करें।</string>
+    <string name="code_expired">कोड की मियाद ख़त्म हो गई या वह पहले ही इस्तेमाल हो चुका है। कंप्यूटर पर नया कोड पर क्लिक करें और नया कोड टाइप करें।</string>
+    <string name="code_too_many">बहुत ज़्यादा ग़लत कोड: यह कोड अब काम नहीं करता। कंप्यूटर पर नया कोड पर क्लिक करें और नया कोड टाइप करें।</string>
+    <string name="code_certificate_changed">कंप्यूटर ने उस प्रमाणपत्र से अलग प्रमाणपत्र दिखाया जिसे आपने जाँचा था। फिर कोशिश करें।</string>
+    <string name="code_try_again">फिर कोशिश करें</string>
+</resources>

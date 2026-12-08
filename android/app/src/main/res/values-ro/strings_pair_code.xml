@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Introdu codul</string>
+    <string name="code_title">Asociază cu un cod</string>
+    <string name="code_message">Pe computer, deschide setările Nookpad › Wi-Fi și Tailscale › Asociază un telefon prin Wi-Fi. Scrie adresa computerului și codul de șase cifre afișat acolo.</string>
+    <string name="code_address_hint">Adresa computerului (de ex. 192.168.1.20)</string>
+    <string name="code_code_hint">Cod de șase cifre</string>
+    <string name="code_connect">Conectează</string>
+    <string name="code_invalid_address">Scrie adresa IP sau numele computerului, cu :port dacă nu este 8766.</string>
+    <string name="code_invalid_code">Codul are șase cifre.</string>
+    <string name="code_connecting">Se conectează la %1$s…</string>
+    <string name="code_not_found">Niciun computer găsit la %1$s. Verifică adresa și că telefonul și computerul sunt în aceeași rețea (sau ambele în Tailscale).</string>
+    <string name="code_port_closed">%1$s este acolo, dar nimic nu răspunde pe portul %2$d. În setările Nookpad de pe computer, activează Wi-Fi și Tailscale, salvează și repornește, apoi verifică portul.</string>
+    <string name="code_not_nookpad">Ceva a răspuns la %1$s, dar nu este Nookpad. Verifică adresa și portul.</string>
+    <string name="code_check_title">Compară codurile de verificare</string>
+    <string name="code_check_before">Acest telefon a ajuns la %1$s. Codul său de verificare este:</string>
+    <string name="code_check_after">Fereastra de asociere de pe computer arată și ea un cod de verificare. Asociază doar dacă sunt la fel. Dacă diferă, a răspuns alt dispozitiv: atinge Anulează.</string>
+    <string name="code_check_same">Același cod, asociază</string>
+    <string name="code_wrong">Computerul nu a acceptat codul. Verifică-l și încearcă din nou.</string>
+    <string name="code_expired">Codul a expirat sau a fost deja folosit. Apasă Cod nou pe computer și scrie codul nou.</string>
+    <string name="code_too_many">Prea multe coduri greșite: acesta nu mai funcționează. Apasă Cod nou pe computer și scrie codul nou.</string>
+    <string name="code_certificate_changed">Computerul a arătat alt certificat decât cel verificat. Încearcă din nou.</string>
+    <string name="code_try_again">Încearcă din nou</string>
+</resources>

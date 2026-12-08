@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Introduzir código</string>
+    <string name="code_title">Emparelhar com um código</string>
+    <string name="code_message">No computador, abra as definições do Nookpad › Wi-Fi &amp; Tailscale › Emparelhar telefone por Wi-Fi. Escreva o endereço do computador e o código de seis dígitos apresentado.</string>
+    <string name="code_address_hint">Endereço do computador (ex. 192.168.1.20)</string>
+    <string name="code_code_hint">Código de seis dígitos</string>
+    <string name="code_connect">Ligar</string>
+    <string name="code_invalid_address">Escreva o endereço IP ou o nome do computador, com :porta se não for 8766.</string>
+    <string name="code_invalid_code">O código tem seis dígitos.</string>
+    <string name="code_connecting">A ligar a %1$s…</string>
+    <string name="code_not_found">Nenhum computador encontrado em %1$s. Verifique o endereço e se o telemóvel e o computador estão na mesma rede (ou ambos no Tailscale).</string>
+    <string name="code_port_closed">%1$s está lá, mas nada responde na porta %2$d. Nas definições do Nookpad no computador, ative Wi-Fi &amp; Tailscale, guarde e reinicie, e verifique a porta.</string>
+    <string name="code_not_nookpad">Algo respondeu em %1$s, mas não é o Nookpad. Verifique o endereço e a porta.</string>
+    <string name="code_check_title">Compare os códigos de verificação</string>
+    <string name="code_check_before">Este telemóvel chegou a %1$s. O seu código de verificação é:</string>
+    <string name="code_check_after">A janela de emparelhamento no computador também mostra um código de verificação. Emparelhe só se forem iguais. Se forem diferentes, respondeu outro dispositivo: toque em Cancelar.</string>
+    <string name="code_check_same">Mesmo código, emparelhar</string>
+    <string name="code_wrong">O computador não aceitou o código. Verifique-o e tente novamente.</string>
+    <string name="code_expired">O código expirou ou já foi usado. Clique em Novo código no computador e escreva o novo.</string>
+    <string name="code_too_many">Demasiados códigos errados: este já não funciona. Clique em Novo código no computador e escreva o novo.</string>
+    <string name="code_certificate_changed">O computador apresentou um certificado diferente do que verificou. Tente novamente.</string>
+    <string name="code_try_again">Tentar novamente</string>
+</resources>

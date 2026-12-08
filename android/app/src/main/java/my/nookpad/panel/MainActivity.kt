@@ -558,7 +558,10 @@ class MainActivity : Activity(), SensorEventListener {
         val info = link.connectionInfo()
         if (info == null) {
             AlertDialog.Builder(this).setTitle(context.getString(R.string.conn_title)).setMessage(context.getString(R.string.conn_not_paired))
-                .setPositiveButton(context.getString(R.string.ok), null).setOnDismissListener { hideSystemUi() }.show().pairingButtons(context)
+                .setPositiveButton(context.getString(R.string.ok), null)
+                .setNeutralButton(context.getString(R.string.code_button)) { _, _ -> showEnterCode() }
+                .setOnDismissListener { hideSystemUi() }.show().pairingButtons(context)
+                .also { it.getButton(AlertDialog.BUTTON_NEUTRAL)?.isAllCaps = false }
             return
         }
         val none = context.getString(R.string.conn_none)
@@ -619,6 +622,124 @@ class MainActivity : Activity(), SensorEventListener {
             .show()
             .pairingButtons(context)
             .also { it.getButton(AlertDialog.BUTTON_NEUTRAL)?.isAllCaps = false }
+    }
+
+    /**
+     * Enter code: pairing without the QR code. The user types the computer's address and the six-digit code from its
+     * pairing window; the phone connects, shows the check code of the certificate it found, and sends the code only
+     * after the user confirmed that it matches the computer's. [address] and [code] refill the fields after an error.
+     */
+    private fun showEnterCode(address: String = "", code: String = "") {
+        if (isFinishing || isDestroyed) return
+        val context = pairingContext()
+        val pad = (20 * resources.displayMetrics.density).toInt()
+        val addressInput = android.widget.EditText(this).apply {
+            setText(address)
+            hint = context.getString(R.string.code_address_hint)
+            isSingleLine = true
+            inputType = android.text.InputType.TYPE_CLASS_TEXT or android.text.InputType.TYPE_TEXT_VARIATION_URI
+        }
+        val codeInput = android.widget.EditText(this).apply {
+            setText(code)
+            hint = context.getString(R.string.code_code_hint)
+            isSingleLine = true
+            inputType = android.text.InputType.TYPE_CLASS_NUMBER
+            filters = arrayOf(android.text.InputFilter.LengthFilter(6))
+            textSize = 24f
+            letterSpacing = 0.2f
+        }
+        val body = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(pad, pad / 2, pad, 0)
+            addView(TextView(context).apply { text = context.getString(R.string.code_message) })
+            addView(addressInput)
+            addView(codeInput)
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle(context.getString(R.string.code_title))
+            .setView(android.widget.ScrollView(this).apply { addView(body) })
+            .setPositiveButton(context.getString(R.string.code_connect), null) // set below: a typing mistake keeps the dialog open
+            .setNegativeButton(context.getString(R.string.pair_negative), null)
+            .setOnDismissListener { hideSystemUi() }
+            .show()
+            .pairingButtons(context)
+        dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setOnClickListener {
+            val where = PairCode.parseAddress(addressInput.text.toString())
+            val digits = PairCode.parseCode(codeInput.text.toString())
+            if (where == null) { addressInput.error = context.getString(R.string.code_invalid_address); addressInput.requestFocus(); return@setOnClickListener }
+            if (digits == null) { codeInput.error = context.getString(R.string.code_invalid_code); codeInput.requestFocus(); return@setOnClickListener }
+            dialog.dismiss()
+            connectWithCode(where, digits, context)
+        }
+        addressInput.requestFocus()
+    }
+
+    /** Enter code, after the fields: find the computer, then ask the user to compare the check codes. */
+    private fun connectWithCode(where: PairCode.Address, code: String, context: Context) {
+        Toast.makeText(context, context.getString(R.string.code_connecting, where.toString()), Toast.LENGTH_SHORT).show()
+        Thread {
+            val found = link.peek(where)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread
+                when (found) {
+                    is AgentLink.Peek.Found -> confirmCheckCode(where, code, found.fingerprint, context)
+                    AgentLink.Peek.NotFound -> codeFailed(context.getString(R.string.code_not_found, where.host), where, code, context)
+                    AgentLink.Peek.PortClosed -> codeFailed(context.getString(R.string.code_port_closed, where.host, where.port), where, code, context)
+                    AgentLink.Peek.NotNookpad -> codeFailed(context.getString(R.string.code_not_nookpad, where.toString()), where, code, context)
+                }
+            }
+        }.start()
+    }
+
+    private fun confirmCheckCode(where: PairCode.Address, code: String, fingerprint: String, context: Context) {
+        val check = android.text.SpannableString(PairCode.check(fingerprint)).apply {
+            setSpan(android.text.style.StyleSpan(android.graphics.Typeface.BOLD), 0, length, 0)
+            setSpan(android.text.style.RelativeSizeSpan(1.6f), 0, length, 0)
+        }
+        val message = android.text.SpannableStringBuilder()
+            .append(context.getString(R.string.code_check_before, where.toString())).append("\n\n")
+            .append(check).append("\n\n")
+            .append(context.getString(R.string.code_check_after))
+        AlertDialog.Builder(this)
+            .setTitle(context.getString(R.string.code_check_title))
+            .setMessage(message)
+            .setPositiveButton(context.getString(R.string.code_check_same)) { _, _ -> claimWithCode(where, code, fingerprint, context) }
+            .setNegativeButton(context.getString(R.string.pair_negative), null)
+            .setOnDismissListener { hideSystemUi() }
+            .show()
+            .pairingButtons(context)
+    }
+
+    private fun claimWithCode(where: PairCode.Address, code: String, fingerprint: String, context: Context) {
+        Toast.makeText(context, context.getString(R.string.pair_progress, where.toString()), Toast.LENGTH_SHORT).show()
+        Thread {
+            val result = link.claimCode(where, fingerprint, code)
+            runOnUiThread {
+                if (isFinishing || isDestroyed) return@runOnUiThread // a pairing is stored; there is no window to show it in
+                when (result) {
+                    is AgentLink.CodeResult.Paired -> {
+                        Toast.makeText(context, context.getString(R.string.pair_done, result.pc), Toast.LENGTH_LONG).show()
+                        stream.stop(); if (resumed) stream.start(); if (hasWeb) web.reload()
+                    }
+                    is AgentLink.CodeResult.Refused -> codeFailed(context.getString(when (result.why) {
+                        PairCode.Refusal.WRONG -> R.string.code_wrong
+                        PairCode.Refusal.EXPIRED -> R.string.code_expired
+                        PairCode.Refusal.TOO_MANY_TRIES -> R.string.code_too_many
+                    }), where, if (result.why == PairCode.Refusal.WRONG) code else "", context)
+                    AgentLink.CodeResult.Unreachable -> codeFailed(context.getString(R.string.code_not_found, where.host), where, code, context)
+                    AgentLink.CodeResult.CertificateChanged -> codeFailed(context.getString(R.string.code_certificate_changed), where, code, context)
+                    is AgentLink.CodeResult.BadAnswer -> codeFailed(context.getString(R.string.pair_failed_answer, where.toString(), result.code), where, code, context)
+                }
+            }
+        }.start()
+    }
+
+    /** Says why Enter code did not pair; Try again opens it with what was typed (a used-up code is cleared). */
+    private fun codeFailed(message: String, where: PairCode.Address, code: String, context: Context) {
+        AlertDialog.Builder(this).setTitle(context.getString(R.string.pair_failed_title)).setMessage(message)
+            .setPositiveButton(context.getString(R.string.code_try_again)) { _, _ -> showEnterCode(where.toString(), code) }
+            .setNegativeButton(context.getString(R.string.pair_negative), null)
+            .setOnDismissListener { hideSystemUi() }.show().pairingButtons(context)
     }
 
     private fun pair(pairing: AgentLink.PairLink, context: Context) {
@@ -1295,6 +1416,12 @@ class MainActivity : Activity(), SensorEventListener {
         @JavascriptInterface
         fun connectionSettings(key: String) {
             if (ok(key)) runOnUiThread { showConnectionSettings() }
+        }
+
+        /** Enter code: pairing with the six-digit code from the computer's pairing window instead of its QR code. */
+        @JavascriptInterface
+        fun enterPairCode(key: String) {
+            if (ok(key)) runOnUiThread { showEnterCode() }
         }
 
         /** Switches to another paired computer and reloads the panel from it. */

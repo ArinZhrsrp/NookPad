@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Ввести код</string>
+    <string name="code_title">Привязка по коду</string>
+    <string name="code_message">На компьютере откройте настройки Nookpad › Wi-Fi и Tailscale › Привязать телефон по Wi-Fi. Введите адрес компьютера и показанный там шестизначный код.</string>
+    <string name="code_address_hint">Адрес компьютера (например, 192.168.1.20)</string>
+    <string name="code_code_hint">Шестизначный код</string>
+    <string name="code_connect">Подключиться</string>
+    <string name="code_invalid_address">Введите IP-адрес или имя компьютера, с :портом, если он не 8766.</string>
+    <string name="code_invalid_code">В коде шесть цифр.</string>
+    <string name="code_connecting">Подключение к %1$s…</string>
+    <string name="code_not_found">По адресу %1$s компьютер не найден. Проверьте адрес и что телефон и компьютер в одной сети (или оба в Tailscale).</string>
+    <string name="code_port_closed">%1$s доступен, но на порту %2$d никто не отвечает. В настройках Nookpad на компьютере включите Wi-Fi и Tailscale, сохраните и перезапустите, затем проверьте порт.</string>
+    <string name="code_not_nookpad">По адресу %1$s что-то ответило, но это не Nookpad. Проверьте адрес и порт.</string>
+    <string name="code_check_title">Сравните проверочные коды</string>
+    <string name="code_check_before">Телефон подключился к %1$s. Его проверочный код:</string>
+    <string name="code_check_after">Окно привязки на компьютере тоже показывает проверочный код. Привязывайте, только если они совпадают. Если они разные, ответило другое устройство: нажмите «Отмена».</string>
+    <string name="code_check_same">Коды совпадают, привязать</string>
+    <string name="code_wrong">Компьютер не принял код. Проверьте его и попробуйте снова.</string>
+    <string name="code_expired">Срок действия кода истёк или он уже использован. Нажмите «Новый код» на компьютере и введите новый.</string>
+    <string name="code_too_many">Слишком много неверных кодов: этот больше не действует. Нажмите «Новый код» на компьютере и введите новый.</string>
+    <string name="code_certificate_changed">Компьютер показал другой сертификат, не тот, что вы проверили. Попробуйте снова.</string>
+    <string name="code_try_again">Повторить</string>
+</resources>

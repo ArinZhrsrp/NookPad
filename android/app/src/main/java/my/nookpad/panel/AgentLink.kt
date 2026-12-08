@@ -848,7 +848,7 @@ class AgentLink(private val context: Context) {
          * The start of the certificate fingerprint, shown on the computer next to the QR code and in the phone's
          * confirmation: a link from anyone else (another computer, a message) shows a different code.
          */
-        val check: String get() = fingerprint.take(8).uppercase().chunked(4).joinToString(" ")
+        val check: String get() = PairCode.check(fingerprint)
 
         companion object {
             private val FINGERPRINT = Regex("^[0-9a-f]{64}$")
@@ -927,20 +927,8 @@ class AgentLink(private val context: Context) {
                 }
                 val j = JSONObject(c.inputStream.bufferedReader().readText())
                 if (!j.optString("fingerprint").equals(link.fingerprint, ignoreCase = true)) return PairFailure.WrongCertificate(link.pc)
-                val hosts = j.optJSONArray("hosts")?.let { a -> (0 until a.length()).map { a.getString(it) } }
-                    ?.filter { PairLink.isLocalAddress(it) }?.takeIf { it.isNotEmpty() } ?: link.hosts
-                // the name the user confirmed; only an entry for this very certificate is replaced, never one that
-                // merely has the same name
-                val reportedMacs = WakePacket.macsFrom(j.optJSONArray("macs"))
-                synchronized(pcsLock) {
-                    // an empty report (an adapter briefly not eligible) must not wipe the MACs already stored for it
-                    val id = link.fingerprint.lowercase()
-                    val pc = Pc(id, link.pc, hosts, j.optInt("port", link.port), j.getString("token"),
-                        reportedMacs ?: pcs.firstOrNull { it.id == id }?.macs ?: emptyList())
-                    savePcs(pcs.filter { it.id != pc.id } + pc, pc.id)
-                    factory = null
-                    preferredHost = 0
-                }
+                // the name the user confirmed
+                storeClaimed(j, link.fingerprint, link.pc, link.hosts, link.port)
                 return null
             } catch (e: javax.net.ssl.SSLException) {
                 problem = PairFailure.WrongCertificate(link.pc)
@@ -951,6 +939,124 @@ class AgentLink(private val context: Context) {
             }
         }
         return problem
+    }
+
+    /**
+     * Stores the computer a claim paired with ([j] is the agent's answer) and makes it the active one. Only an entry for
+     * this very certificate is replaced, never one that merely has the same name.
+     */
+    private fun storeClaimed(j: JSONObject, fingerprint: String, name: String, fallbackHosts: List<String>, fallbackPort: Int) {
+        val hosts = j.optJSONArray("hosts")?.let { a -> (0 until a.length()).map { a.getString(it) } }
+            ?.filter { PairLink.isLocalAddress(it) }?.takeIf { it.isNotEmpty() } ?: fallbackHosts
+        val reportedMacs = WakePacket.macsFrom(j.optJSONArray("macs"))
+        synchronized(pcsLock) {
+            // an empty report (an adapter briefly not eligible) must not wipe the MACs already stored for it
+            val id = fingerprint.lowercase()
+            val pc = Pc(id, name, hosts, j.optInt("port", fallbackPort), j.getString("token"),
+                reportedMacs ?: pcs.firstOrNull { it.id == id }?.macs ?: emptyList())
+            savePcs(pcs.filter { it.id != pc.id } + pc, pc.id)
+            factory = null
+            preferredHost = 0
+        }
+    }
+
+    /** What the first contact for Enter code found at the typed address. */
+    sealed class Peek {
+        /** A TLS server answered with this certificate (its SHA-256, lower-case hex); nothing was sent to it. */
+        data class Found(val fingerprint: String) : Peek()
+        /** No such name, no route, or no answer at all: the wrong address, or not the same network. */
+        object NotFound : Peek()
+        /** The computer is there but refused the port: Wi-Fi is off in Nookpad's settings, or another port is set. */
+        object PortClosed : Peek()
+        /** Something answered on the port without TLS, or with a handshake that failed: not the Nookpad agent. */
+        object NotNookpad : Peek()
+    }
+
+    /**
+     * Enter code, step 1: connects to [address] and reads the certificate it shows, trusting it for this handshake only
+     * (trust on first use). Nothing is sent: the user compares its check code with the computer's before [claimCode]
+     * sends the code over a connection pinned to it. Blocks: call it off the main thread.
+     */
+    fun peek(address: PairCode.Address): Peek {
+        var seen: String? = null
+        val record = object : X509TrustManager {
+            override fun checkClientTrusted(chain: Array<X509Certificate>, authType: String) = throw CertificateException()
+            override fun checkServerTrusted(chain: Array<X509Certificate>, authType: String) {
+                seen = MessageDigest.getInstance("SHA-256").digest(chain[0].encoded).joinToString("") { "%02x".format(it) }
+            }
+            override fun getAcceptedIssuers(): Array<X509Certificate> = arrayOf()
+        }
+        val f = SSLContext.getInstance("TLS").apply { init(null, arrayOf(record), SecureRandom()) }.socketFactory
+        return try {
+            java.net.Socket().use { raw ->
+                raw.connect(java.net.InetSocketAddress(address.host, address.port), 4000)
+                (f.createSocket(raw, address.host, address.port, true) as javax.net.ssl.SSLSocket).use { tls ->
+                    tls.soTimeout = 4000
+                    tls.startHandshake()
+                }
+            }
+            seen?.let { Peek.Found(it) } ?: Peek.NotNookpad
+        } catch (e: java.net.ConnectException) {
+            if (e.message?.contains("ECONNREFUSED") == true || e.message?.contains("refused", ignoreCase = true) == true) Peek.PortClosed
+            else Peek.NotFound
+        } catch (_: javax.net.ssl.SSLException) {
+            Peek.NotNookpad
+        } catch (_: Exception) {
+            Peek.NotFound // unknown host, no route, timeout
+        }
+    }
+
+    /** How Enter code's claim ended. */
+    sealed class CodeResult {
+        /** Paired with the computer named [pc]; it is now the active one. */
+        data class Paired(val pc: String) : CodeResult()
+        data class Refused(val why: PairCode.Refusal) : CodeResult()
+        /** The address no longer answered. */
+        object Unreachable : CodeResult()
+        /** The certificate there is no longer the one the user checked. */
+        object CertificateChanged : CodeResult()
+        /** An HTTP status the pairing does not know (not Nookpad, or a much older agent). */
+        data class BadAnswer(val code: Int) : CodeResult()
+    }
+
+    /**
+     * Enter code, step 2, after the user confirmed the check code of [fingerprint]: sends [code] to [address] over a
+     * connection that accepts only that certificate, and stores the computer with the key it answers. Blocks.
+     */
+    fun claimCode(address: PairCode.Address, fingerprint: String, code: String): CodeResult {
+        var conn: HttpsURLConnection? = null
+        return try {
+            val c = URL("https", address.host, address.port, "/api/pair/claim").openConnection() as HttpsURLConnection
+            conn = c
+            c.instanceFollowRedirects = false
+            c.sslSocketFactory = pinnedFactory(fingerprint)
+            c.hostnameVerifier = PINNED_HOSTNAME_VERIFIER // identity is the pinned certificate
+            c.connectTimeout = 4000
+            c.readTimeout = 8000
+            c.requestMethod = "POST"
+            c.doOutput = true
+            c.setRequestProperty("Content-Type", "application/json")
+            c.setRequestProperty("X-Nookpad-Model", deviceModel)
+            c.outputStream.use { it.write(JSONObject().put("code", code).toString().toByteArray()) }
+            when (val status = c.responseCode) {
+                200 -> {
+                    val j = JSONObject(c.inputStream.bufferedReader().readText())
+                    if (!j.optString("fingerprint").equals(fingerprint, ignoreCase = true)) return CodeResult.CertificateChanged
+                    val name = j.optString("pc").filter { it >= ' ' }.take(64).ifBlank { address.host }
+                    // the agent's own addresses; the typed one when it reports none this phone could use
+                    storeClaimed(j, fingerprint, name, listOf(address.host), address.port)
+                    CodeResult.Paired(name)
+                }
+                403 -> CodeResult.Refused(PairCode.refusal(runCatching { c.errorStream?.bufferedReader()?.use { it.readText().take(1024) } }.getOrNull()))
+                else -> CodeResult.BadAnswer(status)
+            }
+        } catch (_: javax.net.ssl.SSLException) {
+            CodeResult.CertificateChanged
+        } catch (_: Exception) {
+            CodeResult.Unreachable
+        } finally {
+            conn?.disconnect()
+        }
     }
 
     private fun pinnedFactory(pin: String): SSLSocketFactory {

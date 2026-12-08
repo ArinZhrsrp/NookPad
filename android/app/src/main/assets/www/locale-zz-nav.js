@@ -1,5 +1,5 @@
 // Nookpad interface translations for the settings index groups (Widgets, Apps, Phone), the section descriptions
-// rewritten since the other packs (these override them), the profiles, windows-by-monitor and browser-tabs features, and the iPhone / iPad web app (its settings dialog and code screen). See docs/DEVELOPMENT.md for locale checks.
+// rewritten since the other packs (these override them), the profiles, windows-by-monitor and browser-tabs features, the iPhone / iPad web app (its settings dialog and code screen), and Enter code (pairing an Android phone with a six-digit code). See docs/DEVELOPMENT.md for locale checks.
 // Merged deeply into the other packs (check-release.py parses the JSON literal below).
 function pbNavMerge(prev, extra) {
   const next = { ...prev };
@@ -17,6 +17,10 @@ function pbNavMerge(prev, extra) {
 window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || {}, {
   "en": {
     "strings": {
+      "panel.enterCode": "Enter code",
+      "s.pair.orCode": "Or, in the Nookpad app, tap Enter code",
+      "s.pair.codeHint": "Type this code and the computer's address: {address}. The phone then shows a check code: pair only if it is {check}.",
+      "s.pair.codeLocked": "Too many wrong tries. Click New code.",
       "s.prof.label": "Profile",
       "s.prof.new": "＋ New profile",
       "s.prof.dup": "Duplicate",
@@ -64,6 +68,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "tr": {
     "strings": {
+      "panel.enterCode": "Kod gir",
+      "s.pair.orCode": "Ya da Nookpad uygulamasında Kod gir’e dokunun",
+      "s.pair.codeHint": "Bu kodu ve bilgisayarın adresini yazın: {address}. Telefon ardından bir doğrulama kodu gösterir: yalnızca {check} ise eşleştirin.",
+      "s.pair.codeLocked": "Çok fazla yanlış deneme. Yeni kod’a tıklayın.",
       "s.area.widgets": "Widget'lar",
       "s.area.apps": "Uygulamalar",
       "s.area.phone": "Telefon",
@@ -161,6 +169,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "de": {
     "strings": {
+      "panel.enterCode": "Code eingeben",
+      "s.pair.orCode": "Oder in der Nookpad-App auf Code eingeben tippen",
+      "s.pair.codeHint": "Gib diesen Code und die Adresse des Computers ein: {address}. Das Telefon zeigt dann einen Prüfcode: Koppeln nur, wenn er {check} lautet.",
+      "s.pair.codeLocked": "Zu viele falsche Versuche. Klicke auf Neuer Code.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Apps",
       "s.area.phone": "Telefon",
@@ -258,6 +270,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "fr": {
     "strings": {
+      "panel.enterCode": "Saisir le code",
+      "s.pair.orCode": "Ou, dans l’app Nookpad, touchez Saisir le code",
+      "s.pair.codeHint": "Saisissez ce code et l’adresse de l’ordinateur : {address}. Le téléphone affiche ensuite un code de vérification : ne jumelez que s’il vaut {check}.",
+      "s.pair.codeLocked": "Trop d’essais erronés. Cliquez sur Nouveau code.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Applications",
       "s.area.phone": "Téléphone",
@@ -355,6 +371,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "es": {
     "strings": {
+      "panel.enterCode": "Introducir código",
+      "s.pair.orCode": "O, en la app Nookpad, toca Introducir código",
+      "s.pair.codeHint": "Escribe este código y la dirección del ordenador: {address}. Luego el teléfono muestra un código de comprobación: empareja solo si es {check}.",
+      "s.pair.codeLocked": "Demasiados intentos fallidos. Haz clic en Código nuevo.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Aplicaciones",
       "s.area.phone": "Teléfono",
@@ -452,6 +472,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "it": {
     "strings": {
+      "panel.enterCode": "Inserisci codice",
+      "s.pair.orCode": "Oppure, nell’app Nookpad, tocca Inserisci codice",
+      "s.pair.codeHint": "Digita questo codice e l’indirizzo del computer: {address}. Il telefono mostra poi un codice di verifica: associa solo se è {check}.",
+      "s.pair.codeLocked": "Troppi tentativi errati. Fai clic su Nuovo codice.",
       "s.area.widgets": "Widget",
       "s.area.apps": "App",
       "s.area.phone": "Telefono",
@@ -549,6 +573,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "pt": {
     "strings": {
+      "panel.enterCode": "Introduzir código",
+      "s.pair.orCode": "Ou, na app Nookpad, toque em Introduzir código",
+      "s.pair.codeHint": "Escreva este código e o endereço do computador: {address}. O telemóvel mostra depois um código de verificação: emparelhe só se for {check}.",
+      "s.pair.codeLocked": "Demasiadas tentativas erradas. Clique em Novo código.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Aplicações",
       "s.area.phone": "Telemóvel",
@@ -646,6 +674,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "pt-BR": {
     "strings": {
+      "panel.enterCode": "Digitar código",
+      "s.pair.orCode": "Ou, no app Nookpad, toque em Digitar código",
+      "s.pair.codeHint": "Digite este código e o endereço do computador: {address}. O telefone mostra então um código de verificação: pareie só se for {check}.",
+      "s.pair.codeLocked": "Tentativas erradas demais. Clique em Novo código.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Apps",
       "s.area.phone": "Celular",
@@ -743,6 +775,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "ro": {
     "strings": {
+      "panel.enterCode": "Introdu codul",
+      "s.pair.orCode": "Sau, în aplicația Nookpad, atinge Introdu codul",
+      "s.pair.codeHint": "Scrie acest cod și adresa computerului: {address}. Telefonul arată apoi un cod de verificare: asociază doar dacă este {check}.",
+      "s.pair.codeLocked": "Prea multe încercări greșite. Apasă Cod nou.",
       "s.area.widgets": "Widgeturi",
       "s.area.apps": "Aplicații",
       "s.area.phone": "Telefon",
@@ -840,6 +876,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "nl": {
     "strings": {
+      "panel.enterCode": "Code invoeren",
+      "s.pair.orCode": "Of tik in de Nookpad-app op Code invoeren",
+      "s.pair.codeHint": "Typ deze code en het adres van de computer: {address}. De telefoon toont dan een controlecode: koppel alleen als die {check} is.",
+      "s.pair.codeLocked": "Te veel foute pogingen. Klik op Nieuwe code.",
       "s.area.widgets": "Widgets",
       "s.area.apps": "Apps",
       "s.area.phone": "Telefoon",
@@ -937,6 +977,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "pl": {
     "strings": {
+      "panel.enterCode": "Wpisz kod",
+      "s.pair.orCode": "Albo w aplikacji Nookpad dotknij Wpisz kod",
+      "s.pair.codeHint": "Wpisz ten kod i adres komputera: {address}. Telefon pokaże wtedy kod kontrolny: paruj tylko, jeśli to {check}.",
+      "s.pair.codeLocked": "Za dużo błędnych prób. Kliknij Nowy kod.",
       "s.area.widgets": "Widżety",
       "s.area.apps": "Aplikacje",
       "s.area.phone": "Telefon",
@@ -1034,6 +1078,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "ru": {
     "strings": {
+      "panel.enterCode": "Ввести код",
+      "s.pair.orCode": "Или в приложении Nookpad нажмите «Ввести код»",
+      "s.pair.codeHint": "Введите этот код и адрес компьютера: {address}. Затем телефон покажет проверочный код: привязывайте, только если это {check}.",
+      "s.pair.codeLocked": "Слишком много неверных попыток. Нажмите «Новый код».",
       "s.area.widgets": "Виджеты",
       "s.area.apps": "Приложения",
       "s.area.phone": "Телефон",
@@ -1131,6 +1179,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "el": {
     "strings": {
+      "panel.enterCode": "Εισαγωγή κωδικού",
+      "s.pair.orCode": "Ή, στην εφαρμογή Nookpad, πάτα Εισαγωγή κωδικού",
+      "s.pair.codeHint": "Πληκτρολόγησε αυτόν τον κωδικό και τη διεύθυνση του υπολογιστή: {address}. Το τηλέφωνο θα δείξει έναν κωδικό ελέγχου: κάνε σύζευξη μόνο αν είναι {check}.",
+      "s.pair.codeLocked": "Πάρα πολλές λάθος προσπάθειες. Πάτα Νέος κωδικός.",
       "s.area.widgets": "Γραφικά στοιχεία",
       "s.area.apps": "Εφαρμογές",
       "s.area.phone": "Τηλέφωνο",
@@ -1228,6 +1280,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "vi": {
     "strings": {
+      "panel.enterCode": "Nhập mã",
+      "s.pair.orCode": "Hoặc trong ứng dụng Nookpad, chạm Nhập mã",
+      "s.pair.codeHint": "Nhập mã này và địa chỉ của máy tính: {address}. Sau đó điện thoại hiện một mã kiểm tra: chỉ ghép nối nếu mã là {check}.",
+      "s.pair.codeLocked": "Sai quá nhiều lần. Bấm Mã mới.",
       "s.area.widgets": "Tiện ích",
       "s.area.apps": "Ứng dụng",
       "s.area.phone": "Điện thoại",
@@ -1325,6 +1381,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "zh": {
     "strings": {
+      "panel.enterCode": "输入代码",
+      "s.pair.orCode": "或者在 Nookpad 应用中点按“输入代码”",
+      "s.pair.codeHint": "输入此代码和电脑的地址：{address}。手机随后会显示一个校验码：只有当它是 {check} 时才配对。",
+      "s.pair.codeLocked": "错误次数过多。请点击“新代码”。",
       "s.area.widgets": "小组件",
       "s.area.apps": "应用",
       "s.area.phone": "手机",
@@ -1422,6 +1482,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "ja": {
     "strings": {
+      "panel.enterCode": "コードを入力",
+      "s.pair.orCode": "または Nookpad アプリで「コードを入力」をタップ",
+      "s.pair.codeHint": "このコードとパソコンのアドレスを入力します：{address}。スマートフォンに確認コードが表示されます。{check} の場合のみペアリングしてください。",
+      "s.pair.codeLocked": "間違いが多すぎます。「新しいコード」をクリックしてください。",
       "s.area.widgets": "ウィジェット",
       "s.area.apps": "アプリ",
       "s.area.phone": "スマートフォン",
@@ -1520,6 +1584,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "ko": {
     "strings": {
+      "panel.enterCode": "코드 입력",
+      "s.pair.orCode": "또는 Nookpad 앱에서 코드 입력을 누르세요",
+      "s.pair.codeHint": "이 코드와 컴퓨터 주소를 입력하세요: {address}. 그러면 휴대폰에 확인 코드가 표시됩니다. {check}일 때만 페어링하세요.",
+      "s.pair.codeLocked": "잘못된 시도가 너무 많습니다. 새 코드를 클릭하세요.",
       "s.area.widgets": "위젯",
       "s.area.apps": "앱",
       "s.area.phone": "휴대폰",
@@ -1618,6 +1686,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "id": {
     "strings": {
+      "panel.enterCode": "Masukkan kode",
+      "s.pair.orCode": "Atau, di aplikasi Nookpad, ketuk Masukkan kode",
+      "s.pair.codeHint": "Ketik kode ini dan alamat komputer: {address}. Ponsel lalu menampilkan kode periksa: sandingkan hanya jika kodenya {check}.",
+      "s.pair.codeLocked": "Terlalu banyak percobaan salah. Klik Kode baru.",
       "s.area.widgets": "Widget",
       "s.area.apps": "Aplikasi",
       "s.area.phone": "Ponsel",
@@ -1716,6 +1788,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "th": {
     "strings": {
+      "panel.enterCode": "ป้อนรหัส",
+      "s.pair.orCode": "หรือในแอป Nookpad แตะ ป้อนรหัส",
+      "s.pair.codeHint": "พิมพ์รหัสนี้และที่อยู่ของคอมพิวเตอร์: {address} จากนั้นโทรศัพท์จะแสดงรหัสตรวจสอบ: จับคู่เฉพาะเมื่อเป็น {check}",
+      "s.pair.codeLocked": "ลองผิดหลายครั้งเกินไป คลิก รหัสใหม่",
       "s.area.widgets": "วิดเจ็ต",
       "s.area.apps": "แอป",
       "s.area.phone": "โทรศัพท์",
@@ -1814,6 +1890,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "uk": {
     "strings": {
+      "panel.enterCode": "Ввести код",
+      "s.pair.orCode": "Або в застосунку Nookpad торкніться «Ввести код»",
+      "s.pair.codeHint": "Введіть цей код і адресу комп’ютера: {address}. Потім телефон покаже код перевірки: створюйте пару, лише якщо це {check}.",
+      "s.pair.codeLocked": "Забагато невдалих спроб. Натисніть «Новий код».",
       "s.area.widgets": "Віджети",
       "s.area.apps": "Застосунки",
       "s.area.phone": "Телефон",
@@ -1912,6 +1992,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "hi": {
     "strings": {
+      "panel.enterCode": "कोड डालें",
+      "s.pair.orCode": "या Nookpad ऐप में कोड डालें पर टैप करें",
+      "s.pair.codeHint": "यह कोड और कंप्यूटर का पता टाइप करें: {address}। फिर फ़ोन एक जाँच कोड दिखाएगा: पेयर तभी करें जब वह {check} हो।",
+      "s.pair.codeLocked": "बहुत ज़्यादा ग़लत कोशिशें। नया कोड पर क्लिक करें।",
       "s.area.widgets": "विजेट",
       "s.area.apps": "ऐप्स",
       "s.area.phone": "फ़ोन",
@@ -2010,6 +2094,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "cs": {
     "strings": {
+      "panel.enterCode": "Zadat kód",
+      "s.pair.orCode": "Nebo v aplikaci Nookpad klepněte na Zadat kód",
+      "s.pair.codeHint": "Zadejte tento kód a adresu počítače: {address}. Telefon pak ukáže kontrolní kód: spárujte jen tehdy, když je {check}.",
+      "s.pair.codeLocked": "Příliš mnoho chybných pokusů. Klikněte na Nový kód.",
       "s.area.widgets": "Widgety",
       "s.area.apps": "Aplikace",
       "s.area.phone": "Telefon",
@@ -2107,6 +2195,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "ar": {
     "strings": {
+      "panel.enterCode": "إدخال الرمز",
+      "s.pair.orCode": "أو في تطبيق Nookpad، اضغط إدخال الرمز",
+      "s.pair.codeHint": "اكتب هذا الرمز وعنوان الكمبيوتر: {address}. سيعرض الهاتف بعدها رمز تحقق: اقرن فقط إذا كان {check}.",
+      "s.pair.codeLocked": "محاولات خاطئة كثيرة. انقر رمز جديد.",
       "s.area.widgets": "الأدوات",
       "s.area.apps": "التطبيقات",
       "s.area.phone": "الهاتف",
@@ -2205,6 +2297,10 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
   },
   "zh-Hant": {
     "strings": {
+      "panel.enterCode": "輸入代碼",
+      "s.pair.orCode": "或在 Nookpad 應用程式中點選「輸入代碼」",
+      "s.pair.codeHint": "輸入此代碼和電腦的位址：{address}。手機接著會顯示一組檢查碼：只有在它是 {check} 時才配對。",
+      "s.pair.codeLocked": "錯誤次數過多。請點選「新代碼」。",
       "s.area.widgets": "小工具",
       "s.area.apps": "應用程式",
       "s.area.phone": "手機",

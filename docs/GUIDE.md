@@ -841,6 +841,9 @@ disconnected and come back, or the receiver has been plugged in again.
   `Origin` (CSRF) are rejected; only the settings page itself is accepted from browsers.
 - The optional Wi-Fi port (8766) only serves the panel API, only over TLS pinned to the paired certificate, and only
   with the paired key. Settings, shortcut tests and pairing stay local. **New key** in the settings unpairs all phones.
+  Without the key it answers only a pairing claim, and only on that port: the QR code's one-time code, or the
+  six-digit code the app's **Enter code** sends after you compared the check code of the certificate it reached with
+  the one on the computer (one use, 5 minutes, 5 wrong tries from anyone).
 - The iPhone and iPad web app port (8768, open only while Wi-Fi is) uses a certificate from a CA the agent makes for
   this computer, which the iPhone trusts once through a profile. Without a key it serves only the profile and the CA,
   the code screen with its strings, the manifest and the icon. A browser pairs with a six-digit code shown on the

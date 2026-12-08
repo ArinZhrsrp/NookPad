@@ -323,7 +323,7 @@ Wi-Fi is off by default. To turn it on:
    says "Listening on port 8766" once it works.
 4. Allow Nookpad through the firewall when Windows asks.
 
-Then pair the phone in one of two ways:
+Then pair the phone in one of these ways:
 
 - **Without a cable:** click **Pair a phone over Wi-Fi**. The window shows a QR code that downloads the app and one
   that pairs. Scan the second with the phone's camera, open the link and tap **Open in Nookpad**; the phone asks you
@@ -331,6 +331,13 @@ Then pair the phone in one of two ways:
   the PC's addresses, its certificate fingerprint and a one-time code (5 minutes, single use), never the key itself.
   A phone paired this way only uses Wi-Fi: plugging it into the PC does not wake it or open the panel, there is no
   USB fallback when Wi-Fi drops, and app updates are installed from the release page instead of over USB.
+- **Without a cable or a camera:** the same window shows a six-digit code and the PC's addresses. In the app tap
+  **Enter code** (on the "PC not connected" screen, or in the page overview), type one of the addresses (add `:port`
+  if Wi-Fi uses another port than 8766) and the code, and tap **Connect**. The phone then shows the check code of the
+  certificate it found: pair only if it is the one in the window on the PC. The six-digit code belongs to the same
+  pairing as the QR code (either one uses up both), works for 5 minutes and is dropped after 5 wrong tries from any
+  phone; **New code** in the window starts over. The phone sends the code only after you confirmed the check code, and
+  only over a connection pinned to that certificate.
 - **Over USB:** plug the phone in once.
 
 Either way the phone gets the PC's addresses, a secret key and the fingerprint of the agent's self-signed TLS

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">コードを入力</string>
+    <string name="code_title">コードでペアリング</string>
+    <string name="code_message">パソコンで Nookpad の設定 › Wi-Fi &amp; Tailscale › Wi-Fi でスマートフォンをペアリング を開き、パソコンのアドレスと表示された 6 桁のコードを入力してください。</string>
+    <string name="code_address_hint">パソコンのアドレス（例: 192.168.1.20）</string>
+    <string name="code_code_hint">6 桁のコード</string>
+    <string name="code_connect">接続</string>
+    <string name="code_invalid_address">パソコンの IP アドレスまたは名前を入力します。ポートが 8766 以外なら :ポート を付けてください。</string>
+    <string name="code_invalid_code">コードは 6 桁です。</string>
+    <string name="code_connecting">%1$s に接続しています…</string>
+    <string name="code_not_found">%1$s にパソコンが見つかりません。アドレスと、スマートフォンとパソコンが同じネットワーク（または両方 Tailscale）にあることを確認してください。</string>
+    <string name="code_port_closed">%1$s はありますが、ポート %2$d に応答がありません。パソコンの Nookpad の設定で Wi-Fi &amp; Tailscale をオンにし、保存して再起動し、ポートを確認してください。</string>
+    <string name="code_not_nookpad">%1$s で応答がありましたが、Nookpad ではありません。アドレスとポートを確認してください。</string>
+    <string name="code_check_title">確認コードを比べてください</string>
+    <string name="code_check_before">このスマートフォンは %1$s に接続しました。確認コード：</string>
+    <string name="code_check_after">パソコンのペアリング画面にも確認コードが表示されています。両方が同じ場合のみペアリングしてください。違う場合は別の機器が応答しています。キャンセルをタップしてください。</string>
+    <string name="code_check_same">同じコード、ペアリング</string>
+    <string name="code_wrong">パソコンがコードを受け付けませんでした。確認してもう一度お試しください。</string>
+    <string name="code_expired">コードの期限が切れたか、すでに使われています。パソコンで「新しいコード」をクリックし、新しいコードを入力してください。</string>
+    <string name="code_too_many">間違ったコードが多すぎるため、このコードは使えなくなりました。パソコンで「新しいコード」をクリックし、新しいコードを入力してください。</string>
+    <string name="code_certificate_changed">パソコンが確認したものとは別の証明書を示しました。もう一度お試しください。</string>
+    <string name="code_try_again">再試行</string>
+</resources>

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Pairing an Android phone over Wi-Fi without scanning: **Pair a phone over Wi-Fi** now also shows a six-digit code and
+  the computer's addresses. In the app, **Enter code** (on the "PC not connected" screen and in the page overview) takes
+  the address and the code, shows the check code of the certificate it found, and pairs once you confirm it matches the
+  one on the computer. The code belongs to the same pairing as the QR code (either uses up both), lasts 5 minutes and
+  is dropped after 5 wrong tries from any phone. The pairing claim is now answered only over TLS on the Wi-Fi port.
 - iPhone and iPad without an app: **Settings › Phone › Wi-Fi & Tailscale › Add an iPhone or iPad (Safari)** puts the
   panel in Safari as a web app on the Home Screen. With Wi-Fi on, the agent opens port 8768 with a certificate from a
   certificate authority it makes for this computer; the iPhone installs that CA once as a profile and trusts it, then

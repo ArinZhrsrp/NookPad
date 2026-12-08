@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Wpisz kod</string>
+    <string name="code_title">Paruj za pomocą kodu</string>
+    <string name="code_message">Na komputerze otwórz ustawienia Nookpad › Wi-Fi &amp; Tailscale › Sparuj telefon przez Wi-Fi. Wpisz adres komputera i wyświetlony tam sześciocyfrowy kod.</string>
+    <string name="code_address_hint">Adres komputera (np. 192.168.1.20)</string>
+    <string name="code_code_hint">Sześciocyfrowy kod</string>
+    <string name="code_connect">Połącz</string>
+    <string name="code_invalid_address">Wpisz adres IP lub nazwę komputera, z :port, jeśli port nie jest 8766.</string>
+    <string name="code_invalid_code">Kod ma sześć cyfr.</string>
+    <string name="code_connecting">Łączenie z %1$s…</string>
+    <string name="code_not_found">Nie znaleziono komputera pod adresem %1$s. Sprawdź adres oraz czy telefon i komputer są w tej samej sieci (lub oba w Tailscale).</string>
+    <string name="code_port_closed">%1$s jest w sieci, ale nic nie odpowiada na porcie %2$d. W ustawieniach Nookpad na komputerze włącz Wi-Fi &amp; Tailscale, zapisz i uruchom ponownie, a potem sprawdź port.</string>
+    <string name="code_not_nookpad">Coś odpowiedziało pod adresem %1$s, ale to nie Nookpad. Sprawdź adres i port.</string>
+    <string name="code_check_title">Porównaj kody kontrolne</string>
+    <string name="code_check_before">Ten telefon połączył się z %1$s. Jego kod kontrolny to:</string>
+    <string name="code_check_after">Okno parowania na komputerze też pokazuje kod kontrolny. Paruj tylko, jeśli oba są takie same. Jeśli się różnią, odpowiedziało inne urządzenie: dotknij Anuluj.</string>
+    <string name="code_check_same">Ten sam kod, paruj</string>
+    <string name="code_wrong">Komputer nie przyjął kodu. Sprawdź go i spróbuj ponownie.</string>
+    <string name="code_expired">Kod wygasł lub został już użyty. Kliknij Nowy kod na komputerze i wpisz nowy.</string>
+    <string name="code_too_many">Za dużo błędnych kodów: ten już nie działa. Kliknij Nowy kod na komputerze i wpisz nowy.</string>
+    <string name="code_certificate_changed">Komputer pokazał inny certyfikat niż ten, który sprawdzono. Spróbuj ponownie.</string>
+    <string name="code_try_again">Spróbuj ponownie</string>
+</resources>

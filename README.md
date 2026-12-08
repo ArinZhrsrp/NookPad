@@ -164,6 +164,9 @@ The phone now opens the panel every time you plug it in.
 
    <p align="center"><img src="docs/screenshots/start-pair.png" width="760" alt="The pairing window: a QR code to install the app, a QR code to pair, and the check code"></p>
 
+   **Can't scan the code?** In the app tap **Enter code**, type the computer's address and the six-digit code from the
+   same window, check that the phone shows the same check code as the computer, and tap **Same code, pair**.
+
 The pairing code works once and for five minutes; click **Pair a phone over Wi-Fi** again for a new one. The phone and
 the computer must be on the same network. The first time, the computer's firewall may ask whether Nookpad may accept
 connections: allow it.

@@ -369,7 +369,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
 {
     if (!cfg.Get().Lan.Enabled || lanCert is null)
         return Results.Json(new { enabled = false, configured = cfg.Get().Lan.Enabled });
-    var (code, expiresAt, attempt) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    var (code, shortCode, expiresAt, attempt) = codes.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
     var hosts = Lan.Addresses();
     var fingerprint = Lan.Fingerprint(lanCert);
     var link = PairingCodes.Link(Environment.MachineName, fingerprint, lanCfg.Port, hosts, code);
@@ -384,6 +384,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
         claims = codes.Claims,
         attempt,
         check = PairingCodes.Check(fingerprint),
+        code = shortCode, // typed in the app (Enter code) instead of scanning the QR code
         link,
         qr = PairingCodes.Svg(link),
         app = apk,
@@ -391,7 +392,7 @@ app.MapPost("/api/pair/start", (ConfigStore cfg, PairingCodes codes) =>
     });
 });
 app.MapPost("/api/pair/cancel", (long attempt, PairingCodes codes) => { codes.Cancel(attempt); return Results.Ok(); });
-app.MapGet("/api/pair/status", (PairingCodes codes) => Results.Json(new { claims = codes.Claims }));
+app.MapGet("/api/pair/status", (PairingCodes codes) => Results.Json(new { claims = codes.Claims, codeLocked = codes.ShortLocked }));
 app.MapPost("/api/pair/claim", (HttpRequest req, ConfigStore cfg, PairingCodes codes) =>
     ClaimPairingAsync(req, cfg, codes, lanCert, lanCfg.Port, app.Logger));
 
@@ -1688,16 +1689,23 @@ public partial class Program
 
     /// <summary>
     /// POST /api/pair/claim. Wi-Fi is checked again once the body has arrived, with the settings that answer the claim:
-    /// a claim still waiting for its body when Wi-Fi is turned off is refused and does not use up the code.
+    /// a claim still waiting for its body when Wi-Fi is turned off is refused and does not use up the code. Only over TLS
+    /// on the Wi-Fi port: its certificate is the one the phone pins (from the QR code, or the check code it showed for
+    /// Enter code), so the key is handed only to a phone that checked this computer. A refusal says why (wrong, expired,
+    /// too-many-tries), which Enter code shows; older apps read only the 403.
     /// </summary>
     internal static async Task<IResult> ClaimPairingAsync(HttpRequest req, ConfigStore cfg, PairingCodes codes,
         System.Security.Cryptography.X509Certificates.X509Certificate2? lanCert, int lanPort, ILogger log)
     {
-        if (!cfg.Get().Lan.Enabled || lanCert is null || req.ContentLength is > 1024) return Results.StatusCode(StatusCodes.Status403Forbidden);
+        if (!cfg.Get().Lan.Enabled || lanCert is null || req.ContentLength is > 1024
+            || !req.IsHttps || req.HttpContext.Connection.LocalPort != lanPort)
+            return Results.StatusCode(StatusCodes.Status403Forbidden);
         var code = await PairingCodes.ReadClaimCodeAsync(req);
         var lan = cfg.Get().Lan;
-        if (!lan.Enabled || code is null || !codes.Claim(code, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()))
-            return Results.StatusCode(StatusCodes.Status403Forbidden);
+        if (!lan.Enabled) return Results.StatusCode(StatusCodes.Status403Forbidden);
+        var result = code is null ? PairingCodes.ClaimResult.Wrong : codes.TryClaim(code, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        if (result != PairingCodes.ClaimResult.Paired)
+            return Results.Json(new { error = PairingCodes.Reason(result) }, statusCode: StatusCodes.Status403Forbidden);
         log.LogInformation("phone paired over Wi-Fi ({Model})", req.Headers["X-Nookpad-Model"].ToString());
         return Results.Json(new
         {

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Saisir le code</string>
+    <string name="code_title">Jumeler avec un code</string>
+    <string name="code_message">Sur l’ordinateur, ouvrez les paramètres de Nookpad › Wi-Fi &amp; Tailscale › Jumeler un téléphone en Wi-Fi. Saisissez l’adresse de l’ordinateur et le code à six chiffres affiché.</string>
+    <string name="code_address_hint">Adresse de l’ordinateur (ex. 192.168.1.20)</string>
+    <string name="code_code_hint">Code à six chiffres</string>
+    <string name="code_connect">Se connecter</string>
+    <string name="code_invalid_address">Saisissez l’adresse IP ou le nom de l’ordinateur, avec :port s’il n’est pas 8766.</string>
+    <string name="code_invalid_code">Le code a six chiffres.</string>
+    <string name="code_connecting">Connexion à %1$s…</string>
+    <string name="code_not_found">Aucun ordinateur trouvé à %1$s. Vérifiez l’adresse, et que le téléphone et l’ordinateur sont sur le même réseau (ou tous deux sur Tailscale).</string>
+    <string name="code_port_closed">%1$s est joignable, mais rien ne répond sur le port %2$d. Dans les paramètres de Nookpad sur l’ordinateur, activez Wi-Fi &amp; Tailscale, enregistrez et redémarrez, puis vérifiez le port.</string>
+    <string name="code_not_nookpad">Quelque chose a répondu à %1$s, mais ce n’est pas Nookpad. Vérifiez l’adresse et le port.</string>
+    <string name="code_check_title">Comparez les codes de vérification</string>
+    <string name="code_check_before">Ce téléphone a joint %1$s. Son code de vérification est :</string>
+    <string name="code_check_after">La fenêtre de jumelage sur l’ordinateur affiche aussi un code de vérification. Ne jumelez que s’ils sont identiques. S’ils diffèrent, un autre appareil a répondu : touchez Annuler.</string>
+    <string name="code_check_same">Même code, jumeler</string>
+    <string name="code_wrong">L’ordinateur n’a pas accepté le code. Vérifiez-le et réessayez.</string>
+    <string name="code_expired">Le code a expiré ou a déjà servi. Cliquez sur Nouveau code sur l’ordinateur et saisissez le nouveau.</string>
+    <string name="code_too_many">Trop de codes erronés : celui-ci ne fonctionne plus. Cliquez sur Nouveau code sur l’ordinateur et saisissez le nouveau.</string>
+    <string name="code_certificate_changed">L’ordinateur a présenté un autre certificat que celui que vous avez vérifié. Réessayez.</string>
+    <string name="code_try_again">Réessayer</string>
+</resources>

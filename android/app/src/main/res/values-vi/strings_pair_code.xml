@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Nhập mã</string>
+    <string name="code_title">Ghép nối bằng mã</string>
+    <string name="code_message">Trên máy tính, mở cài đặt Nookpad › Wi-Fi &amp; Tailscale › Ghép nối điện thoại qua Wi-Fi. Nhập địa chỉ của máy tính và mã sáu chữ số hiện ở đó.</string>
+    <string name="code_address_hint">Địa chỉ máy tính (vd. 192.168.1.20)</string>
+    <string name="code_code_hint">Mã sáu chữ số</string>
+    <string name="code_connect">Kết nối</string>
+    <string name="code_invalid_address">Nhập địa chỉ IP hoặc tên máy tính, thêm :cổng nếu cổng không phải 8766.</string>
+    <string name="code_invalid_code">Mã có sáu chữ số.</string>
+    <string name="code_connecting">Đang kết nối tới %1$s…</string>
+    <string name="code_not_found">Không tìm thấy máy tính tại %1$s. Kiểm tra địa chỉ, và điện thoại với máy tính có cùng mạng (hoặc cùng dùng Tailscale) không.</string>
+    <string name="code_port_closed">%1$s có trên mạng, nhưng không có gì trả lời ở cổng %2$d. Trong cài đặt Nookpad trên máy tính, bật Wi-Fi &amp; Tailscale, lưu và khởi động lại, rồi kiểm tra cổng.</string>
+    <string name="code_not_nookpad">Có thiết bị trả lời tại %1$s, nhưng không phải Nookpad. Kiểm tra địa chỉ và cổng.</string>
+    <string name="code_check_title">So sánh mã kiểm tra</string>
+    <string name="code_check_before">Điện thoại này đã kết nối tới %1$s. Mã kiểm tra là:</string>
+    <string name="code_check_after">Cửa sổ ghép nối trên máy tính cũng hiện một mã kiểm tra. Chỉ ghép nối khi hai mã giống nhau. Nếu khác nhau, một thiết bị khác đã trả lời: chạm Hủy.</string>
+    <string name="code_check_same">Mã giống nhau, ghép nối</string>
+    <string name="code_wrong">Máy tính không chấp nhận mã. Kiểm tra lại và thử lần nữa.</string>
+    <string name="code_expired">Mã đã hết hạn hoặc đã được dùng. Bấm Mã mới trên máy tính và nhập mã mới.</string>
+    <string name="code_too_many">Sai mã quá nhiều lần: mã này không còn dùng được. Bấm Mã mới trên máy tính và nhập mã mới.</string>
+    <string name="code_certificate_changed">Máy tính đưa ra chứng chỉ khác với chứng chỉ bạn đã kiểm tra. Hãy thử lại.</string>
+    <string name="code_try_again">Thử lại</string>
+</resources>

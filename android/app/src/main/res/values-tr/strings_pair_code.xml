@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Kod gir</string>
+    <string name="code_title">Kodla eşleştir</string>
+    <string name="code_message">Bilgisayarda Nookpad ayarları › Wi-Fi &amp; Tailscale › Telefonu Wi-Fi ile eşleştir’i açın. Bilgisayarın adresini ve orada gösterilen altı haneli kodu yazın.</string>
+    <string name="code_address_hint">Bilgisayar adresi (ör. 192.168.1.20)</string>
+    <string name="code_code_hint">Altı haneli kod</string>
+    <string name="code_connect">Bağlan</string>
+    <string name="code_invalid_address">Bilgisayarın IP adresini veya adını yazın; port 8766 değilse :port ekleyin.</string>
+    <string name="code_invalid_code">Kod altı hanelidir.</string>
+    <string name="code_connecting">%1$s adresine bağlanılıyor…</string>
+    <string name="code_not_found">%1$s adresinde bilgisayar bulunamadı. Adresi ve telefonla bilgisayarın aynı ağda (ya da ikisinin de Tailscale’de) olduğunu kontrol edin.</string>
+    <string name="code_port_closed">%1$s orada, ama %2$d portunda yanıt veren yok. Bilgisayardaki Nookpad ayarlarında Wi-Fi &amp; Tailscale’i açın, kaydedip yeniden başlatın ve portu kontrol edin.</string>
+    <string name="code_not_nookpad">%1$s adresinde bir şey yanıt verdi, ama Nookpad değil. Adresi ve portu kontrol edin.</string>
+    <string name="code_check_title">Doğrulama kodlarını karşılaştırın</string>
+    <string name="code_check_before">Bu telefon %1$s adresine ulaştı. Doğrulama kodu:</string>
+    <string name="code_check_after">Bilgisayardaki eşleştirme penceresi de bir doğrulama kodu gösterir. Yalnızca ikisi aynıysa eşleştirin. Farklıysa başka bir cihaz yanıt vermiştir: İptal’e dokunun.</string>
+    <string name="code_check_same">Kod aynı, eşleştir</string>
+    <string name="code_wrong">Bilgisayar kodu kabul etmedi. Kontrol edip yeniden deneyin.</string>
+    <string name="code_expired">Kodun süresi doldu ya da kod zaten kullanıldı. Bilgisayarda Yeni kod’a tıklayıp yeni kodu yazın.</string>
+    <string name="code_too_many">Çok fazla yanlış kod: bu kod artık çalışmıyor. Bilgisayarda Yeni kod’a tıklayıp yeni kodu yazın.</string>
+    <string name="code_certificate_changed">Bilgisayar, kontrol ettiğinizden farklı bir sertifika gösterdi. Yeniden deneyin.</string>
+    <string name="code_try_again">Yeniden dene</string>
+</resources>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Code eingeben</string>
+    <string name="code_title">Mit einem Code koppeln</string>
+    <string name="code_message">Öffne am Computer die Nookpad-Einstellungen › WLAN &amp; Tailscale › Telefon per WLAN koppeln. Gib die Adresse des Computers und den dort angezeigten sechsstelligen Code ein.</string>
+    <string name="code_address_hint">Adresse des Computers (z. B. 192.168.1.20)</string>
+    <string name="code_code_hint">Sechsstelliger Code</string>
+    <string name="code_connect">Verbinden</string>
+    <string name="code_invalid_address">Gib die IP-Adresse oder den Namen des Computers ein, mit :Port, wenn er nicht 8766 ist.</string>
+    <string name="code_invalid_code">Der Code hat sechs Ziffern.</string>
+    <string name="code_connecting">Verbinde mit %1$s…</string>
+    <string name="code_not_found">Unter %1$s wurde kein Computer gefunden. Prüfe die Adresse und ob Telefon und Computer im selben Netzwerk sind (oder beide in Tailscale).</string>
+    <string name="code_port_closed">%1$s ist erreichbar, aber auf Port %2$d antwortet nichts. Schalte in den Nookpad-Einstellungen am Computer WLAN &amp; Tailscale ein, speichere, starte neu und prüfe den Port.</string>
+    <string name="code_not_nookpad">Unter %1$s hat etwas geantwortet, aber nicht Nookpad. Prüfe Adresse und Port.</string>
+    <string name="code_check_title">Prüfcodes vergleichen</string>
+    <string name="code_check_before">Dieses Telefon hat %1$s erreicht. Sein Prüfcode ist:</string>
+    <string name="code_check_after">Das Kopplungsfenster am Computer zeigt ebenfalls einen Prüfcode. Koppele nur, wenn beide gleich sind. Sind sie verschieden, hat ein anderes Gerät geantwortet: Tippe auf Abbrechen.</string>
+    <string name="code_check_same">Gleicher Code, koppeln</string>
+    <string name="code_wrong">Der Computer hat den Code nicht angenommen. Prüfe ihn und versuche es erneut.</string>
+    <string name="code_expired">Der Code ist abgelaufen oder wurde schon verwendet. Klicke am Computer auf Neuer Code und gib den neuen ein.</string>
+    <string name="code_too_many">Zu viele falsche Codes: Dieser funktioniert nicht mehr. Klicke am Computer auf Neuer Code und gib den neuen ein.</string>
+    <string name="code_certificate_changed">Der Computer hat ein anderes Zertifikat gezeigt als das geprüfte. Versuche es erneut.</string>
+    <string name="code_try_again">Erneut versuchen</string>
+</resources>

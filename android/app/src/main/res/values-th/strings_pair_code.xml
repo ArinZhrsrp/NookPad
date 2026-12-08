@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">ป้อนรหัส</string>
+    <string name="code_title">จับคู่ด้วยรหัส</string>
+    <string name="code_message">บนคอมพิวเตอร์ เปิดการตั้งค่า Nookpad › Wi-Fi &amp; Tailscale › จับคู่โทรศัพท์ผ่าน Wi-Fi แล้วพิมพ์ที่อยู่ของคอมพิวเตอร์และรหัสหกหลักที่แสดงอยู่</string>
+    <string name="code_address_hint">ที่อยู่คอมพิวเตอร์ (เช่น 192.168.1.20)</string>
+    <string name="code_code_hint">รหัสหกหลัก</string>
+    <string name="code_connect">เชื่อมต่อ</string>
+    <string name="code_invalid_address">พิมพ์ที่อยู่ IP หรือชื่อของคอมพิวเตอร์ ใส่ :พอร์ต หากไม่ใช่ 8766</string>
+    <string name="code_invalid_code">รหัสมีหกหลัก</string>
+    <string name="code_connecting">กำลังเชื่อมต่อกับ %1$s…</string>
+    <string name="code_not_found">ไม่พบคอมพิวเตอร์ที่ %1$s ตรวจสอบที่อยู่ และว่าโทรศัพท์กับคอมพิวเตอร์อยู่ในเครือข่ายเดียวกัน (หรืออยู่บน Tailscale ทั้งคู่)</string>
+    <string name="code_port_closed">พบ %1$s แต่ไม่มีการตอบที่พอร์ต %2$d ในการตั้งค่า Nookpad บนคอมพิวเตอร์ ให้เปิด Wi-Fi &amp; Tailscale บันทึกแล้วรีสตาร์ต และตรวจสอบพอร์ต</string>
+    <string name="code_not_nookpad">มีบางอย่างตอบที่ %1$s แต่ไม่ใช่ Nookpad ตรวจสอบที่อยู่และพอร์ต</string>
+    <string name="code_check_title">เทียบรหัสตรวจสอบ</string>
+    <string name="code_check_before">โทรศัพท์นี้เชื่อมต่อกับ %1$s แล้ว รหัสตรวจสอบคือ:</string>
+    <string name="code_check_after">หน้าต่างจับคู่บนคอมพิวเตอร์ก็แสดงรหัสตรวจสอบเช่นกัน จับคู่เฉพาะเมื่อทั้งสองตรงกัน หากไม่ตรงกัน แสดงว่าอุปกรณ์อื่นตอบ: แตะ ยกเลิก</string>
+    <string name="code_check_same">รหัสตรงกัน จับคู่</string>
+    <string name="code_wrong">คอมพิวเตอร์ไม่ยอมรับรหัส ตรวจสอบแล้วลองอีกครั้ง</string>
+    <string name="code_expired">รหัสหมดอายุหรือถูกใช้ไปแล้ว คลิก รหัสใหม่ บนคอมพิวเตอร์ แล้วพิมพ์รหัสใหม่</string>
+    <string name="code_too_many">ใส่รหัสผิดหลายครั้งเกินไป: รหัสนี้ใช้ไม่ได้แล้ว คลิก รหัสใหม่ บนคอมพิวเตอร์ แล้วพิมพ์รหัสใหม่</string>
+    <string name="code_certificate_changed">คอมพิวเตอร์แสดงใบรับรองที่ต่างจากที่คุณตรวจสอบ ลองอีกครั้ง</string>
+    <string name="code_try_again">ลองอีกครั้ง</string>
+</resources>

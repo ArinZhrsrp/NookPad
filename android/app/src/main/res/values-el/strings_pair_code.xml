@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Εισαγωγή κωδικού</string>
+    <string name="code_title">Σύζευξη με κωδικό</string>
+    <string name="code_message">Στον υπολογιστή, άνοιξε τις ρυθμίσεις του Nookpad › Wi-Fi &amp; Tailscale › Σύζευξη τηλεφώνου μέσω Wi-Fi. Πληκτρολόγησε τη διεύθυνση του υπολογιστή και τον εξαψήφιο κωδικό που εμφανίζεται εκεί.</string>
+    <string name="code_address_hint">Διεύθυνση υπολογιστή (π.χ. 192.168.1.20)</string>
+    <string name="code_code_hint">Εξαψήφιος κωδικός</string>
+    <string name="code_connect">Σύνδεση</string>
+    <string name="code_invalid_address">Πληκτρολόγησε τη διεύθυνση IP ή το όνομα του υπολογιστή, με :θύρα αν δεν είναι 8766.</string>
+    <string name="code_invalid_code">Ο κωδικός έχει έξι ψηφία.</string>
+    <string name="code_connecting">Σύνδεση με %1$s…</string>
+    <string name="code_not_found">Δεν βρέθηκε υπολογιστής στη διεύθυνση %1$s. Έλεγξε τη διεύθυνση και ότι το τηλέφωνο και ο υπολογιστής είναι στο ίδιο δίκτυο (ή και τα δύο στο Tailscale).</string>
+    <string name="code_port_closed">Ο %1$s υπάρχει, αλλά τίποτα δεν απαντά στη θύρα %2$d. Στις ρυθμίσεις του Nookpad στον υπολογιστή, ενεργοποίησε το Wi-Fi &amp; Tailscale, αποθήκευσε και κάνε επανεκκίνηση, και έλεγξε τη θύρα.</string>
+    <string name="code_not_nookpad">Κάτι απάντησε στη διεύθυνση %1$s, αλλά δεν είναι το Nookpad. Έλεγξε τη διεύθυνση και τη θύρα.</string>
+    <string name="code_check_title">Σύγκρινε τους κωδικούς ελέγχου</string>
+    <string name="code_check_before">Αυτό το τηλέφωνο συνδέθηκε με %1$s. Ο κωδικός ελέγχου του είναι:</string>
+    <string name="code_check_after">Το παράθυρο σύζευξης στον υπολογιστή δείχνει κι αυτό έναν κωδικό ελέγχου. Κάνε σύζευξη μόνο αν είναι ίδιοι. Αν διαφέρουν, απάντησε άλλη συσκευή: πάτα Ακύρωση.</string>
+    <string name="code_check_same">Ίδιος κωδικός, σύζευξη</string>
+    <string name="code_wrong">Ο υπολογιστής δεν δέχτηκε τον κωδικό. Έλεγξέ τον και δοκίμασε ξανά.</string>
+    <string name="code_expired">Ο κωδικός έληξε ή έχει ήδη χρησιμοποιηθεί. Πάτα Νέος κωδικός στον υπολογιστή και πληκτρολόγησε τον νέο.</string>
+    <string name="code_too_many">Πάρα πολλοί λάθος κωδικοί: αυτός δεν λειτουργεί πια. Πάτα Νέος κωδικός στον υπολογιστή και πληκτρολόγησε τον νέο.</string>
+    <string name="code_certificate_changed">Ο υπολογιστής έδειξε άλλο πιστοποιητικό από αυτό που έλεγξες. Δοκίμασε ξανά.</string>
+    <string name="code_try_again">Δοκίμασε ξανά</string>
+</resources>

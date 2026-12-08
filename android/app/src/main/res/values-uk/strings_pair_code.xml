@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Ввести код</string>
+    <string name="code_title">Створити пару за кодом</string>
+    <string name="code_message">На комп’ютері відкрийте налаштування Nookpad › Wi-Fi &amp; Tailscale › Спарування телефону через Wi-Fi. Введіть адресу комп’ютера і показаний там шестизначний код.</string>
+    <string name="code_address_hint">Адреса комп’ютера (напр. 192.168.1.20)</string>
+    <string name="code_code_hint">Шестизначний код</string>
+    <string name="code_connect">Під’єднатися</string>
+    <string name="code_invalid_address">Введіть IP-адресу або назву комп’ютера, з :портом, якщо він не 8766.</string>
+    <string name="code_invalid_code">Код має шість цифр.</string>
+    <string name="code_connecting">Під’єднання до %1$s…</string>
+    <string name="code_not_found">За адресою %1$s комп’ютер не знайдено. Перевірте адресу і чи телефон та комп’ютер в одній мережі (або обидва в Tailscale).</string>
+    <string name="code_port_closed">%1$s доступний, але на порту %2$d ніхто не відповідає. У налаштуваннях Nookpad на комп’ютері увімкніть Wi-Fi &amp; Tailscale, збережіть і перезапустіть, потім перевірте порт.</string>
+    <string name="code_not_nookpad">За адресою %1$s щось відповіло, але це не Nookpad. Перевірте адресу і порт.</string>
+    <string name="code_check_title">Порівняйте коди перевірки</string>
+    <string name="code_check_before">Телефон під’єднався до %1$s. Його код перевірки:</string>
+    <string name="code_check_after">Вікно спарування на комп’ютері теж показує код перевірки. Створюйте пару, лише якщо вони однакові. Якщо різні, відповів інший пристрій: торкніться «Скасувати».</string>
+    <string name="code_check_same">Коди однакові, створити пару</string>
+    <string name="code_wrong">Комп’ютер не прийняв код. Перевірте його і спробуйте ще раз.</string>
+    <string name="code_expired">Термін дії коду минув або його вже використано. Натисніть «Новий код» на комп’ютері та введіть новий.</string>
+    <string name="code_too_many">Забагато неправильних кодів: цей більше не діє. Натисніть «Новий код» на комп’ютері та введіть новий.</string>
+    <string name="code_certificate_changed">Комп’ютер показав інший сертифікат, ніж той, що ви перевірили. Спробуйте ще раз.</string>
+    <string name="code_try_again">Спробувати ще раз</string>
+</resources>

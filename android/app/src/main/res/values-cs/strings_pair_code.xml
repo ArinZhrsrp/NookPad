@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Zadat kód</string>
+    <string name="code_title">Spárovat kódem</string>
+    <string name="code_message">Na počítači otevřete nastavení Nookpad › Wi-Fi &amp; Tailscale › Párování telefonu přes Wi-Fi. Zadejte adresu počítače a šestimístný kód, který se tam zobrazí.</string>
+    <string name="code_address_hint">Adresa počítače (např. 192.168.1.20)</string>
+    <string name="code_code_hint">Šestimístný kód</string>
+    <string name="code_connect">Připojit</string>
+    <string name="code_invalid_address">Zadejte IP adresu nebo název počítače, s :port, pokud to není 8766.</string>
+    <string name="code_invalid_code">Kód má šest číslic.</string>
+    <string name="code_connecting">Připojování k %1$s…</string>
+    <string name="code_not_found">Na adrese %1$s nebyl nalezen žádný počítač. Zkontrolujte adresu a že telefon a počítač jsou ve stejné síti (nebo oba v Tailscale).</string>
+    <string name="code_port_closed">%1$s je dostupný, ale na portu %2$d nic neodpovídá. V nastavení Nookpad na počítači zapněte Wi-Fi &amp; Tailscale, uložte a restartujte a zkontrolujte port.</string>
+    <string name="code_not_nookpad">Na adrese %1$s něco odpovědělo, ale není to Nookpad. Zkontrolujte adresu a port.</string>
+    <string name="code_check_title">Porovnejte kontrolní kódy</string>
+    <string name="code_check_before">Telefon se spojil s %1$s. Jeho kontrolní kód je:</string>
+    <string name="code_check_after">Okno párování na počítači také ukazuje kontrolní kód. Spárujte jen tehdy, když jsou oba stejné. Pokud se liší, odpovědělo jiné zařízení: klepněte na Zrušit.</string>
+    <string name="code_check_same">Stejný kód, spárovat</string>
+    <string name="code_wrong">Počítač kód nepřijal. Zkontrolujte ho a zkuste to znovu.</string>
+    <string name="code_expired">Platnost kódu vypršela nebo už byl použit. Klikněte na počítači na Nový kód a zadejte nový.</string>
+    <string name="code_too_many">Příliš mnoho chybných kódů: tento už neplatí. Klikněte na počítači na Nový kód a zadejte nový.</string>
+    <string name="code_certificate_changed">Počítač ukázal jiný certifikát, než který jste zkontrolovali. Zkuste to znovu.</string>
+    <string name="code_try_again">Zkusit znovu</string>
+</resources>

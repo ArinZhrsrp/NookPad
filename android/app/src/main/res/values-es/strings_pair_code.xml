@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Introducir código</string>
+    <string name="code_title">Emparejar con un código</string>
+    <string name="code_message">En el ordenador, abre la configuración de Nookpad › Wi-Fi &amp; Tailscale › Emparejar teléfono por Wi-Fi. Escribe la dirección del ordenador y el código de seis dígitos que aparece.</string>
+    <string name="code_address_hint">Dirección del ordenador (p. ej. 192.168.1.20)</string>
+    <string name="code_code_hint">Código de seis dígitos</string>
+    <string name="code_connect">Conectar</string>
+    <string name="code_invalid_address">Escribe la dirección IP o el nombre del ordenador, con :puerto si no es 8766.</string>
+    <string name="code_invalid_code">El código tiene seis dígitos.</string>
+    <string name="code_connecting">Conectando con %1$s…</string>
+    <string name="code_not_found">No se encontró ningún ordenador en %1$s. Comprueba la dirección y que el teléfono y el ordenador estén en la misma red (o ambos en Tailscale).</string>
+    <string name="code_port_closed">%1$s está ahí, pero nada responde en el puerto %2$d. En la configuración de Nookpad del ordenador, activa Wi-Fi &amp; Tailscale, guarda y reinicia, y comprueba el puerto.</string>
+    <string name="code_not_nookpad">Algo respondió en %1$s, pero no es Nookpad. Comprueba la dirección y el puerto.</string>
+    <string name="code_check_title">Compara los códigos de comprobación</string>
+    <string name="code_check_before">Este teléfono llegó a %1$s. Su código de comprobación es:</string>
+    <string name="code_check_after">La ventana de emparejamiento del ordenador también muestra un código de comprobación. Empareja solo si ambos son iguales. Si son distintos, respondió otro dispositivo: toca Cancelar.</string>
+    <string name="code_check_same">Mismo código, emparejar</string>
+    <string name="code_wrong">El ordenador no aceptó el código. Compruébalo y vuelve a intentarlo.</string>
+    <string name="code_expired">El código ha caducado o ya se usó. Haz clic en Código nuevo en el ordenador y escribe el nuevo.</string>
+    <string name="code_too_many">Demasiados códigos incorrectos: este ya no funciona. Haz clic en Código nuevo en el ordenador y escribe el nuevo.</string>
+    <string name="code_certificate_changed">El ordenador mostró un certificado distinto del que comprobaste. Vuelve a intentarlo.</string>
+    <string name="code_try_again">Reintentar</string>
+</resources>

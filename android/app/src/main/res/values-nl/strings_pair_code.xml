@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="code_button">Code invoeren</string>
+    <string name="code_title">Koppelen met een code</string>
+    <string name="code_message">Open op de computer de Nookpad-instellingen › Wi-Fi &amp; Tailscale › Telefoon koppelen via Wi-Fi. Typ het adres van de computer en de zescijferige code die daar staat.</string>
+    <string name="code_address_hint">Adres van de computer (bijv. 192.168.1.20)</string>
+    <string name="code_code_hint">Zescijferige code</string>
+    <string name="code_connect">Verbinden</string>
+    <string name="code_invalid_address">Typ het IP-adres of de naam van de computer, met :poort als die niet 8766 is.</string>
+    <string name="code_invalid_code">De code heeft zes cijfers.</string>
+    <string name="code_connecting">Verbinden met %1$s…</string>
+    <string name="code_not_found">Geen computer gevonden op %1$s. Controleer het adres, en of de telefoon en de computer op hetzelfde netwerk zitten (of allebei op Tailscale).</string>
+    <string name="code_port_closed">%1$s is er, maar op poort %2$d antwoordt niets. Zet in de Nookpad-instellingen op de computer Wi-Fi &amp; Tailscale aan, sla op en start opnieuw, en controleer de poort.</string>
+    <string name="code_not_nookpad">Er antwoordde iets op %1$s, maar het is niet Nookpad. Controleer het adres en de poort.</string>
+    <string name="code_check_title">Vergelijk de controlecodes</string>
+    <string name="code_check_before">Deze telefoon heeft %1$s bereikt. De controlecode is:</string>
+    <string name="code_check_after">Het koppelvenster op de computer toont ook een controlecode. Koppel alleen als ze gelijk zijn. Verschillen ze, dan antwoordde een ander apparaat: tik op Annuleren.</string>
+    <string name="code_check_same">Zelfde code, koppelen</string>
+    <string name="code_wrong">De computer accepteerde de code niet. Controleer hem en probeer het opnieuw.</string>
+    <string name="code_expired">De code is verlopen of al gebruikt. Klik op de computer op Nieuwe code en typ de nieuwe.</string>
+    <string name="code_too_many">Te veel foute codes: deze werkt niet meer. Klik op de computer op Nieuwe code en typ de nieuwe.</string>
+    <string name="code_certificate_changed">De computer toonde een ander certificaat dan het gecontroleerde. Probeer het opnieuw.</string>
+    <string name="code_try_again">Opnieuw proberen</string>
+</resources>

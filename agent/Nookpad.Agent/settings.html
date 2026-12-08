@@ -2992,23 +2992,55 @@ function closeModal() {
 }
 
 // ---------------------------------------------------------------- pairing over Wi-Fi (no USB)
+// Two ways into one pairing: the QR code, or the six-digit code typed in the app (Enter code) with this computer's
+// address, for a camera that cannot scan or a QR link that opens in the browser. Either one uses up both.
 let pairAttempt = 0; // the dialog's current attempt: late answers from an older one are ignored
 async function pairOverWifi() {
   const mine = ++pairAttempt;
   let r;
-  try { r = await (await fetch('/api/pair/start', { method: 'POST' })).json(); } catch (_) { toast(t('s.js.pairFailed'), true); return; }
-  const cancel = () => fetch('/api/pair/cancel?attempt=' + encodeURIComponent(r.attempt), { method: 'POST' }).catch(() => {});
-  if (mine !== pairAttempt) { if (r.enabled) cancel(); return; } // started again meanwhile
+  const start = async () => (await fetch('/api/pair/start', { method: 'POST' })).json();
+  try { r = await start(); } catch (_) { toast(t('s.js.pairFailed'), true); return; }
+  const cancel = (attempt) => fetch('/api/pair/cancel?attempt=' + encodeURIComponent(attempt), { method: 'POST' }).catch(() => {});
+  if (mine !== pairAttempt) { if (r.enabled) cancel(r.attempt); return; } // started again meanwhile
   if (!r.enabled) {
     toast(t(r.configured ? 's.wifi.restartFirst' : 's.wifi.turnOnFirst'), true);
     return;
   }
   const svg = (markup) => 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(markup)));
+  // what to type in the app: the port only when it is not the app's default (8766)
+  const addresses = () => r.hosts.map((x) => (r.port === 8766 ? x : `${x}:${r.port}`)).join(', ');
   const left = h('b', {}, '');
+  const qr = h('img', { alt: t('s.pair.qr') });
+  const code = h('div', { class: 'webapp-code', id: 'pairCode', 'aria-live': 'polite' });
+  const codeLeft = h('small', { class: 'hint' });
+  const codeHint = h('small', { class: 'hint' });
   const pairBox = h('div', { class: 'pair-qr' },
     h('b', {}, t('s.wifi.step2')),
-    h('img', { src: svg(r.qr), alt: t('s.pair.qr') }),
+    qr,
     h('small', { class: 'hint' }, t('s.wifi.step2Hint'), h('b', {}, r.check), '. ', left));
+  const codeBox = h('div', { class: 'pair-qr pair-code' },
+    h('b', {}, t('s.pair.orCode')),
+    code, codeLeft, codeHint,
+    h('button', { class: 'btn sm', onclick: () => renew() }, t('s.webapp.newCode')));
+  let locked = false;
+  const show = () => {
+    qr.src = svg(r.qr);
+    code.textContent = r.code ? `${r.code.slice(0, 3)} ${r.code.slice(3)}` : '';
+    codeHint.replaceChildren(r.hosts.length ? t('s.pair.codeHint', { address: addresses(), check: r.check }) : t('s.pair.noHosts'));
+    locked = false;
+    for (const box of [pairBox, codeBox]) box.classList.remove('expired');
+    code.classList.remove('expired');
+  };
+  // a new pairing: new QR code and six-digit code, a fresh five minutes and five tries (the check code stays)
+  const renew = async () => {
+    const old = r;
+    try {
+      const next = await start();
+      if (mine !== pairAttempt) { if (next.enabled) cancel(next.attempt); return; }
+      if (next.enabled) { r = { ...next, claims: old.claims }; show(); tick(); }
+    } catch (_) { toast(t('s.js.pairFailed'), true); }
+  };
+  show();
   $('modalBody').replaceChildren(
     h('h3', {}, t('s.pair.title', { pc: r.pc })),
     h('p', { class: 'hint', style: 'margin:0' }, t('s.wifi.noCableHint')),
@@ -3017,7 +3049,7 @@ async function pairOverWifi() {
         h('b', {}, t('s.wifi.step1')),
         h('img', { src: svg(r.appQr), alt: t('s.pair.downloadQr') }),
         h('small', { class: 'hint' }, t('s.wifi.step1Hint'))),
-      pairBox),
+      pairBox, codeBox),
     h('p', { class: 'hint', style: 'margin:0' }, r.hosts.length
       ? t('s.pair.hosts', { hosts: r.hosts.join(', '), port: r.port })
       : t('s.pair.noHosts')),
@@ -3028,15 +3060,24 @@ async function pairOverWifi() {
       const s = await (await fetch('/api/pair/status')).json();
       if (mine !== pairAttempt) return; // this dialog was closed (and maybe a new one opened) while waiting
       if (s.claims > r.claims) { onModalClose = () => { pairAttempt++; clearInterval(timer); }; closeModal(); toast(t('s.js.pairedWifi')); return; }
+      locked = !!s.codeLocked;
     } catch (_) { }
     if (mine !== pairAttempt) return;
     const ms = r.expiresAt - Date.now();
-    if (ms <= 0) { left.textContent = t('s.pair.expired'); pairBox.classList.add('expired'); clearInterval(timer); return; }
+    if (ms <= 0) {
+      left.textContent = codeLeft.textContent = t('s.pair.expired');
+      for (const box of [pairBox, codeBox]) box.classList.add('expired');
+      code.classList.add('expired');
+      return;
+    }
     left.textContent = t('s.pair.expires', { time: `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` });
+    // wrong guesses dropped the six-digit code; the QR code still works
+    code.classList.toggle('expired', locked);
+    codeLeft.textContent = locked ? t('s.pair.codeLocked') : left.textContent;
   };
   const timer = setInterval(tick, 1000);
   tick();
-  onModalClose = () => { pairAttempt++; clearInterval(timer); cancel(); };
+  onModalClose = () => { pairAttempt++; clearInterval(timer); cancel(r.attempt); };
   $('modal').hidden = false;
 }
 
