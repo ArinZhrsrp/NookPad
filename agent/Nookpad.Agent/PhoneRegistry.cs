@@ -39,5 +39,12 @@ public static class PhoneRegistry
         Seen.AddOrUpdate(id, current, (_, previous) => previous with { Viewport = viewport });
     }
 
+    /// <summary>Drops a device from the list (a browser whose key was removed), until it talks to the agent again.</summary>
+    internal static void Forget(string id)
+    {
+        Seen.TryRemove(id, out _);
+        Warned.TryRemove(id, out _);
+    }
+
     public static IReadOnlyCollection<PhoneSeen> All() => Seen.Values.ToList();
 }

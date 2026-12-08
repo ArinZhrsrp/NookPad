@@ -167,6 +167,9 @@ textarea { width: 100%; resize: vertical; }
 .pair-qr { flex: 1 1 260px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
 .pair-qr img { width: min(260px, 100%); aspect-ratio: 1; background: #fff; border-radius: 12px; padding: 6px; }
 .pair-qr.expired img { opacity: .15; }
+.pair-qr ol { text-align: start; margin: 0; padding-inline-start: 18px; font-size: 13px; color: var(--muted); }
+.webapp-code { font: 600 34px/1.1 ui-monospace, Consolas, monospace; letter-spacing: .25em; }
+.webapp-code.expired { opacity: .3; text-decoration: line-through; }
 .modal-box { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; width: min(1000px, 100%); max-height: 90vh; overflow-y: auto; }
 .tpl-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
 .tpl { display: flex; flex-direction: column; gap: 4px; text-align: start; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--panel-2); cursor: pointer; }
@@ -1229,6 +1232,7 @@ try {
           <div class="field"><label data-i18n="s.wifi.addresses">Addresses offered to the phone</label><div id="lanHosts" class="hint">—</div></div>
         </div>
         <div class="row"><button class="btn primary" id="lanPair" data-i18n="s.wifi.pair">Pair a phone over Wi-Fi</button><button class="btn" id="lanRegen" data-i18n="s.wifi.newKey">New key (unpair phones)</button><span class="hint" id="lanStatus"></span></div>
+        <div class="row" style="margin-top:10px"><button class="btn" id="webAppAdd" disabled data-i18n="s.webapp.add">Add an iPhone or iPad (Safari)</button><span class="hint" id="webAppHint" data-i18n="s.webapp.lead">No app to install: the panel runs in Safari as a web app on the Home Screen.</span></div>
       </div>
       <div class="card" data-status="updates.auto" data-area="system">
         <h3 data-i18n="s.updates.title">Updates</h3>
@@ -3036,6 +3040,89 @@ async function pairOverWifi() {
   $('modal').hidden = false;
 }
 
+// ---------------------------------------------------------------- an iPhone or iPad in Safari (the web app, no app to install)
+// The agent's web app port (WebApp.cs). Step 1 trusts this computer's CA through a profile, step 2 opens the web app and
+// puts it on the Home Screen, step 3 is the code, typed in the web app itself: a Home Screen web app may not share
+// Safari's cookies, so a code used up in Safari would not pair it.
+let webAppAttempt = 0;
+async function addWebApp() {
+  const mine = ++webAppAttempt;
+  let r;
+  const start = async () => (await fetch('/api/webapp/start', { method: 'POST' })).json();
+  try { r = await start(); } catch (_) { toast(t('s.js.pairFailed'), true); return; }
+  const cancel = (attempt) => fetch('/api/webapp/cancel?attempt=' + encodeURIComponent(attempt), { method: 'POST' }).catch(() => {});
+  if (mine !== webAppAttempt) { if (r.enabled) cancel(r.attempt); return; }
+  if (!r.enabled) {
+    toast(r.portProblem ? t('s.webapp.portProblem', { port: lanInfo?.webPort ?? '' }) : t(r.configured ? 's.wifi.restartFirst' : 's.wifi.turnOnFirst'), true);
+    return;
+  }
+  const svg = (markup) => 'data:image/svg+xml;base64,' + btoa(unescape(encodeURIComponent(markup)));
+  const openQr = h('img', { alt: t('s.webapp.openQr') });
+  const code = h('div', { class: 'webapp-code', 'aria-live': 'polite' });
+  const left = h('small', { class: 'hint' });
+  const paired = h('p', { class: 'hint', style: 'margin:0;color:var(--ok)', hidden: true });
+  const show = () => { openQr.src = svg(r.openQr); code.textContent = r.code; code.classList.remove('expired'); };
+  const renew = async () => {
+    const old = r;
+    try { const next = await start(); if (mine !== webAppAttempt) { cancel(next.attempt); return; } if (next.enabled) { r = { ...next, claims: old.claims }; show(); } } catch (_) { toast(t('s.js.pairFailed'), true); }
+  };
+  show();
+  $('modalBody').replaceChildren(
+    h('h3', {}, t('s.webapp.title', { pc: r.pc })),
+    h('p', { class: 'hint', style: 'margin:0' }, t('s.webapp.intro')),
+    h('div', { class: 'pair-qrs' },
+      h('div', { class: 'pair-qr' },
+        h('b', {}, t('s.webapp.step1')),
+        h('img', { src: svg(r.profileQr), alt: t('s.webapp.profileQr') }),
+        h('ol', {}, h('li', {}, t('s.webapp.step1a')), h('li', {}, t('s.webapp.step1b')), h('li', {}, t('s.webapp.step1c', { name: `Nookpad (${r.pc})` }))),
+        h('small', { class: 'hint' }, t('s.webapp.check'), ' ', h('b', { id: 'webAppCheck' }, r.check))),
+      h('div', { class: 'pair-qr' },
+        h('b', {}, t('s.webapp.step2')),
+        openQr,
+        h('small', { class: 'hint' }, t('s.webapp.step2Hint'))),
+      h('div', { class: 'pair-qr' },
+        h('b', {}, t('s.webapp.step3')),
+        code, left,
+        h('button', { class: 'btn sm', onclick: renew }, t('s.webapp.newCode')),
+        paired)),
+    h('p', { class: 'hint', style: 'margin:0' }, r.hosts.length
+      ? t('s.webapp.hosts', { hosts: r.hosts.join(', '), port: r.port })
+      : t('s.pair.noHosts')));
+  const tick = async () => {
+    try {
+      const s = await (await fetch('/api/webapp/status')).json();
+      if (mine !== webAppAttempt) return;
+      // paired: say so and offer a fresh code at once, for a Home Screen app that opens without Safari's cookie
+      if (s.claims > r.claims) { r.claims = s.claims; paired.hidden = false; paired.textContent = t('s.webapp.paired'); loadPhones(); await renew(); }
+    } catch (_) { }
+    if (mine !== webAppAttempt) return;
+    const ms = r.expiresAt - Date.now();
+    if (ms <= 0) { left.textContent = t('s.pair.expired'); code.classList.add('expired'); return; }
+    left.textContent = t('s.pair.expires', { time: `${Math.floor(ms / 60000)}:${String(Math.floor(ms / 1000) % 60).padStart(2, '0')}` });
+  };
+  const timer = setInterval(tick, 1000);
+  tick();
+  onModalClose = () => { webAppAttempt++; clearInterval(timer); cancel(r.attempt); };
+  $('modal').hidden = false;
+}
+// Wi-Fi saved as on and the agent listening on the web app port; otherwise the button says what is missing
+function renderWebAppButton() {
+  if (!lanInfo) return;
+  const ready = !!cfg.lan?.enabled && lanInfo.configured && lanInfo.active && lanInfo.webActive;
+  $('webAppAdd').disabled = !ready;
+  const key = ready ? 's.webapp.lead' : lanInfo.webPortProblem && lanInfo.active ? 's.webapp.portProblem' : 's.webapp.needsWifi';
+  $('webAppHint').dataset.i18n = key;
+  $('webAppHint').textContent = t(key, { port: lanInfo.webPort });
+}
+async function removeWebApp(ph, label) {
+  if (!confirm(t('s.webapp.removeConfirm', { name: label }))) return;
+  const r = await fetch('/api/webapp/clients/' + encodeURIComponent(ph.id), { method: 'DELETE' }).catch(() => null);
+  if (!r?.ok && r?.status !== 404) { toast(t('s.js.pairFailed'), true); return; }
+  // its pages and home page go too; the list follows at once, the settings with the next save
+  if (cfg.phones?.some((x) => x.id === ph.id)) { cfg.phones = cfg.phones.filter((x) => x.id !== ph.id); changed(); }
+  await loadPhones();
+}
+
 // ---------------------------------------------------------------- phones
 let phonesSeen = [];
 async function loadPhones(renderList = true) {
@@ -3065,7 +3152,9 @@ function renderPhones() {
     return h('div', { class: 'phone-row' },
       h('div', { class: 'row' },
         h('input', { type: 'text', value: conf?.name || '', placeholder: ph.model || 'Phone', style: { maxWidth: '220px' }, oninput: (e) => { entry(ph.id).name = e.target.value; changed(); } }),
-        h('span', { class: 'hint' }, `${ph.model || tc('Android device')} · ${ago(ph.lastSeen)}${ph.via ? tc(' over ') + ph.via : ''}${wvMajor ? ' · WebView ' + wvMajor : ''}`)),
+        h('span', { class: 'hint' }, `${ph.model || tc('Android device')} · ${ago(ph.lastSeen)}${ph.via ? tc(' over ') + ph.via : ''}${wvMajor ? ' · WebView ' + wvMajor : ''}`),
+        // a browser paired with a code (iPhone or iPad in Safari): removing it ends its key
+        ph.web ? h('button', { class: 'btn sm', style: { marginInlineStart: 'auto' }, onclick: () => removeWebApp(ph, conf?.name || ph.model || ph.id) }, t('s.webapp.remove')) : null),
       ph.webviewProblem ? h('p', { class: 'hint', style: { margin: '6px 0 0', color: 'var(--warn)' } }, icon('warn', 'm'), ph.webviewProblem) : null,
       h('label', { class: 'check', style: { marginTop: '8px' } },
         h('input', { type: 'checkbox', checked: all, onchange: (e) => { entry(ph.id).pages = e.target.checked ? null : cfg.pages.map((p) => p.id).filter(Boolean); changed(); renderPhones(); } }),
@@ -4988,6 +5077,7 @@ function renderLanStatus() {
     // the port could not be opened when the agent started, so it left Wi-Fi off rather than stop
     : lanInfo.portProblem ? t({ reserved: 's.wifi.portReserved', 'in-use': 's.wifi.portInUse' }[lanInfo.portProblem] || 's.wifi.portFailed', { port: lanInfo.port })
     : lanInfo.active ? t('s.wifi.listening', { port: lanInfo.port }) : t('s.wifi.restartToListen');
+  renderWebAppButton();
 }
 
 async function loadInfo() {
@@ -5398,6 +5488,7 @@ $('wallpaperRemove').onclick = () => sendWallpaper('DELETE');
 refreshWallpaper();
 $('modalClose').onclick = closeModal;
 $('lanPair').onclick = pairOverWifi;
+$('webAppAdd').onclick = addWebApp;
 $('modal').onclick = (e) => { if (e.target.id === 'modal') closeModal(); };
 const whTry = (fn, ok) => async () => { try { await fn(); toast(tc(ok)); loadPushed(); } catch (e) { toast(e.message, true); } };
 $('whNotify').onclick = whTry(() => postJson('/api/notify', { title: 'Nookpad', text: tc('Hello from the settings page'), level: 'ok' }), 'Sent — look at the phone');

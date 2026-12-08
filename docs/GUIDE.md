@@ -406,6 +406,9 @@ Save stays one action for every change made anywhere on the page.
   manually). Lock sync needs the agent to run in the macOS GUI session; [battery care](#rules);
   [AI agent permission prompts](#ai-agent-permission-prompts);
   phones (several at once, each with its own pages and home page); Wi-Fi & Tailscale; updates.
+- **An iPhone or iPad in Safari:** **Add an iPhone or iPad (Safari)** under **Wi-Fi & Tailscale** pairs one with a
+  code, with nothing to install; it shows up under **Phones** like a phone. See
+  [iPhone or iPad in Safari](SETUP.md#iphone-or-ipad-in-safari).
 - **The panel on a monitor:** `http://127.0.0.1:8765/panel/?device=monitor` (any name of letters and digits, up to 32 of them) opens the
   panel in a browser as a device of its own. It shows up under **Phones** once it has loaded, so it can get its own
   pages and home page there, like a phone; without `?device=` the browser shows every page and follows the global
@@ -838,6 +841,13 @@ disconnected and come back, or the receiver has been plugged in again.
   `Origin` (CSRF) are rejected; only the settings page itself is accepted from browsers.
 - The optional Wi-Fi port (8766) only serves the panel API, only over TLS pinned to the paired certificate, and only
   with the paired key. Settings, shortcut tests and pairing stay local. **New key** in the settings unpairs all phones.
+- The iPhone and iPad web app port (8768, open only while Wi-Fi is) uses a certificate from a CA the agent makes for
+  this computer, which the iPhone trusts once through a profile. Without a key it serves only the profile and the CA,
+  the code screen with its strings, the manifest and the icon. A browser pairs with a six-digit code shown on the
+  settings page (one use, 5 minutes, 5 tries) and then holds its own key in an HttpOnly, Secure, SameSite=Strict
+  cookie; the agent stores only its hash. It reaches the same API as a phone over Wi-Fi (not the phone app's bridge),
+  and a request that changes something must come from the web app's own origin. **Remove** under **Phones** ends a
+  key. See [iPhone or iPad in Safari](SETUP.md#iphone-or-ipad-in-safari).
 - The phone only ever sends a shortcut **id** (and, for a key that takes one, a number the agent checks and writes
   out itself); commands are defined on the PC. Command widgets work the same way:
   the phone asks for a widget's output and never sees the command.

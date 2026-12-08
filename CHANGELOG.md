@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- iPhone and iPad without an app: **Settings › Phone › Wi-Fi & Tailscale › Add an iPhone or iPad (Safari)** puts the
+  panel in Safari as a web app on the Home Screen. With Wi-Fi on, the agent opens port 8768 with a certificate from a
+  certificate authority it makes for this computer; the iPhone installs that CA once as a profile and trusts it, then
+  pairs with a six-digit code and keeps a key of its own in a cookie. It shows up under **Phones** with its own pages,
+  and **Remove** there ends its key. The Wi-Fi port 8766 and its pinned certificate are unchanged.
 - Night mode in a dark room: the night screen now comes on when the room goes dark quickly. A light sensor reports only
   when the light changes, and the panel passed a reading on at most every 0.7 s (a small change every 10 s), dropping
   the rest; when the light fell fast, the last reading (0 lux) was dropped and none came after it, so the panel never

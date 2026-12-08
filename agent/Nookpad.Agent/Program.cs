@@ -51,6 +51,13 @@ var activeLanPort = lanCert is not null ? lanCfg.Port : (int?)null;
 // USB uses the same certificate as Wi-Fi; the agent hands its fingerprint to the app over adb (see UsbLink.cs)
 var usbCert = lanCert ?? Lan.Certificate(configDir);
 var usb = new UsbLink(UsbLink.FreeLoopbackPort(), Lan.Fingerprint(usbCert));
+// The web app for an iPhone or iPad in Safari (WebApp.cs): a port of its own while Wi-Fi is on, with a certificate from
+// this computer's CA (WebCa.cs) instead of the pinned one, which the phone apps keep using on the Wi-Fi port
+var webPortProblem = lanCert is null ? null
+    : lanCfg.WebPort == Port || lanCfg.WebPort == lanCfg.Port ? "in-use" : Lan.PortProblem(lanCfg.WebPort);
+var webCa = lanCert is not null && webPortProblem is null ? new WebCa(configDir) : null;
+var activeWebPort = webCa is not null ? lanCfg.WebPort : (int?)null;
+var webClients = new WebClients(Path.Combine(configDir, "web-clients.json"));
 
 var builder = WebApplication.CreateBuilder(new WebApplicationOptions
 {
@@ -67,6 +74,12 @@ builder.WebHost.ConfigureKestrel(k =>
     k.Listen(IPAddress.Loopback, usb.Port, l => l.UseHttps(usbCert));
     // Wi-Fi / Tailscale: HTTPS with a pinned self-signed certificate, token required (see Lan.cs).
     if (lanCert is not null) k.Listen(IPAddress.Any, lanCfg.Port, l => l.UseHttps(lanCert));
+    // the web app: the certificate is picked per connection, so one issued for a new address is used without a restart
+    if (webCa is not null)
+        k.Listen(IPAddress.Any, lanCfg.WebPort, l => l.UseHttps(new Microsoft.AspNetCore.Server.Kestrel.Https.HttpsConnectionAdapterOptions
+        {
+            ServerCertificateSelector = (_, _) => webCa.Server(),
+        }));
 });
 builder.Logging.ClearProviders();
 builder.Logging.AddFilter("Microsoft", LogLevel.Warning);
@@ -82,6 +95,7 @@ builder.Services.AddSingleton<AppCatalog>();
 builder.Services.AddSingleton(_ => new ShortcutIconUploads(Path.Combine(configDir, "icons")));
 builder.Services.AddSingleton(_ => new WallpaperStore(configDir));
 builder.Services.AddSingleton<PairingCodes>();
+builder.Services.AddSingleton(webClients);
 // The iOS app's cable link: usbmuxd reaches the app's loopback relay, and each authenticated pipe carries the
 // panel's TLS to the Wi-Fi listener above (see IosUsbBridge). It starts on its own and is quiet without an iPhone.
 builder.Services.AddSingleton(sp => new IosUsbBridge(
@@ -284,9 +298,10 @@ app.MapPost("/api/controls/radio-directory/check", async (HttpRequest req, Cance
 
 // The panel in a desktop browser (the layout editor's live preview, /panel/) calls the API as /agent/api/..., the same
 // path the phone uses; on the local port that is simply /api/... Routing runs after this, so it sees the new path.
+// The same for the web app in Safari, where the panel is served from the web app port itself.
 app.Use((ctx, next) =>
 {
-    if (ctx.Connection.LocalPort == Port && ctx.Request.Path.StartsWithSegments("/agent/api", out var rest))
+    if ((ctx.Connection.LocalPort == Port || ctx.Connection.LocalPort == activeWebPort) && ctx.Request.Path.StartsWithSegments("/agent/api", out var rest))
         ctx.Request.Path = "/api" + rest;
     return next(ctx);
 });
@@ -317,7 +332,7 @@ app.MapGet("/api/latency", () => Results.Json(timings.Summary()));
 var gate = new RequestGate(Port, SameOrigins, usb, activeLanPort, configStore,
     ctx => ctx.Request.Method == "GET" && ctx.Request.Path == "/api/controls/spotify/callback"
         && app.Services.GetRequiredService<SpotifyControl>().HasPendingState(ctx.Request.Query["state"]),
-    app.Logger);
+    app.Logger, webCa is null ? null : new WebApp(activeWebPort!.Value, webClients, webCa, configStore, app.Logger));
 app.UseWebSockets();
 app.UseRouting();
 app.Use(gate.InvokeAsync);
@@ -380,6 +395,44 @@ app.MapGet("/api/pair/status", (PairingCodes codes) => Results.Json(new { claims
 app.MapPost("/api/pair/claim", (HttpRequest req, ConfigStore cfg, PairingCodes codes) =>
     ClaimPairingAsync(req, cfg, codes, lanCert, lanCfg.Port, app.Logger));
 
+// Adding an iPhone or iPad in Safari (local only, the settings page; see WebApp): a six-digit code the web app trades for
+// its key, and the two QR codes: the profile with this computer's CA, and the web app with the code filled in.
+app.MapPost("/api/webapp/start", (ConfigStore cfg, WebClients web) =>
+{
+    if (!cfg.Get().Lan.Enabled || webCa is null)
+        return Results.Json(new { enabled = false, configured = cfg.Get().Lan.Enabled, portProblem = webPortProblem });
+    var (code, expiresAt, attempt) = web.Start(DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+    var hosts = Lan.Addresses();
+    var host = hosts.FirstOrDefault() ?? "127.0.0.1";
+    var profile = $"https://{host}:{activeWebPort}/nookpad.mobileconfig";
+    var open = $"https://{host}:{activeWebPort}/?code={code}";
+    return Results.Json(new
+    {
+        enabled = true,
+        pc = Environment.MachineName,
+        hosts,
+        port = activeWebPort,
+        code,
+        expiresAt,
+        attempt,
+        claims = web.Claims,
+        check = WebCa.Check(webCa.Ca),
+        profile,
+        profileQr = PairingCodes.Svg(profile),
+        open,
+        openQr = PairingCodes.Svg(open),
+    });
+});
+app.MapPost("/api/webapp/cancel", (long attempt, WebClients web) => { web.Cancel(attempt); return Results.Ok(); });
+app.MapGet("/api/webapp/status", (WebClients web) => Results.Json(new { claims = web.Claims }));
+// Settings › Phones › Remove: the browser's key stops working with its next request
+app.MapDelete("/api/webapp/clients/{id}", (string id, WebClients web) =>
+{
+    if (!web.Remove(id)) return Results.NotFound();
+    PhoneRegistry.Forget(id);
+    return Results.Ok();
+});
+
 app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
 {
     configured = cfg.Get().Lan.Enabled,
@@ -388,10 +441,15 @@ app.MapGet("/api/lan", (ConfigStore cfg) => Results.Json(new
     // with a port that could not be opened, only a new port (or turning Wi-Fi on again later) needs a restart
     restartNeeded = lanPortProblem is not null
         ? cfg.Get().Lan.Enabled && cfg.Get().Lan.Port != lanCfg.Port
-        : cfg.Get().Lan.Enabled != (lanCert is not null) || (lanCert is not null && cfg.Get().Lan.Port != lanCfg.Port),
+        : cfg.Get().Lan.Enabled != (lanCert is not null)
+            || (lanCert is not null && (cfg.Get().Lan.Port != lanCfg.Port || cfg.Get().Lan.WebPort != lanCfg.WebPort)),
     portProblem = lanPortProblem,
     hosts = Lan.Addresses(),
     fingerprint = lanCert is null ? null : Lan.Fingerprint(lanCert),
+    webPort = lanCfg.WebPort,
+    webActive = webCa is not null,
+    webPortProblem,
+    webCheck = webCa is null ? null : WebCa.Check(webCa.Ca),
 }));
 
 app.MapGet("/api/update", (UpdateService upd, ConfigStore cfg, HttpRequest req) =>
@@ -1322,15 +1380,18 @@ app.MapDelete("/api/settings/wallpaper", (HttpRequest req, ConfigStore cfg, Wall
 });
 
 // Phones that have talked to this agent, with their settings (Settings › Phones).
-app.MapGet("/api/phones", (ConfigStore cfg) =>
+app.MapGet("/api/phones", (ConfigStore cfg, WebClients web) =>
 {
     var c = cfg.Get();
     var seen = PhoneRegistry.All().ToDictionary(p => p.Id);
-    var ids = seen.Keys.Union(c.Phones.Select(p => p.Id));
+    // a paired browser is listed from its pairing on, so it can be removed even before it has opened the panel
+    var browsers = web.All().ToDictionary(b => b.Id);
+    var ids = seen.Keys.Union(c.Phones.Select(p => p.Id)).Union(browsers.Keys);
     return Results.Json(ids.Select(id => new
     {
         id,
-        model = seen.TryGetValue(id, out var s) ? s.Model : null,
+        web = browsers.ContainsKey(id),
+        model = seen.TryGetValue(id, out var s) ? s.Model : browsers.TryGetValue(id, out var b) ? b.Name : null,
         lastSeen = s?.LastSeen,
         via = s?.Via,
         webView = s?.WebView,
@@ -1486,6 +1547,9 @@ app.MapDelete("/api/settings/shortcut-icon", (string id, HttpRequest req, Config
 app.Lifetime.ApplicationStarted.Register(() =>
     app.Logger.LogInformation("Nookpad agent {Version} ready on http://127.0.0.1:{Port}, phone USB port {UsbPort} (config: {Path})",
         AppPaths.Version, Port, usb.Port, configPath));
+if (webPortProblem is not null)
+    app.Lifetime.ApplicationStarted.Register(() => app.Logger.LogWarning(
+        "The iPhone / iPad web app is off: port {WebPort} could not be opened ({Problem})", lanCfg.WebPort, webPortProblem));
 if (lanPortProblem is not null)
     app.Lifetime.ApplicationStarted.Register(() => app.Logger.LogWarning(
         "Wi-Fi is off: port {LanPort} could not be opened ({Problem}). Choose another port in Settings › Wi-Fi{Hint}",

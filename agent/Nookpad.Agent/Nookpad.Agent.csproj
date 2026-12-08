@@ -67,6 +67,9 @@
     <EmbeddedResource Include="settings.html" LogicalName="settings.html" />
     <EmbeddedResource Include="widgets.json" LogicalName="widgets.json" />
     <EmbeddedResource Include="templates.json" LogicalName="templates.json" />
+    <!-- the iPhone / iPad web app (WebApp.cs): its code screen and home screen icon -->
+    <EmbeddedResource Include="webapp-pair.html" LogicalName="webapp-pair.html" />
+    <EmbeddedResource Include="..\..\design\icon\nookpad-icon-180.png" LogicalName="apple-touch-icon.png" />
     <!-- the phone's panel, served at /panel/ for the live preview in the layout editor -->
     <EmbeddedResource Include="..\..\android\app\src\main\assets\www\*.*" LogicalName="www/%(Filename)%(Extension)" />
     <EmbeddedResource Include="..\..\android\app\src\main\assets\www\widgets\*.*" LogicalName="www/widgets/%(Filename)%(Extension)" />

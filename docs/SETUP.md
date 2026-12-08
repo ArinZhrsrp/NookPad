@@ -170,6 +170,7 @@ Update a portable copy manually. Wi-Fi pairing below works without Android USB d
 
   Setup installs the app, or use *Settings › General › Install the phone app* later. Then the phone wakes up and
   opens the panel whenever it is plugged in.
+- **iPhone or iPad**, with nothing to install: see [iPhone or iPad in Safari](#iphone-or-ipad-in-safari).
 - **Over Wi-Fi only**, with no developer options or adb: install the APK from the
   [release page](https://github.com/ArinZhrsrp/NookPad/releases/latest) on the phone. Then on the computer turn on
   *Settings › General › Wi-Fi & Tailscale*, click **Pair a phone over Wi-Fi** and scan the QR code (see
@@ -344,6 +345,39 @@ uses.
 
 With several computers (each paired once over USB), the page overview on the phone lists them and switches between
 them over Wi-Fi.
+
+### iPhone or iPad in Safari
+
+With Wi-Fi on, the agent also opens port **8768** for the panel as a web app: an iPhone or iPad uses it in Safari,
+from the Home Screen, with nothing to install. Click **Add an iPhone or iPad (Safari)** under **Wi-Fi & Tailscale**
+and follow the three steps in the window:
+
+1. **Trust the computer, once per iPhone.** The first QR code downloads a configuration profile with a certificate
+   authority (CA) the agent made for this computer. Safari warns once that the connection is not private (it does not
+   trust the computer yet): **Show Details › visit this website**, allow the download, then *Settings › Profile
+   Downloaded › Install* and *Settings › General › About › Certificate Trust Settings* › turn on **Nookpad (computer
+   name)**. The window shows a check code: the start of the CA's SHA-256 fingerprint, which the iPhone shows under the
+   profile's certificate details.
+2. **Open Nookpad and add it to the Home Screen.** The second QR code opens the web app in Safari; *Share › Add to
+   Home Screen*, then open it from the Home Screen.
+3. **Enter the six-digit code** in the web app. A web app on the Home Screen may not share Safari's cookies, so the code
+   is entered there; after pairing in a Safari tab, the window offers a new code for the Home Screen app.
+
+The code works once, for 5 minutes, and is dropped after 5 wrong tries. The web app then keeps a long random key of
+its own in a cookie (HttpOnly, Secure, SameSite=Strict); the agent keeps only a hash of it, in `web-clients.json`
+next to the settings. The device appears under **Phones** with its own pages and home page; **Remove** there ends its
+key at once. Turning Wi-Fi off refuses the port at once as well.
+
+The CA is made once and kept in `web-ca.pfx` next to the settings (readable only by you on macOS and Linux, like the
+Wi-Fi certificate). It signs the port's server certificate (`web-cert.pfx`), which names every LAN and Tailscale
+address and the computer's host name (also as `.local`) and lasts 397 days; when an address changes or the end is 30
+days away, the agent issues a new one from the same CA by itself, so the iPhone never installs anything again.
+The Wi-Fi port 8766 and its pinned certificate are unchanged, so paired Android and iOS apps are not affected. To use
+another port, set `lan.webPort` in **Advanced** and restart.
+
+Things that need the Android app (kiosk mode, battery care, volume keys, the phone's sensors, USB) are not available
+in Safari. To stop trusting the computer, delete the profile in *Settings › General › VPN & Device Management* on
+the iPhone.
 
 ## Updates
 

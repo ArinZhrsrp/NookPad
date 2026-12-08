@@ -72,6 +72,9 @@ const BRIDGE = ['battery', 'buzz', 'haptic', 'is24Hour', 'pcs', 'connectionSetti
   'setPinned', 'setVolumeKeys', 'setStandby', 'setLanguage', 'transport', 'sensors', 'version', 'canListen', 'listen', 'stopListening', 'cancelListening', 'trackpad', 'canWake', 'wakePc', 'openBridge', 'phoneMedia', 'phoneMediaArt', 'phoneMediaControl', 'phoneAudio', 'phoneVolume', 'phoneMute', 'openGitHubPullRequest', 'nextAlarm', 'openAlarms', 'phoneLocation'];
 export const bridge = typeof Android === 'undefined' ? null : Object.fromEntries(BRIDGE.filter((m) => typeof Android[m] === 'function')
   .map((m) => [m, (...args) => Android[m](window.__nookpadKey || '', ...args)]));
+// The web app on an iPhone or iPad in Safari, served by the agent's web app port (WebApp.cs), which marks <html>: the
+// agent knows the device by the browser's key, and nothing of the Android app (bridge is null) is there.
+export const WEB_APP = document.documentElement.classList.contains('web-app');
 // Live preview inside the agent's layout editor: the layout comes from the editor (unsaved), not from the agent.
 export const PREVIEW = new URLSearchParams(location.search).has('preview') && window.parent !== window;
 
@@ -183,6 +186,8 @@ export async function api(path, method = 'GET', timeout = 2500) {
     const work = (async () => {
       // the app's bridge waits as long as this call does (X-Nookpad-Timeout), not its own 4 s (#720)
       const r = await fetch(API + path, { method, signal: ctl.signal, cache: 'no-store', headers: { ...PANEL_HEADERS, 'X-Nookpad-Timeout': String(timeout) } });
+      // the browser's key was removed in Settings › Phones: back to the code screen
+      if (r.status === 401 && WEB_APP) location.replace('/');
       if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status });
       const ct = r.headers.get('content-type') || '';
       // Awaited on purpose: the timer is cleared in finally, so returning the promise unawaited let a response that
@@ -3653,7 +3658,17 @@ window.onAppPause = (paused) => {
 document.addEventListener('visibilitychange', () => {
   if (document.hidden) clearActiveInput();
   else if (!appPaused) wokeUp();
+  keepAwake();
 });
+// The web app has no app to keep the screen on: it asks the browser while it is on screen (Safari 16.4 and later; the
+// browser drops the lock when the page is hidden). Without the API the phone sleeps as set in its own settings.
+let wakeLock = null;
+function keepAwake() {
+  if (!WEB_APP || document.hidden || wakeLock || !navigator.wakeLock) return;
+  navigator.wakeLock.request('screen').then((l) => { wakeLock = l; l.addEventListener('release', () => { wakeLock = null; }); }).catch(() => {});
+}
+keepAwake();
+if (WEB_APP) addEventListener('pointerdown', keepAwake, { passive: true }); // a browser may want a tap before it grants the lock
 // what the paused panel skipped is fetched at once, not at the next interval
 function wokeUp() {
   if (!online) return;

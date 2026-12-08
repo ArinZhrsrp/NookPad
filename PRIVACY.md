@@ -45,6 +45,13 @@ Last updated: 2026-11-26 (Nookpad 0.9.30).
   up to the drive's root and, on Windows, their owners and permissions, and refuses a program reached through a link or
   one that an account other than you, SYSTEM, Administrators or TrustedInstaller owns or could change; nothing of this
   is stored.
+- **iPhone / iPad web app**: with Wi-Fi on, the agent listens on port 8768 for the panel in Safari. It makes a
+  certificate authority for this computer once (`web-ca.pfx`, with its private key) and the port's certificate from it
+  (`web-cert.pfx`, naming this computer's LAN and Tailscale addresses and host name); both lie next to `config.json`
+  and are readable only by your user on macOS and Linux. The profile the iPhone installs holds only the CA's public
+  certificate. Each paired browser is kept in `web-clients.json` next to them: an id, the name "iPhone (Safari)" (or
+  iPad, Browser) and the SHA-256 hash of its key, never the key itself; the key stays in a cookie in that browser.
+  Nothing of this leaves your network.
 - **Last Claude quota reading**: `claude-quota.json` next to the log (usage percentages and reset times, no token),
   so the panel can show the last values after a restart, and `claude-quota-schedule.json` (when the next check may
   run, the last error message and, after Anthropic refused a token, a 16-character hash of that token, never the token

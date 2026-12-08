@@ -104,6 +104,11 @@ button { font: inherit; color: inherit; background: none; border: 0; }
   scroll-snap-stop: always;
   padding: 10px var(--pad-r) 17px var(--pad-l);
 }
+/* the web app on an iPhone or iPad (the agent's web app port marks <html>): the status bar and the home indicator lie
+   over the page (black-translucent), so the grid, the dots and the pills keep clear of them */
+html.web-app .page { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: calc(17px + env(safe-area-inset-bottom)); }
+html.web-app #dots { bottom: env(safe-area-inset-bottom); }
+html.web-app #ptitle, html.web-app #offline { top: max(8px, env(safe-area-inset-top)); }
 .grid {
   height: 100%;
   display: grid;

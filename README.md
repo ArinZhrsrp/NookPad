@@ -79,7 +79,7 @@ New to Nookpad? Follow these steps once, in order. It takes about ten minutes.
 ### What you need
 
 - An **Android phone or tablet**, Android 5 or newer (6 or newer works best). An old phone is perfect.
-  An **iPhone** works too (iOS 15 or newer), but you build that app yourself on a Mac: see [Way C](#way-c-iphone-experimental).
+  An **iPhone** or **iPad** works too, in Safari with nothing to install (iOS 16 or newer): see [Way C](#way-c-iphone-or-ipad-safari-no-app).
 - A **computer** with Windows 10/11, macOS or Linux.
 - One of these, to connect the two:
   - a **USB data cable** (recommended: the phone also charges, wakes up and opens the panel when plugged in), or
@@ -128,7 +128,7 @@ The list on the left has the settings used most at the top (Layout, Widgets, App
 
 ### Step 3: Put the app on the phone and connect it
 
-Pick **one** of the ways: A or B for Android, C for iPhone.
+Pick **one** of the ways: A or B for Android, C for iPhone or iPad.
 
 #### Way A: USB cable (recommended)
 
@@ -163,39 +163,32 @@ The pairing code works once and for five minutes; click **Pair a phone over Wi-F
 the computer must be on the same network. The first time, the computer's firewall may ask whether Nookpad may accept
 connections: allow it.
 
-#### Way C: iPhone (experimental)
+#### Way C: iPhone or iPad (Safari, no app)
 
-The iPhone app is not on the App Store, so you build it once on a **Mac** and put it on your iPhone with Xcode.
-You need a Mac with [Xcode](https://apps.apple.com/app/xcode/id497799835) 16 or newer, an Apple ID (a free one is
-enough) and a USB cable for the iPhone.
+Nothing to install from an app store: the panel runs in Safari and sits on the Home Screen like an app. The iPhone
+and the computer must be on the same Wi-Fi network (or both on [Tailscale](https://tailscale.com)).
 
-1. **Get the code and the build tool.** In Terminal on the Mac:
+1. On the settings page, open **Phone › Wi-Fi & Tailscale**, turn on **Let the phone connect without the USB cable**,
+   click **Save**, then **Restart to apply** at the top of the page.
+2. Click **Add an iPhone or iPad (Safari)**. A window shows two QR codes and a six-digit code.
+3. **Trust the computer (once per iPhone).** Scan the **first** QR code with the iPhone's camera and open the link.
+   Safari warns once that the connection is not private: tap **Show Details**, then **visit this website**, and
+   allow the download. Then:
+   - open *Settings › Profile Downloaded* and tap **Install**;
+   - open *Settings › General › About › Certificate Trust Settings* and turn on **Nookpad (your computer's name)**.
 
-   ```sh
-   brew install xcodegen
-   git clone https://github.com/ArinZhrsrp/NookPad.git
-   cd NookPad/ios/Nookpad
-   xcodegen generate
-   open Nookpad.xcodeproj
-   ```
+   A careful check: the window on the computer shows a check code; the iPhone shows the same start of the SHA-256
+   fingerprint under the profile's certificate details.
+4. **Add it to the Home Screen.** Scan the **second** QR code: Nookpad opens in Safari. Tap **Share › Add to Home
+   Screen**, then open **Nookpad** from the Home Screen.
+5. **Enter the code** shown on the computer and tap **Pair**. The panel opens full screen.
 
-2. **Sign in.** In Xcode, open *Settings › Accounts* and add your Apple ID. Click the **Nookpad** project, then the
-   **Nookpad** target › **Signing & Capabilities**, and pick your Apple ID under **Team**. If Xcode says the bundle
-   identifier is not available, change it to something of your own, such as `my.nookpad.ios.yourname`.
-3. **Prepare the iPhone.** Plug it into the Mac, unlock it and tap **Trust**. On iOS 16 or newer, turn on
-   *Settings › Privacy & Security › Developer Mode* and let the iPhone restart.
-4. **Install.** At the top of Xcode pick your iPhone as the device and press **Run** (▶). The first time, the
-   iPhone refuses to open the app: go to *Settings › General › VPN & Device Management*, tap your Apple ID and
-   **Trust** it, then open Nookpad again.
-5. **Pair.** On the computer, follow steps 1 to 3 of [Way B](#way-b-wi-fi-only-no-cable). In the iPhone app tap
-   **Scan the pairing QR code**, scan the **right** QR code, check that the code matches the one on the computer
-   and tap **Pair**. Allow **Local Network** access when the iPhone asks.
+The code works once and for five minutes; click **New code** for another. The iPhone then shows up under
+**Phone › Phones**, where you can give it its own pages and home page, or **Remove** it. Things only the Android app
+can do (kiosk mode, battery care, the volume keys, the phone's sensors, USB) are not available in Safari.
 
-After that the iPhone also works over the USB cable to the computer running Nookpad, as long as the app is open.
-
-> **Free Apple ID:** apps you install this way stop opening after **7 days**. Plug the iPhone into the Mac and press
-> **Run** in Xcode again to renew it. A paid Apple Developer account makes it last a year.
-> More detail: [ios/Nookpad/README.md](ios/Nookpad/README.md).
+Prefer a native app? You can build the optional iPhone app yourself on a Mac with Xcode: see
+[ios/Nookpad/README.md](ios/Nookpad/README.md).
 
 > **Tip:** use both. Turn on Wi-Fi as in Way B and plug the phone in once: it then uses the cable when plugged in and
 > Wi-Fi when not.
@@ -307,8 +300,9 @@ Musl Linux (such as Alpine) has no release build. See the [full compatibility ta
 
 The desktop settings server listens on `127.0.0.1:8765`. USB reaches the agent through `adb reverse` on a loopback
 port of its own, over TLS pinned like Wi-Fi, with a key the phone app makes and the agent reads over adb.
-Optional Wi-Fi uses HTTPS on port 8766 with a pinned certificate and a paired key. Settings and pairing endpoints
-stay local. The phone requests configured actions by ID; commands and integration credentials stay on the computer.
+Optional Wi-Fi uses HTTPS on port 8766 with a pinned certificate and a paired key. With Wi-Fi on, the iPhone and iPad
+web app uses HTTPS on port 8768 with a certificate from a certificate authority the agent makes for this computer
+(you install it on the iPhone once) and a per-device key in a cookie. Settings and pairing endpoints stay local. The phone requests configured actions by ID; commands and integration credentials stay on the computer.
 
 Nookpad has no telemetry, analytics or accounts of its own. Optional widgets and integrations contact external
 services for weather, quotas, GitHub and other data, and the agent checks GitHub for updates.

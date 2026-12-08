@@ -11,12 +11,15 @@ namespace Nookpad.Agent;
 /// TLS with the certificate the app pins (handed over adb), needs the key the Nookpad app made (read over adb), and serves
 /// only the phone API.</item>
 /// <item>The optional Wi-Fi port only serves the phone API, only over TLS, and only with the paired token.</item>
+/// <item>The web app port (an iPhone or iPad in Safari, open with Wi-Fi) serves pairing files to anyone and the panel and
+/// the phone API only to a browser holding a paired key in its cookie; <see cref="WebApp"/> decides.</item>
 /// </list>
 /// </summary>
 /// <param name="lanPort">The Wi-Fi listener's port, or null when the agent did not open one.</param>
 /// <param name="spotifyCallback">True for the browser's return from the Spotify sign-in, which a foreign site starts.</param>
+/// <param name="web">The web app port, or null when the agent did not open one.</param>
 internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink usb, int? lanPort, ConfigStore config,
-    Func<HttpContext, bool> spotifyCallback, ILogger log)
+    Func<HttpContext, bool> spotifyCallback, ILogger log, WebApp? web = null)
 {
     /// <summary>
     /// True when the request came from the iOS companion app, either by the explicit <c>X-Nookpad-Platform: ios</c>
@@ -94,6 +97,10 @@ internal sealed class RequestGate(int localPort, string[] sameOrigins, UsbLink u
                 await next();
                 return;
             }
+        }
+        else if (web is not null && ctx.Connection.LocalPort == web.Port && ctx.Request.IsHttps)
+        {
+            if (await web.HandleAsync(ctx)) return;
         }
         else
         {
