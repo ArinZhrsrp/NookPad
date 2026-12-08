@@ -230,6 +230,41 @@ long-press an empty spot, to see all pages at once.
 - **Look:** under **Layout › Appearance**, choose a theme, colours and a wallpaper.
 - Click **Save**. The phone updates right away.
 
+### Security prompts while installing (and what each one changes)
+
+Nookpad is free and not sold through an app store, so it is not signed by Microsoft or Apple. Your computer and phone
+may therefore ask you to confirm it once. Each prompt below says what to tap and what it changes for your security,
+so you can decide.
+
+| You see | What to do | What it changes |
+|---|---|---|
+| **Windows:** *Windows protected your PC* (SmartScreen) | Click **More info › Run anyway**. | Only this one Nookpad file is allowed. SmartScreen stays on and still checks everything else. |
+| **Windows:** *An Application Control policy has blocked this file* (Smart App Control) | Use another PC, or turn Smart App Control off (see below). | See below. Smart App Control has no option to allow a single app. |
+| **Mac:** *"Nookpad" cannot be opened* / *Apple could not verify…* | Open *System Settings › Privacy & Security* and click **Open Anyway**. | Only Nookpad is allowed. Gatekeeper stays on for every other app. |
+| **Mac:** *Nookpad would like to control this computer using accessibility features* | Click **Open System Settings** and turn on **NookpadAgent**. | Nookpad can press keys, move the mouse and move windows, which is what the phone's shortcuts, trackpad and window widgets do. You can turn it off there at any time. |
+| **iPhone / iPad:** install a profile, then turn on full trust for the certificate | Follow the pairing window: *Settings › Profile Downloaded › Install*, then *General › About › Certificate Trust Settings*. | See below. |
+
+**Smart App Control (Windows 11).** It blocks every program that is neither signed nor already known to Microsoft,
+and Nookpad is not signed yet. Turning it off (*Windows Security › App & browser control › Smart App Control
+settings › Off*) does lower your protection, so know what it means before you do it:
+
+- **What stays on:** Microsoft Defender Antivirus, SmartScreen, the firewall and Windows updates. Programs are still
+  scanned for viruses.
+- **What goes:** the automatic blocking of programs Microsoft does not know yet, for every program, not only Nookpad.
+- **It may not come back:** on older Windows 11 builds, Smart App Control can only be turned on again by resetting
+  Windows. Newer builds let you switch it back on.
+- **If you would rather keep it on**, use Nookpad on another computer for now. Once the Windows agent is code-signed,
+  it will run with Smart App Control on and this step goes away.
+
+**The iPhone / iPad certificate.** The web app talks to your computer over an encrypted connection. Your computer makes
+its own small certificate authority for that, and the profile tells the iPhone to trust it.
+
+- Its private key is made on your computer and never leaves it. The iPhone gets only the public part.
+- While the profile is installed, the iPhone trusts certificates that this key signs. Keep your computer's account to
+  yourself: someone who could copy the Nookpad settings folder from it could make a certificate the iPhone accepts.
+- To undo it, remove the profile in *Settings › General › VPN & Device Management*. The web app then stops connecting
+  until you pair again.
+
 ### If something doesn't work
 
 | Problem | Try this |
@@ -237,7 +272,8 @@ long-press an empty spot, to see all pages at once.
 | The phone doesn't connect over USB | Use a data cable, accept *Allow USB debugging?* on the phone, and check **Phone › Phone connection**. |
 | Installing the app says *App blocked* (Google Play Protect) | You downloaded the full app (`Nookpad-full-<version>.apk`) or an app older than 0.10.7: download `Nookpad-<version>.apk`, the standard app, from the pairing window's QR code or the releases page, which Play Protect does not block. Or install over USB: turn on USB debugging (Way A), then **Phone › Install the app › Install the phone app**. |
 | The phone doesn't connect over Wi-Fi | Both on the same network? Allow Nookpad in the computer's firewall. Pair again for a fresh code. |
-| A shortcut that presses keys does nothing (macOS) | Allow **NookpadAgent** in *System Settings › Privacy & Security › Accessibility*. |
+| A shortcut that presses keys does nothing (macOS) | Allow **NookpadAgent** in *System Settings › Privacy & Security › Accessibility*. Nookpad opens that page on the Mac by itself when the phone needs it. If NookpadAgent is already on there, remove it with **−** and start Nookpad again. |
+| Nookpad doesn't start on Windows | Smart App Control or an antivirus blocked it: see [Security prompts while installing](#security-prompts-while-installing-and-what-each-one-changes). |
 | The settings page doesn't open | Nookpad isn't running: start it from the Start menu / Applications, or run setup again. |
 
 More help: the [installation guide](docs/SETUP.md) (options, dependencies, uninstalling, FAQ) and the
