@@ -2,11 +2,10 @@
 
 ## Unreleased
 
-- **Browser tabs on Windows**: the widget lists the Chrome, Edge and Brave tabs on Windows too (through UI Automation),
-  shows a tab and closes one, as on macOS; on Windows only the shown tab's address is read. Private windows stay out.
-
 ## 0.10.9 — 2026-12-08
 
+- **Browser tabs on Windows**: the widget lists the Chrome, Edge and Brave tabs on Windows too (through UI Automation),
+  shows a tab and closes one, as on macOS; on Windows only the shown tab's address is read. Private windows stay out.
 - **The panel is landscape only** on phones and tablets: the Android app, the iPhone and iPad app and the web app open
   sideways and stay there, whatever the Orientation setting said before; the setting is gone from Settings. The iPhone
   and iPad web app opens in a landscape frame that turns with the phone, so it is landscape even upright and with
