@@ -1584,7 +1584,11 @@ var hostFailure = app.Services.GetRequiredService<HostFailure>();
 // macOS, running as Nookpad.app: the main thread belongs to the menu bar icon and the host runs beside it (MenuBarHost)
 try
 {
-    if (!MenuBarHost.TryRun(app, args, endpoint, configDir)) app.Run();
+    #if !WINDOWS
+// without Accessibility, macOS shows its own dialog (Open System Settings) and lists Nookpad, so it need not be looked for
+if (OperatingSystem.IsMacOS()) MacAccessibility.AskAtStart(app.Logger);
+#endif
+if (!MenuBarHost.TryRun(app, args, endpoint, configDir)) app.Run();
 }
 // should the host ever pass the failure it stopped for on (it is logged above), the exit code below still says it
 catch (Exception) when (hostFailure.Failures.Count > 0) { }

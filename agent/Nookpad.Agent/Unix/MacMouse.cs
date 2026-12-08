@@ -184,6 +184,6 @@ internal static class MacMouse
     /// <summary>macOS drops posted events silently without the permission, so say so instead.</summary>
     private static void Require()
     {
-        if (AXIsProcessTrusted() == 0) throw new InvalidOperationException(KeySender.AccessibilityHint);
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); throw new InvalidOperationException(KeySender.AccessibilityHint); }
     }
 }

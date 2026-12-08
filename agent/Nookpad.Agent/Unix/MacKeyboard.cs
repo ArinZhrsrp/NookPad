@@ -80,7 +80,7 @@ internal static class MacKeyboard
     public static bool TypeText(string text, CancellationToken ct)
     {
         // macOS drops posted events silently without the permission, so say so instead
-        if (AXIsProcessTrusted() == 0) throw new InvalidOperationException(KeySender.AccessibilityHint);
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); throw new InvalidOperationException(KeySender.AccessibilityHint); }
         foreach (var piece in Pieces(text))
         {
             if (ct.IsCancellationRequested) return false;

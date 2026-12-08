@@ -281,7 +281,7 @@ internal sealed class MacWindowMover : IWindowMover
     public string? Move(string window, string display)
     {
         if (!uint.TryParse(window, out var number)) return "Unknown window";
-        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); return "Allow Nookpad in System Settings › Privacy & Security › Accessibility"; }
         var displays = Displays(out var usable, fresh: true);
         if (displays.FirstOrDefault(d => d.Id == display) is not { } to) return "That monitor is not connected";
         if (RawWindows().FirstOrDefault(r => r.Number == number) is not { Owner: not null } raw || raw.Pid == 0) return "The window is gone";
@@ -330,7 +330,7 @@ internal sealed class MacWindowMover : IWindowMover
     {
         if (window.StartsWith("app:", StringComparison.Ordinal) || window.StartsWith("ax:", StringComparison.Ordinal)) return RaiseElsewhere(window);
         if (!uint.TryParse(window, out var number)) return "Unknown window";
-        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); return "Allow Nookpad in System Settings › Privacy & Security › Accessibility"; }
         if (RawWindows().FirstOrDefault(r => r.Number == number) is not { Owner: not null } raw || raw.Pid == 0) return "The window is gone";
         var app = AXUIElementCreateApplication(raw.Pid);
         if (app == 0) return "The app does not answer";
@@ -367,7 +367,7 @@ internal sealed class MacWindowMover : IWindowMover
             if (bundle is null) return "The app is not running any more";
             return Sh.RunWithTimeout(5000, "open", bundle) is null ? "macOS would not open the app" : null;
         }
-        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); return "Allow Nookpad in System Settings › Privacy & Security › Accessibility"; }
         var f = parts.Length == 3 ? parts[2].Split(',') : [];
         if (f.Length != 4 || !f.All(v => int.TryParse(v, out _))) return "Unknown window";
         var frame = new CGRect { X = int.Parse(f[0]), Y = int.Parse(f[1]), W = int.Parse(f[2]), H = int.Parse(f[3]) };
@@ -400,7 +400,7 @@ internal sealed class MacWindowMover : IWindowMover
     public string? Close(string window)
     {
         if (window.StartsWith("app:", StringComparison.Ordinal)) return "Open the app first: Nookpad closes windows, not apps";
-        if (AXIsProcessTrusted() == 0) return "Allow Nookpad in System Settings › Privacy & Security › Accessibility";
+        if (AXIsProcessTrusted() == 0) { MacAccessibility.OpenSettings(); return "Allow Nookpad in System Settings › Privacy & Security › Accessibility"; }
         int pid; CGRect frame;
         if (window.StartsWith("ax:", StringComparison.Ordinal))
         {

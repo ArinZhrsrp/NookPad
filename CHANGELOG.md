@@ -6,6 +6,9 @@
   sideways and stay there, whatever the Orientation setting said before; the setting is gone from Settings. The iPhone
   and iPad web app opens in a landscape frame that turns with the phone, so it is landscape even upright and with
   Portrait Orientation Lock on, with no need to switch rotation on or off.
+- macOS: without the Accessibility permission (moving windows, the trackpad, sending keys), the agent asks macOS for it
+  at start, which shows its own dialog and lists Nookpad, and opens System Settings at the Accessibility list when
+  the phone asks for something that needs it (at most every 30 seconds), so it need not be looked for.
 
 ## 0.10.8 — 2026-12-08
 
