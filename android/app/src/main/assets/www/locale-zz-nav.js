@@ -204,7 +204,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profiller",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Profilleriniz arasında geçiş yapın (İş, Oyun...): her biri kendi sayfalarını, kısayollarını, görünümünü ve duvar kâğıdını getirir.",
       "Browser tabs": "Tarayıcı sekmeleri",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Açık Chrome, Edge veya Brave pencereleri ve her birindeki sekmeler, monitöre göre; bir sekmeyi bilgisayarda göstermek için ona dokunun (macOS; gizli pencereler listelenmez).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Açık Chrome, Edge veya Brave pencereleri ve her birindeki sekmeler, monitöre göre; bir sekmeyi bilgisayarda göstermek için ona dokunun (macOS, Windows; gizli pencereler listelenmez).",
       "JAKIM (Malaysia)": "JAKIM (Malezya)"
     },
     "panel": {
@@ -341,7 +341,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profile",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Zwischen Ihren Profilen wechseln (Arbeit, Spiel …): Jedes bringt eigene Seiten, Verknüpfungen, Optik und Hintergrundbild mit.",
       "Browser tabs": "Browser-Tabs",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Die offenen Chrome-, Edge- oder Brave-Fenster und ihre Tabs, nach Monitor; tippen Sie auf einen Tab, um ihn am Computer anzuzeigen (macOS; private Fenster werden nicht aufgeführt).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Die offenen Chrome-, Edge- oder Brave-Fenster und ihre Tabs, nach Monitor; tippen Sie auf einen Tab, um ihn am Computer anzuzeigen (macOS, Windows; private Fenster werden nicht aufgeführt).",
       "JAKIM (Malaysia)": "JAKIM (Malaysia)"
     },
     "panel": {
@@ -478,7 +478,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profils",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Passez d'un profil à l'autre (Travail, Jeu...) : chacun apporte ses propres pages, raccourcis, apparence et fond d'écran.",
       "Browser tabs": "Onglets du navigateur",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Les fenêtres Chrome, Edge ou Brave ouvertes et leurs onglets, par écran ; touchez un onglet pour l'afficher sur l'ordinateur (macOS ; les fenêtres privées ne sont pas listées).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Les fenêtres Chrome, Edge ou Brave ouvertes et leurs onglets, par écran ; touchez un onglet pour l'afficher sur l'ordinateur (macOS, Windows ; les fenêtres privées ne sont pas listées).",
       "JAKIM (Malaysia)": "JAKIM (Malaisie)"
     },
     "panel": {
@@ -615,7 +615,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Perfiles",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Cambia entre tus perfiles (Trabajo, Juegos...): cada uno trae sus propias páginas, atajos, aspecto y fondo de pantalla.",
       "Browser tabs": "Pestañas del navegador",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Las ventanas abiertas de Chrome, Edge o Brave y las pestañas de cada una, por monitor; toca una pestaña para mostrarla en el ordenador (macOS; las ventanas privadas no aparecen).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Las ventanas abiertas de Chrome, Edge o Brave y las pestañas de cada una, por monitor; toca una pestaña para mostrarla en el ordenador (macOS, Windows; las ventanas privadas no aparecen).",
       "JAKIM (Malaysia)": "JAKIM (Malasia)"
     },
     "panel": {
@@ -752,7 +752,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profili",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Passa da un profilo all'altro (Lavoro, Gioco...): ognuno porta con sé le proprie pagine, scorciatoie, aspetto e sfondo.",
       "Browser tabs": "Schede del browser",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Le finestre aperte di Chrome, Edge o Brave e le schede di ognuna, per monitor; tocca una scheda per mostrarla sul computer (macOS; le finestre private non sono elencate).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Le finestre aperte di Chrome, Edge o Brave e le schede di ognuna, per monitor; tocca una scheda per mostrarla sul computer (macOS, Windows; le finestre private non sono elencate).",
       "JAKIM (Malaysia)": "JAKIM (Malesia)"
     },
     "panel": {
@@ -889,7 +889,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Perfis",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Alterne entre os seus perfis (Trabalho, Jogos...): cada um traz as suas próprias páginas, atalhos, aspeto e imagem de fundo.",
       "Browser tabs": "Separadores do navegador",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "As janelas abertas do Chrome, Edge ou Brave e os separadores de cada uma, por monitor; toque num separador para o mostrar no computador (macOS; as janelas privadas não são listadas).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "As janelas abertas do Chrome, Edge ou Brave e os separadores de cada uma, por monitor; toque num separador para o mostrar no computador (macOS, Windows; as janelas privadas não são listadas).",
       "JAKIM (Malaysia)": "JAKIM (Malásia)"
     },
     "panel": {
@@ -1026,7 +1026,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Perfis",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Alterne entre seus perfis (Trabalho, Jogos...): cada um traz suas próprias páginas, atalhos, visual e papel de parede.",
       "Browser tabs": "Abas do navegador",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "As janelas abertas do Chrome, Edge ou Brave e as abas de cada uma, por monitor; toque em uma aba para mostrá-la no computador (macOS; janelas anônimas não são listadas).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "As janelas abertas do Chrome, Edge ou Brave e as abas de cada uma, por monitor; toque em uma aba para mostrá-la no computador (macOS, Windows; janelas anônimas não são listadas).",
       "JAKIM (Malaysia)": "JAKIM (Malásia)"
     },
     "panel": {
@@ -1163,7 +1163,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profiluri",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Comută între profilurile tale (Muncă, Jocuri...): fiecare vine cu propriile pagini, scurtături, aspect și imagine de fundal.",
       "Browser tabs": "File din browser",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Ferestrele Chrome, Edge sau Brave deschise și filele din fiecare, pe monitor; atinge o filă pentru a o afișa pe computer (macOS; ferestrele private nu sunt afișate).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Ferestrele Chrome, Edge sau Brave deschise și filele din fiecare, pe monitor; atinge o filă pentru a o afișa pe computer (macOS, Windows; ferestrele private nu sunt afișate).",
       "JAKIM (Malaysia)": "JAKIM (Malaezia)"
     },
     "panel": {
@@ -1300,7 +1300,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profielen",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Wissel tussen je profielen (Werk, Gamen...): elk heeft zijn eigen pagina's, snelkoppelingen, uiterlijk en achtergrond.",
       "Browser tabs": "Browsertabbladen",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "De open Chrome-, Edge- of Brave-vensters en de tabbladen in elk ervan, per monitor; tik op een tabblad om het op de computer te tonen (macOS; privévensters worden niet getoond).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "De open Chrome-, Edge- of Brave-vensters en de tabbladen in elk ervan, per monitor; tik op een tabblad om het op de computer te tonen (macOS, Windows; privévensters worden niet getoond).",
       "JAKIM (Malaysia)": "JAKIM (Maleisië)"
     },
     "panel": {
@@ -1437,7 +1437,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profile",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Przełączaj się między profilami (Praca, Gry...): każdy ma własne strony, skróty, wygląd i tapetę.",
       "Browser tabs": "Karty przeglądarki",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Otwarte okna Chrome, Edge lub Brave i karty w każdym z nich, według monitora; dotknij karty, aby pokazać ją na komputerze (macOS; okna prywatne nie są wyświetlane).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Otwarte okna Chrome, Edge lub Brave i karty w każdym z nich, według monitora; dotknij karty, aby pokazać ją na komputerze (macOS, Windows; okna prywatne nie są wyświetlane).",
       "JAKIM (Malaysia)": "JAKIM (Malezja)"
     },
     "panel": {
@@ -1574,7 +1574,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Профили",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Переключайтесь между профилями (Работа, Игры...): у каждого свои страницы, ярлыки, оформление и обои.",
       "Browser tabs": "Вкладки браузера",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Открытые окна Chrome, Edge или Brave и вкладки в каждом из них по мониторам; коснитесь вкладки, чтобы показать её на компьютере (macOS; приватные окна не показываются).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Открытые окна Chrome, Edge или Brave и вкладки в каждом из них по мониторам; коснитесь вкладки, чтобы показать её на компьютере (macOS, Windows; приватные окна не показываются).",
       "JAKIM (Malaysia)": "JAKIM (Малайзия)"
     },
     "panel": {
@@ -1711,7 +1711,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Προφίλ",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Εναλλαγή ανάμεσα στα προφίλ σας (Δουλειά, Παιχνίδι...): το καθένα φέρνει τις δικές του σελίδες, συντομεύσεις, εμφάνιση και ταπετσαρία.",
       "Browser tabs": "Καρτέλες προγράμματος περιήγησης",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Τα ανοιχτά παράθυρα Chrome, Edge ή Brave και οι καρτέλες του καθενός, ανά οθόνη· πατήστε μια καρτέλα για να εμφανιστεί στον υπολογιστή (macOS· τα ιδιωτικά παράθυρα δεν εμφανίζονται).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Τα ανοιχτά παράθυρα Chrome, Edge ή Brave και οι καρτέλες του καθενός, ανά οθόνη· πατήστε μια καρτέλα για να εμφανιστεί στον υπολογιστή (macOS, Windows· τα ιδιωτικά παράθυρα δεν εμφανίζονται).",
       "JAKIM (Malaysia)": "JAKIM (Μαλαισία)"
     },
     "panel": {
@@ -1848,7 +1848,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Hồ sơ",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Chuyển giữa các hồ sơ của bạn (Công việc, Chơi game...): mỗi hồ sơ có trang, phím tắt, giao diện và hình nền riêng.",
       "Browser tabs": "Thẻ trình duyệt",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Các cửa sổ Chrome, Edge hoặc Brave đang mở và các thẻ trong từng cửa sổ, theo màn hình; chạm vào một thẻ để hiện nó trên máy tính (macOS; không liệt kê cửa sổ riêng tư).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Các cửa sổ Chrome, Edge hoặc Brave đang mở và các thẻ trong từng cửa sổ, theo màn hình; chạm vào một thẻ để hiện nó trên máy tính (macOS, Windows; không liệt kê cửa sổ riêng tư).",
       "JAKIM (Malaysia)": "JAKIM (Malaysia)"
     },
     "panel": {
@@ -1985,7 +1985,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "配置文件",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "在你的配置文件之间切换（工作、游戏……）：每个都有自己的页面、快捷键、外观和壁纸。",
       "Browser tabs": "浏览器标签页",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "按显示器列出打开的 Chrome、Edge 或 Brave 窗口及其中的标签页；轻点标签页即可在电脑上显示它（macOS；不列出隐私窗口）。",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "按显示器列出打开的 Chrome、Edge 或 Brave 窗口及其中的标签页；轻点标签页即可在电脑上显示它（macOS, Windows；不列出隐私窗口）。",
       "JAKIM (Malaysia)": "JAKIM（马来西亚）"
     },
     "panel": {
@@ -2123,7 +2123,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "プロファイル",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "プロファイル（仕事、ゲーム…）を切り替えます。それぞれに専用のページ、ショートカット、外観、壁紙があります。",
       "Browser tabs": "ブラウザのタブ",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "開いている Chrome、Edge、Brave のウィンドウとそのタブをモニター別に表示します。タブをタップするとコンピューターに表示します（macOS、プライベートウィンドウは表示されません）。",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "開いている Chrome、Edge、Brave のウィンドウとそのタブをモニター別に表示します。タブをタップするとコンピューターに表示します（macOS, Windows、プライベートウィンドウは表示されません）。",
       "JAKIM (Malaysia)": "JAKIM（マレーシア）"
     },
     "panel": {
@@ -2261,7 +2261,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "프로필",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "프로필(업무, 게임...) 사이를 전환합니다. 프로필마다 자체 페이지, 단축키, 모양, 배경화면이 있습니다.",
       "Browser tabs": "브라우저 탭",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "열려 있는 Chrome, Edge 또는 Brave 창과 각 창의 탭을 모니터별로 보여 줍니다. 탭을 누르면 컴퓨터에 표시됩니다(macOS, 비공개 창은 표시되지 않음).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "열려 있는 Chrome, Edge 또는 Brave 창과 각 창의 탭을 모니터별로 보여 줍니다. 탭을 누르면 컴퓨터에 표시됩니다(macOS, Windows, 비공개 창은 표시되지 않음).",
       "JAKIM (Malaysia)": "JAKIM(말레이시아)"
     },
     "panel": {
@@ -2399,7 +2399,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profil",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Beralih antarprofil Anda (Kerja, Game...): masing-masing membawa halaman, pintasan, tampilan, dan wallpaper sendiri.",
       "Browser tabs": "Tab browser",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Jendela Chrome, Edge, atau Brave yang terbuka beserta tab di masing-masing, per monitor; ketuk tab untuk menampilkannya di komputer (macOS; jendela pribadi tidak ditampilkan).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Jendela Chrome, Edge, atau Brave yang terbuka beserta tab di masing-masing, per monitor; ketuk tab untuk menampilkannya di komputer (macOS, Windows; jendela pribadi tidak ditampilkan).",
       "JAKIM (Malaysia)": "JAKIM (Malaysia)"
     },
     "panel": {
@@ -2537,7 +2537,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "โปรไฟล์",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "สลับระหว่างโปรไฟล์ของคุณ (งาน, เกม...) แต่ละโปรไฟล์มีหน้า ทางลัด รูปลักษณ์ และวอลเปเปอร์ของตัวเอง",
       "Browser tabs": "แท็บเบราว์เซอร์",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "หน้าต่าง Chrome, Edge หรือ Brave ที่เปิดอยู่และแท็บในแต่ละหน้าต่าง แยกตามจอภาพ แตะแท็บเพื่อแสดงบนคอมพิวเตอร์ (macOS ไม่แสดงหน้าต่างส่วนตัว)",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "หน้าต่าง Chrome, Edge หรือ Brave ที่เปิดอยู่และแท็บในแต่ละหน้าต่าง แยกตามจอภาพ แตะแท็บเพื่อแสดงบนคอมพิวเตอร์ (macOS, Windows ไม่แสดงหน้าต่างส่วนตัว)",
       "JAKIM (Malaysia)": "JAKIM (มาเลเซีย)"
     },
     "panel": {
@@ -2675,7 +2675,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Профілі",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Перемикайтеся між профілями (Робота, Ігри...): кожен має власні сторінки, скорочення, вигляд і шпалери.",
       "Browser tabs": "Вкладки браузера",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Відкриті вікна Chrome, Edge або Brave і вкладки в кожному з них за моніторами; торкніться вкладки, щоб показати її на комп’ютері (macOS; приватні вікна не показуються).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Відкриті вікна Chrome, Edge або Brave і вкладки в кожному з них за моніторами; торкніться вкладки, щоб показати її на комп’ютері (macOS, Windows; приватні вікна не показуються).",
       "JAKIM (Malaysia)": "JAKIM (Малайзія)"
     },
     "panel": {
@@ -2813,7 +2813,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "प्रोफ़ाइल",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "अपनी प्रोफ़ाइलों (काम, गेम...) के बीच बदलें: हर एक के अपने पेज, शॉर्टकट, रूप और वॉलपेपर होते हैं।",
       "Browser tabs": "ब्राउज़र टैब",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "खुली Chrome, Edge या Brave विंडो और हर एक के टैब, मॉनिटर के अनुसार; किसी टैब को कंप्यूटर पर दिखाने के लिए उस पर टैप करें (macOS; निजी विंडो सूची में नहीं आतीं)।",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "खुली Chrome, Edge या Brave विंडो और हर एक के टैब, मॉनिटर के अनुसार; किसी टैब को कंप्यूटर पर दिखाने के लिए उस पर टैप करें (macOS, Windows; निजी विंडो सूची में नहीं आतीं)।",
       "JAKIM (Malaysia)": "JAKIM (मलेशिया)"
     },
     "panel": {
@@ -2950,7 +2950,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "Profily",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "Přepínejte mezi svými profily (Práce, Hry...): každý má vlastní stránky, zkratky, vzhled a tapetu.",
       "Browser tabs": "Karty prohlížeče",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "Otevřená okna Chrome, Edge nebo Brave a karty v každém z nich podle monitoru; klepnutím na kartu ji zobrazíte na počítači (macOS; anonymní okna se nezobrazují).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "Otevřená okna Chrome, Edge nebo Brave a karty v každém z nich podle monitoru; klepnutím na kartu ji zobrazíte na počítači (macOS, Windows; anonymní okna se nezobrazují).",
       "JAKIM (Malaysia)": "JAKIM (Malajsie)"
     },
     "panel": {
@@ -3088,7 +3088,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "الملفات الشخصية",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "بدّل بين ملفاتك الشخصية (العمل، الألعاب...): لكل منها صفحاتها واختصاراتها ومظهرها وخلفيتها.",
       "Browser tabs": "علامات تبويب المتصفح",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "نوافذ Chrome أو Edge أو Brave المفتوحة وعلامات التبويب في كل منها، حسب الشاشة؛ انقر علامة تبويب لعرضها على الكمبيوتر (macOS؛ لا تُعرض النوافذ الخاصة).",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "نوافذ Chrome أو Edge أو Brave المفتوحة وعلامات التبويب في كل منها، حسب الشاشة؛ انقر علامة تبويب لعرضها على الكمبيوتر (macOS, Windows؛ لا تُعرض النوافذ الخاصة).",
       "JAKIM (Malaysia)": "JAKIM (ماليزيا)"
     },
     "panel": {
@@ -3225,7 +3225,7 @@ window.NookpadLocaleData = Object.assign(pbNavMerge(window.NookpadLocaleData || 
       "Profiles": "設定檔",
       "Switch between your profiles (Work, Game...): each brings its own pages, shortcuts, look and wallpaper.": "在你的設定檔之間切換（工作、遊戲…）：每個都有自己的頁面、快捷鍵、外觀和桌布。",
       "Browser tabs": "瀏覽器分頁",
-      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS; private windows are not listed).": "依螢幕列出開啟的 Chrome、Edge 或 Brave 視窗及其中的分頁；輕觸分頁即可在電腦上顯示它（macOS；不列出無痕視窗）。",
+      "The open Chrome, Edge or Brave windows and the tabs in each, by monitor; tap a tab to show it on the computer (macOS and Windows; private windows are not listed).": "依螢幕列出開啟的 Chrome、Edge 或 Brave 視窗及其中的分頁；輕觸分頁即可在電腦上顯示它（macOS, Windows；不列出無痕視窗）。",
       "JAKIM (Malaysia)": "JAKIM（馬來西亞）"
     },
     "panel": {

@@ -10,7 +10,7 @@ namespace Nookpad.Agent;
 /// not cloaked on another virtual desktop, not tool windows), and moving one with SetWindowPos. A moved window is
 /// maximized on the new monitor, so it fills it (not full screen: the taskbar stays).
 /// </summary>
-internal sealed class WindowsWindowMover : IWindowMover
+internal sealed partial class WindowsWindowMover : IWindowMover
 {
     [StructLayout(LayoutKind.Sequential)] private struct RECT { public int Left, Top, Right, Bottom; }
 
@@ -129,11 +129,7 @@ internal sealed class WindowsWindowMover : IWindowMover
         finally { if (joined) AttachThreadInput(self, frontThread, false); }
     }
 
-
-    private const string TabsMacOnly = "Browser tabs are only on macOS for now";
-    public BrowserTabs AllTabs() => new(false, TabsMacOnly, []);
-    public string? ActivateTab(string browser, string window, string tab) => TabsMacOnly;
-    public string? CloseTab(string browser, string window, string tab) => TabsMacOnly;
+    // AllTabs, ActivateTab and CloseTab: WindowsWindowMover.Tabs.cs
 
     /// <summary>
     /// Quits the app a window belongs to: every one of its windows is asked to close (as Alt+F4 does, so it may ask to
