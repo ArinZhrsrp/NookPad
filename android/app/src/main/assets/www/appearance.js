@@ -102,7 +102,7 @@
     grid.style.gap = appearance.gap != null ? appearance.gap + 'px' : '';
     if (appearance.pagePadding != null) {
       const n = appearance.pagePadding + 'px';
-      element.style.padding = 'max(' + n + ', env(safe-area-inset-top)) max(' + n + ', env(safe-area-inset-right)) max(' + n + ', 17px, env(safe-area-inset-bottom)) max(' + n + ', env(safe-area-inset-left))';
+      element.style.padding = 'max(' + n + ', var(--sa-top)) max(' + n + ', var(--sa-right)) max(' + n + ', 17px, var(--sa-bottom)) max(' + n + ', var(--sa-left))';
     } else element.style.padding = '';
   }
   globalThis.NookpadAppearance = Object.freeze({ presets, fonts, resolve, widget, page });

@@ -10,30 +10,56 @@
   html, body { margin: 0; height: 100%; overflow: hidden; background: #06080b; overscroll-behavior: none; }
   /* iOS 26 stops a Home Screen web app's viewport short of the bottom edge: a taller root fills the screen again */
   html { min-height: calc(100% + env(safe-area-inset-top)); }
-  #panel { position: fixed; display: block; border: 0; background: #06080b;
-    left: env(safe-area-inset-left); top: 0;
-    width: calc(var(--w, 100vw) - env(safe-area-inset-left) - env(safe-area-inset-right));
-    height: calc(var(--h, 100vh) - env(safe-area-inset-bottom)); }
-  /* upright: the frame's top edge lies along the screen's right edge, clear of the status bar and the home indicator */
-  html.turned #panel { left: 0; top: env(safe-area-inset-top); transform-origin: 0 0;
-    width: calc(var(--h, 100vh) - env(safe-area-inset-top) - env(safe-area-inset-bottom));
-    height: var(--w, 100vw);
+  /* the frame covers the whole screen, under the status bar and the home indicator too, so the wallpaper reaches every
+     edge; the panel keeps its cards clear of them with the safe areas fit() hands it (env() reads 0 in a frame) */
+  #panel { position: fixed; display: block; border: 0; background: #06080b; left: 0; top: 0;
+    width: var(--w, 100vw); height: var(--h, 100vh); }
+  /* upright: the frame's top edge lies along the screen's right edge */
+  html.turned #panel { transform-origin: 0 0; width: var(--h, 100vh); height: var(--w, 100vw);
     transform: translateX(var(--w, 100vw)) rotate(90deg); }
+  #insets { position: fixed; visibility: hidden; pointer-events: none;
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); }
 </style>
 </head>
 <body>
 <iframe id="panel" src="/index.html" title="Nookpad"></iframe>
+<div id="insets"></div>
 <script>
   (function () {
-    var root = document.documentElement;
-    function fit() {
+    var root = document.documentElement, panel = document.getElementById('panel'), probe = document.getElementById('insets');
+    function size() {
       var w = window.innerWidth, h = window.innerHeight;
+      // from the Home Screen the frame fills the screen: iOS 26 reports a viewport short of the bottom edge
+      if (navigator.standalone && screen.width && screen.height) {
+        var short = Math.min(screen.width, screen.height), long = Math.max(screen.width, screen.height);
+        if (h > w) { w = Math.max(w, short); h = Math.max(h, long); } else { w = Math.max(w, long); h = Math.max(h, short); }
+      }
+      return [w, h];
+    }
+    // the screen's safe areas as the panel sees them: turned, its left edge lies along the status bar and its right
+    // edge along the home indicator
+    function insets(turned) {
+      var s = getComputedStyle(probe);
+      var top = s.paddingTop, right = s.paddingRight, bottom = s.paddingBottom, left = s.paddingLeft;
+      return turned ? { top: right, right: bottom, bottom: left, left: top } : { top: top, right: right, bottom: bottom, left: left };
+    }
+    function hand() {
+      var doc;
+      try { doc = panel.contentDocument; } catch (e) { return; }
+      if (!doc || !doc.documentElement) return;
+      var sa = insets(root.classList.contains('turned'));
+      for (var side in sa) doc.documentElement.style.setProperty('--sa-' + side, sa[side]);
+    }
+    function fit() {
+      var wh = size(), w = wh[0], h = wh[1];
       root.style.setProperty('--w', w + 'px');
       root.style.setProperty('--h', h + 'px');
       root.classList.toggle('turned', h > w * 1.05);
+      hand();
     }
     window.addEventListener('resize', fit);
     window.addEventListener('orientationchange', fit);
+    panel.addEventListener('load', hand);
     fit();
   })();
 </script>

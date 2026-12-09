@@ -56,3 +56,31 @@ test('turning the phone sideways and back keeps the panel landscape', async ({ p
   await expect(page.locator('html')).toHaveClass(/turned/);
   await expect.poll(() => frame.evaluate(() => innerWidth > innerHeight)).toBe(true);
 });
+
+test('the frame covers the whole screen, upright and sideways', async ({ page }) => {
+  await open(page, { width: 390, height: 844 });
+  const box = await page.locator('#panel').boundingBox();
+  expect(box).toEqual({ x: 0, y: 0, width: 390, height: 844 });
+  await page.setViewportSize({ width: 844, height: 390 });
+  await expect.poll(() => page.locator('#panel').boundingBox()).toEqual({ x: 0, y: 0, width: 844, height: 390 });
+});
+
+test('upright, the panel keeps its cards clear of the status bar and the home indicator', async ({ page }) => {
+  const frame = await open(page, { width: 390, height: 844 });
+  // Chromium has no safe areas: give the shell's probe an iPhone's (status bar 59, home indicator 34)
+  await page.evaluate(() => {
+    document.getElementById('insets').style.padding = '59px 0px 34px 0px';
+    dispatchEvent(new Event('resize'));
+  });
+  const sa = () => frame.evaluate(() => ['top', 'right', 'bottom', 'left']
+    .map((s) => document.documentElement.style.getPropertyValue('--sa-' + s)));
+  // turned, the frame's left edge lies along the status bar and its right edge along the home indicator
+  await expect.poll(sa).toEqual(['0px', '34px', '0px', '59px']);
+  const pad = await frame.evaluate(() => { const s = getComputedStyle(document.querySelector('.page')); return [s.paddingLeft, s.paddingRight]; });
+  expect(pad).toEqual(['59px', '34px']);
+  // a frame loaded again gets them too
+  await frame.evaluate(() => location.reload());
+  const again = page.frame({ url: /\/panel\/$/ });
+  await again.waitForSelector('.page');
+  await expect.poll(() => again.evaluate(() => document.documentElement.style.getPropertyValue('--sa-left'))).toBe('59px');
+});

@@ -14,8 +14,14 @@
   --ok: #22c55e;
   --err: #ef4444;
   --ambient: 45, 212, 191;
-  --pad-l: max(14px, env(safe-area-inset-left));
-  --pad-r: max(14px, env(safe-area-inset-right));
+  /* the screen's safe areas; the iPhone web app's shell (webapp-shell.html) sets them on the panel in its frame, where
+     env() reads 0, turned with the frame */
+  --sa-top: env(safe-area-inset-top, 0px);
+  --sa-right: env(safe-area-inset-right, 0px);
+  --sa-bottom: env(safe-area-inset-bottom, 0px);
+  --sa-left: env(safe-area-inset-left, 0px);
+  --pad-l: max(14px, var(--sa-left));
+  --pad-r: max(14px, var(--sa-right));
   color-scheme: dark;
 }
 
@@ -106,16 +112,16 @@ button { font: inherit; color: inherit; background: none; border: 0; }
 }
 /* the web app on an iPhone or iPad (the agent's web app port marks <html>): the status bar and the home indicator lie
    over the page (black-translucent), so the grid, the dots and the pills keep clear of them */
-html.web-app .page { padding-top: max(10px, env(safe-area-inset-top)); padding-bottom: calc(17px + env(safe-area-inset-bottom)); }
-html.web-app #dots { bottom: env(safe-area-inset-bottom); }
-html.web-app #ptitle, html.web-app #offline { top: max(8px, env(safe-area-inset-top)); }
+html.web-app .page { padding-top: max(10px, var(--sa-top)); padding-bottom: calc(17px + var(--sa-bottom)); }
+html.web-app #dots { bottom: var(--sa-bottom); }
+html.web-app #ptitle, html.web-app #offline { top: max(8px, var(--sa-top)); }
 /* iOS 26 stops a Home Screen web app's viewport short of the bottom edge, leaving a black band under the home
    indicator: a root taller by the top inset fills the screen again, and the wallpaper reaches past the bottom anyway */
 html.web-app { min-height: calc(100% + env(safe-area-inset-top)); background: #06080b; }
-html.web-app #wallpaper { bottom: calc(-2 * var(--wp-blur, 0px) - env(safe-area-inset-bottom) - 120px); }
+html.web-app #wallpaper { bottom: calc(-2 * var(--wp-blur, 0px) - var(--sa-bottom) - 120px); }
 /* turn the iPhone sideways (renderRotateHint): over everything, until it turns */
 #rotateHint { position: fixed; inset: 0; z-index: 90; display: flex; align-items: center; justify-content: center;
-  padding: max(24px, env(safe-area-inset-top)) 24px max(24px, env(safe-area-inset-bottom));
+  padding: max(24px, var(--sa-top)) 24px max(24px, var(--sa-bottom));
   background: rgba(4, 6, 10, .82); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
 #rotateHint[hidden] { display: none; }
 .rotate-hint-card { max-width: 320px; text-align: center; color: #eef2f6; }
