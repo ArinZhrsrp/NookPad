@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## 0.10.10 — 2026-12-09
+
+- iPhone and iPad web app: the panel fills the whole screen from the Home Screen, with no black band beside the status
+  bar and the home indicator; the wallpaper reaches every edge and the cards keep clear of them, upright and sideways.
+
 ## 0.10.9 — 2026-12-08
 
 - **Browser tabs on Windows**: the widget lists the Chrome, Edge and Brave tabs on Windows too (through UI Automation),
